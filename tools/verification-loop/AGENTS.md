@@ -45,7 +45,7 @@ How to read this file: each bullet is a rule in bold, followed by the reason. Wh
 - **All OMP calls go through `shared.ompRun()`.** It owns: spawning omp with extensions disabled and openrouter off, timeouts, stdout capture. Tools pass prompts and parse structured replies.
 - **Every call site stamps the model.** Version stamp, never alias — the drift case is the standing reason. The stamp lands in the verdict's `meta`.
 - **`assertCanVote` is the first call of every instrument's main function.** A tool that can reach Jev without phase 0 validation is a build error, enforced by the shared gate, not by reviewer attention.
-- **Unit tests never touch the network.** The Jev and OMP clients are injectable: an instrument accepts `deps: JevDeps` (`fetch`, key, model, endpoint) and the loop accepts `EvaluateDeps` (runner, judge, clock), with real defaults from shared. Tests pass the fakes from `shared/testing.ts`, which return canned responses. That is the whole mocking mechanism, no mock framework.
+- **Unit tests never touch the network.** The Jev and OMP clients are injected separately: an instrument accepts `deps: JevDeps` (`fetch` among its fields) and the loop accepts `EvaluateDeps` (`runner`, `judge` and `now` among its fields), with real defaults from shared. Tests pass the fakes from `shared/testing.ts`, which return canned responses. That is the whole mocking mechanism, no mock framework.
 
 ## Tests
 
