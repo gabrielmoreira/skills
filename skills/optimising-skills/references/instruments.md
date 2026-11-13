@@ -22,21 +22,27 @@ For every instrument record:
 An instrument can deterministically produce a wrong conclusion. Determinism is a
 reproducibility property, not semantic validity.
 
-## Legacy tool findings
+## Instruments that exist
 
-The tools evaluated in this historical inventory have been retired from the
-public surface. Their old measurements are not replacements for current
-evidence. Task 7's `tools/verification-loop/CONTRACT-MAP.md` records what was
-ported, what was retired, and the limits of each disposition.
+Reach for these before writing a new one. `vloop --help` lists its commands. The
+session and answer scripts print their usage when run without arguments;
+`coverage-audit.mjs` takes none and runs from the collection root.
 
-Use `bun tools/verification-loop/vloop.ts lint <selector>` for the current
-offline static checks. Use paired phase-6 comparisons for behavioral claims;
-the vloop report keeps completion, quality, failures and attempts separate.
-Neither command reproduces the retired mutation, lexical-baseline, confidence,
-or outcome-artifact tools.
+- **`bun tools/verification-loop/vloop.ts verify <selector>`**: the free static
+  checks and stored contracts. Says nothing about behaviour.
+- **`bun tools/verification-loop/vloop.ts compare <selector>`**: a paired run of
+  two versions of a skill. Keeps completion, quality, failures and attempts apart.
+- **`scripts/session-extract.mjs`** then **`scripts/session-signal.mjs`**: turn
+  agent session stores into redacted events, then count which skills and rules
+  were opened. Metadata only, so they support exposure claims, not quality claims.
+- **`scripts/read-answers.mjs`**: print the final answers of a recorded run, for
+  reading the cells a score points at.
+- **`scripts/coverage-audit.mjs`**: class balance and rule coverage of a
+  scenario suite.
 
-These are scope observations, not a correctness or security audit of the retired
-tools. Do not cite their historical outputs as current validation.
+Measurements from tools this repository retired are not current evidence. Do not
+cite them as validation.
+
 ## Observe events honestly
 
 A requested read, completed read, user invocation, automatic injection and textual mention

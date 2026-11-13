@@ -59,15 +59,28 @@ Choose the appropriate path:
 
 - **Objective repair:** quote the incompatible conditions or reproduce the broken
   example. Repair the source and affected references. Check the same failure no
-  longer occurs. Claim corrected semantics, not improved model performance.
+  longer occurs. Claim corrected semantics, not improved model performance. No
+  paid call: run the free checks and record the edit as unmeasured.
 - **Behavioural hypothesis:** specify what should change in produced work, why,
   what would count against it, and which other outcomes must not regress. Follow
-  the experimental path below.
+  the experimental path below, sized to the claim.
 - **Fault outside the skill:** retain the evidence and hand the repair to the
   owning layer. A missing dependency, truncated tool response or broken grader is
   not repaired by a stronger MUST.
 
 ## The experimental path
+
+**Size it to the claim before step 1.**
+
+- **One behaviour, or a cost change:** steps 1 to 4, then 6. Run the three to six
+  scenarios the edit targets plus the guardrail scenarios it must not move, four
+  samples an arm, more where one scenario carries the decision. Claim only what
+  those scenarios show.
+- **The whole skill:** better than none, safe to publish, a template for others.
+  All six steps.
+- **Name the budget before the first paid call.** When it is spent on flat
+  results, keep the simpler text. That stop is a cost decision, not evidence that
+  nothing better exists.
 
 1. **Check the observation.** Inspect the task, initial state, actual output and
    evaluator. Establish that the task is solvable and the failure is real.

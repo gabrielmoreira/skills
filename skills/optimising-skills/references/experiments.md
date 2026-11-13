@@ -118,6 +118,11 @@ Its numerical reduction gates passed, but the cut was reverted: benefit and inde
 grader identity were not established. Use it as an instrument/decision example, not
 evidence that following this method produces better skills.
 
+The [async ownership pilot](async-ownership-pilot.md) is the one comparison of this
+method against unaided optimisation: both arms passed 12/12 artifacts, twelve paired
+ties, and the method-assisted arm used more tokens. **Utility of the method was not
+demonstrated.** Say so when someone asks whether following these steps pays.
+
 A rollout or shadow comparison needs its own privacy, permissions and side-effect policy.
 Do not send private traces to a model or publish them merely because a local scanner found
 no matches. The instrument contract owns what was actually sanitised.
