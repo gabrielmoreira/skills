@@ -43,6 +43,17 @@ function lintCriteria(q) -> verdict
 3. **Correlation proof**: criteria-lint score must correlate with measured grader-human agreement on phase 0's pairs — an instrument whose high-scoring criteria do not grade better is measuring nothing and is revised, not trusted.
 4. **Constitution #7**: each axis question carries its paper license; the license is checked at build, not remembered.
 
+## Static predicates (deterministic, zero model cost)
+
+Shape checks on the question source. They report a malformed question, not a quality score. The `C-0x` codes here belong to this phase and are not the legacy collection C-checks ported into phases 2 and 4.
+
+- `C-01` (`defect`): a score question has fewer than two criteria levels, or a choice question has fewer than two options.
+- `C-02` (`defect`): a criteria object declares the same key twice.
+- `C-03` (`flaw`): the instructions name a label that is not one of the criteria keys.
+- `C-04` (`flaw`): a criteria array holds an empty string, or a criteria object holds an empty or null description.
+- `C-05` (`flaw`): two levels of a score question carry the same description. This is the observable part of "levels are ordered"; the order itself is not checked.
+- `C-06` (`defect`): an instrument id is supplied, the registry declares criteria for it, and the question omits one of them. Without an instrument id nothing is reported.
+
 ## Validation
 
 - Positive set: the criteria strings already field-proven (they must score ≥3).

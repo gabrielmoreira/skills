@@ -65,6 +65,16 @@ closingContradictions(fullText) -> [location...]
 
 License: the final-check problem (audit: 6/15 skills erased their own exceptions in closing checks); Lost in the Middle for why endings get overweighted.
 
+## Static predicates (deterministic, zero model cost)
+
+Shape checks on a judge call before A1-A4 spend anything.
+
+- `P-01`: the state exceeds the character budget. Above 30,000 it is a `defect`; above 24,000 a `flaw`.
+- `P-02` (`defect`): opening and closing counts differ for one of the structural tags `state`, `scenario`, `rubric`, `criteria`, `instructions`, `context`, `rules`.
+- `P-03` (`flaw`): one call bundles more than one question.
+- `P-04` (`flaw`): the prompt has no `<state>` or `<scenario>` block and no `state:` string, or it still carries an unfilled `{{name}}` or `${name}` variable.
+- `P-05` (`note`): the prompt text matches a conversational pattern such as "please evaluate" or "as an AI".
+
 ## Phase invariants
 
 1. **Both-directions honesty (A2)**: a report that says only "over-prescribed" without the under-specification check is a spec violation — the spectrum, not a side.

@@ -38,6 +38,7 @@ These predicates operationalize the stated frontmatter/body input and the retrie
 - `UNBALANCED_FENCE`: a backtick or tilde Markdown fence is left open; otherwise a later instruction can be rendered as example code. Fence delimiters are recognized as Markdown lines, not incidental inline backticks.
 - `UNROUTED_RULE`: a local rule is absent from both the entry's gate and its prose references. This is the mechanically observable MissingDecisionTree/retrieval case. Multiple deliberate references are legal; exact-once routing is not required.
 - `UNRESOLVED_RULE_REFERENCE`: a local or collection rule pointer names no file. The caller supplies collection-reference existence observations; an unobserved foreign pointer is not declared broken. Rule filenames are canonicalized to `rules/<name>.md` once for both bare-key and path-key callers.
+- `EMPTY_RULE` (`defect`): a rule file holds no non-whitespace text.
 
 `LSB` read budgets apply separately to entry, rule prose, and total rule read load. `SKILL_BODY_TOO_LONG` reports entry bodies at 160 lines; `RULE_TOO_LONG` reports rule prose above 70 lines; `RULE_PROSE_TOO_LONG` reports prose at 450 words; `RULE_READ_TOO_LONG` reports total read load at 600 words. Authoring-rule evidence uses the existing 520/690 word budgets. Frontmatter is excluded, code examples are excluded from prose but included in total read load. All budget findings are report-only flaws, subject to the calibration clause. No minimum lines or minimum gate-row count is licensed.
 
@@ -102,6 +103,14 @@ ruleVerifiability(rules) -> [verdict...]
             verdict = noul("Can a concrete production change be named that would make this rule fail?")
     # license: NASA verifiability, applied per rule instead of per review opinion
 ```
+
+Findings of this stage and of the rule fan-out that shares its call. Semantic ones are reported at probability 0.75 or above; a missing answer is an unknown, never a pass.
+
+- `RULE_UNVERIFIABLE` (semantic `flaw`): no concrete production change can be named that would make the rule fail.
+- `RULE_SCENARIO_INCOHERENT` (semantic `flaw`): the scenarios that name the rule do not test what its text says. Asked only when the rule has scenarios.
+- `COVERAGE_GAP` (static `flaw`): the caller supplied a rule-to-scenario map and no scenario names this rule. Without the map nothing is reported.
+- `COVERAGE_MISSING_TYPE` (static `flaw`): a rule with scenarios lacks one of the three expected types: `behavioral`, `counterscenario`, `adversarial`. An untyped scenario counts as `behavioral`.
+- `RULE_CONFLICT` (semantic `note`): two rules cannot both be followed in a realistic situation. Candidate pairs are those with opposed modals (one forbids, the other allows) or three or more shared content words, the 25 highest-ranked by default. Screen-level: read both rules before acting on it.
 
 ## Phase-level invariant — the calibration clause (01-anatomy §5)
 

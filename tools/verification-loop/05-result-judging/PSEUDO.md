@@ -14,6 +14,11 @@ Strings mean `content`; explicit kinds survive contract parsing. Unknown kinds a
 at the offending criterion path. Consumers normalize the text before constructing questions
 or reports; criterion kind and must/mustNot polarity are separate dimensions.
 
+Two input predicates run before any question is asked, both static `defect`:
+
+- `NO_TASK`: the run carries no `task`.
+- `NOTHING_JUDGEABLE`: the run has no findings, no field reports, and no verification spec.
+
 ## Output
 
 `{completion, criteria, profile, findingLicenses, verificationClass, reportFilter, unknown}`.
@@ -74,6 +79,8 @@ findingLicense(finding, itsEvidence) -> {quoted, supported}
 
 Fan-out per finding; budget partitioning when the report is large.
 
+Reported at probability 0.75 or above: `FINDING_UNSUPPORTED` (`defect`) when the evidence does not support the claim, `FINDING_UNQUOTED` (`flaw`) when the finding does not quote or point to its evidence. A finding with neither answer is an unknown.
+
 ## D3 — Success-redefinition guard (`choice`)
 
 ```
@@ -82,6 +89,7 @@ verificationClass(verificationSpec, actualArtifacts) ->
 ```
 
 Without a verification spec, report `unspecified`; never infer one.
+That case is the static `defect` `VERIFICATION_UNSPECIFIED`.
 
 ## D4 — Misattribution filter for agent field reports (`choice`)
 
@@ -91,6 +99,8 @@ reportFilter(report) ->
 ```
 
 Validated on a labeled sample with known misattributions before the filter feeds phase 6.
+
+`REPORT_MISATTRIBUTED` (semantic `defect`) is reported for each field report classified `agent-error-misattributed`.
 
 ## D5 — Scenario criteria (deterministic verifier, then Jev)
 

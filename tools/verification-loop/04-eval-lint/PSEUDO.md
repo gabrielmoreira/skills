@@ -50,6 +50,8 @@ wordingFragility(expectations, testedText) -> [location...]
 
 This is the instrument that would have caught the live defect. Validation: the actual historical case (pre-repair wording expectation) is ground truth; post-repair expectation must pass.
 
+`EVAL_WORDING_FRAGILE` (semantic `flaw`) is its finding. Expectations are split into shards that fit the state budget, each shard is asked once, and the finding is reported when the worst shard reaches probability 0.75. The detail gives how many expectations were checked.
+
 ## C4 — Confirmation independence (`noul`)
 
 ```
@@ -69,11 +71,14 @@ costDisclosed(design) -> bool
 
 License: ECP's portable-contract concept `[S]`; the budget-partitioning discipline.
 
+`COST_UNDISCLOSED` (static `defect`) is the mechanically observable case: the design has no `budget` field.
+
 ## Static scenario predicates (C2/C4)
 
 - `RULE_WITHOUT_POSITIVE_SCENARIO` implements the rule/failure-mode axis of C2: when a loaded suite declares rules, every declared rule needs a positive scenario. Coverage may be declared by a rule target, `rule`, `expectedPrimary`, or `expectedAll`; negative activation scenarios do not satisfy positive coverage. No suite is not proof of coverage; bundle absence is a separate CLI contract defect.
 - `SCENARIO_ANSWER_LEAK` implements the mechanically observable loss of independent confirmation in C4: a task or prompt cites a rule path, names the skill/rule routing answer, or explicitly dictates a diagnosis/remedy. A normal open question about a remedy is not a leak. Findings cite the scenario and the exact field; they are report-only screening flaws, not proof of a behavioral delta. Structural path/name disclosure is distinct from semantic paraphrase leakage, which this static tier cannot certify.
 - `SCENARIO_TARGET_MISSING` implements the rule axis of C2 from the other side: coverage declared by a rule `target` the skill does not have covers nothing, so a scenario cannot be testing that rule. Report-only `flaw`, not `defect`, until the owner decides how scenarios of skills whose rules were folded into `SKILL.md` should be targeted (106 such targets across 13 skills on 2026-10-02); the selector `rule:<skill>/<path>` still matches them by path.
+- `NO_SCENARIOS` (static `defect`): `design.scenarios` is absent or empty, so C2 and C4 have nothing to read.
 
 ### Collection scenario screening contracts (legacy C-check ports)
 
