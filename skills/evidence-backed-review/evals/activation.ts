@@ -1,15 +1,8 @@
 /**
  * Activation + routing scenarios for the evidence-backed-review skill.
  *
- * Schema matches the `EvalScenario` shape used by the sibling routing packages:
- *   id, bundle, rule, tier, mode, difficulty, prompt,
- *   expectedPrimary, expectedSecondary, activation, must, mustNot, tags
- *
- * Deviations from that shape, both additive and documented here:
- *   - plain `.mjs` instead of `.ts`, so the suite runs with bare `node` and no
- *     toolchain inside the skill directory;
- *   - `nearMiss` on negative scenarios: one sentence naming the word or shape
- *     that makes the prompt look like a match, plus the correct behaviour.
+ * Each entry is `ScenarioData`: id, target, task, criteria. The contract is
+ * `vloop/scenario` in tools/verification-loop/shared/contracts.ts.
  *
  * Pointers use the skill's own relative notation (`rules/<rule>.md`), which is
  * the notation used by SKILL.md, not an absolute URI scheme.
@@ -17,10 +10,6 @@
  * Prompts are written in English, the way a developer actually types one:
  * lowercase, contracted, sometimes unfinished, and naming no skill, topic, or
  * rule file.
- *
- * @typedef {"P0"|"P1"|"P2"} Tier
- * @typedef {"router"|"apply"|"bypass"|"exception"|"complexity"|"simplification"} Mode
- * @typedef {"obvious"|"mixed"|"hard"} Difficulty
  */
 import type { ScenarioData } from "../../../tools/verification-loop/shared/index.ts";
 const scenarios: ScenarioData[] = [

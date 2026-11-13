@@ -6,15 +6,15 @@
 // Exit 0 = every invariant holds. Non-zero = failures are listed above the
 // summary. Runs with bare node, no dependencies, from any working directory.
 //
-// Layer 1 of the two-layer eval contract. Layer 2 is evals/activation.scenarios.mjs,
-// which this script validates structurally but does not grade.
+// It checks the skill's own text. Scenario files are not read here: their
+// contract, rule coverage and answer leaks belong to `vloop verify`.
 // Wording-pinning checks INV-14..17 and INV-19..20 were removed: matching a
 // phrase did not verify safe behavior. Their concerns live in scenario outcomes
 // for human or model evaluation, which this script does not execute.
 
 import { readFile, readdir, stat } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const EVALS_DIR = dirname(fileURLToPath(import.meta.url));
 const SKILL_DIR = resolve(EVALS_DIR, "..");
@@ -152,10 +152,6 @@ for (const name of ruleNames) ruleText.set(name, await read(join(rulesDir, `${na
 const skillText = await read(join(SKILL_DIR, "SKILL.md"));
 const indexText = skillText; // the gate table now lives in SKILL.md
 
-const scenarioFiles = (await readdir(EVALS_DIR))
-  .filter((f) => f.endsWith(".scenarios.mjs"))
-  .map((f) => join(EVALS_DIR, f))
-  .sort();
 
 const scannedDocs = [
   ["SKILL.md", skillText],
@@ -348,7 +344,7 @@ const scannedDocs = [
 {
   const bad = [];
   const suspects = [];
-  const docs = [...scannedDocs, ...(await Promise.all(scenarioFiles.map(async (f) => [`evals/${basename(f)}`, await read(f)])))];
+  const docs = scannedDocs;
 
   for (const [label, text] of docs) {
     const prose = stripFences(text);
@@ -427,144 +423,6 @@ const indexLines = lineCount(indexText);
   else pass("INV-10 code fences balanced", `${scannedDocs.length} files`);
 }
 
-// ---------------------------------------------------------------------------
-// INV-11 scenario manifests are well formed and leak no skill or rule name
-// ---------------------------------------------------------------------------
-let scenarioCount = 0;
-let positiveCount = 0;
-let negativeCount = 0;
-{
-  const bad = [];
-  const ids = new Map();
-  const leakTerms = [SKILL_NAME, ...ruleNames.map((n) => `${n}.md`), ...ruleNames.map((n) => `rules/${n}`)];
-
-  for (const file of scenarioFiles) {
-    const mod = await import(pathToFileURL(file).href);
-    const list = mod.default ?? mod.scenarios ?? [];
-    if (!Array.isArray(list) || list.length === 0) {
-      bad.push(`evals/${basename(file)} exports no scenario array`);
-      continue;
-    }
-    for (const s of list) {
-      scenarioCount++;
-      ids.set(s.id, (ids.get(s.id) ?? 0) + 1);
-      for (const field of ["id", "bundle", "rule", "tier", "mode", "prompt"]) {
-        if (!s[field]) bad.push(`${s.id ?? "(no id)"}: missing ${field}`);
-      }
-      if (!Array.isArray(s.must) || s.must.length === 0) bad.push(`${s.id}: must is empty`);
-      if (!Array.isArray(s.mustNot) || s.mustNot.length === 0) bad.push(`${s.id}: mustNot is empty`);
-      if (!s.activation) bad.push(`${s.id}: missing activation expectation`);
-
-      const prompt = String(s.prompt ?? "").toLowerCase();
-      const leaked = leakTerms.filter((t) => prompt.includes(t.toLowerCase()));
-      if (leaked.length) bad.push(`${s.id}: prompt names ${leaked.join(", ")}`);
-
-      if (s.activation?.shouldActivate === true) {
-        positiveCount++;
-        if (!s.expectedPrimary) bad.push(`${s.id}: positive scenario has no expectedPrimary`);
-        else if (!ruleNames.includes(s.expectedPrimary.replace(/^rules\//, "").replace(/\.md$/, ""))) {
-          bad.push(`${s.id}: expectedPrimary "${s.expectedPrimary}" is not a rule in this skill`);
-        }
-        for (const secondary of s.expectedSecondary ?? []) {
-          if (!ruleNames.includes(secondary.replace(/^rules\//, "").replace(/\.md$/, ""))) {
-            bad.push(`${s.id}: expectedSecondary "${secondary}" is not a rule in this skill`);
-          }
-        }
-      for (const expected of s.expectedAll ?? []) {
-        if (!ruleNames.includes(expected.replace(/^rules\//, "").replace(/\.md$/, ""))) {
-          bad.push(`${s.id}: expectedAll "${expected}" is not a rule in this skill`);
-        }
-      }
-      } else {
-        negativeCount++;
-        if (!s.nearMiss) bad.push(`${s.id}: negative scenario does not state why it is a near miss`);
-        if (s.expectedPrimary) bad.push(`${s.id}: negative scenario must not claim an expectedPrimary`);
-      }
-      for (const forbidden of s.activation?.forbiddenRoutes ?? []) {
-        if (!ruleNames.includes(forbidden.replace(/^rules\//, "").replace(/\.md$/, ""))) {
-          bad.push(`${s.id}: forbiddenRoute "${forbidden}" is not a rule in this skill`);
-        }
-      }
-    }
-  }
-  for (const [id, n] of ids) if (n > 1) bad.push(`duplicate scenario id "${id}" (${n} entries)`);
-
-  if (bad.length) fail("INV-11 scenario manifests well formed and leak no skill or rule name", bad.join("\n        "));
-  else pass("INV-11 scenario manifests well formed and leak no skill or rule name", `${scenarioCount} scenarios (${positiveCount} positive, ${negativeCount} negative)`);
-}
-
-// ---------------------------------------------------------------------------
-// INV-12 every rule carries at least one positive routing scenario
-// ---------------------------------------------------------------------------
-{
-  const owned = new Set();
-  for (const file of scenarioFiles) {
-    const mod = await import(pathToFileURL(file).href);
-    for (const s of mod.default ?? []) {
-      if (s.activation?.shouldActivate !== true) continue;
-      if (s.expectedPrimary) owned.add(s.expectedPrimary.replace(/^rules\//, "").replace(/\.md$/, ""));
-    }
-  }
-  const uncovered = ruleNames.filter((n) => !owned.has(n));
-  if (uncovered.length) fail("INV-12 every rule owns at least one positive routing scenario", uncovered.map((n) => `rules/${n}.md has no scenario naming it as expectedPrimary`).join("\n        "));
-  else pass("INV-12 every rule owns at least one positive routing scenario", `${owned.size}/${ruleNames.length} rules covered`);
-}
-
-// ---------------------------------------------------------------------------
-// INV-13 a scenario never expects and forbids the same route
-// ---------------------------------------------------------------------------
-{
-  const bad = [];
-  for (const file of scenarioFiles) {
-    const mod = await import(pathToFileURL(file).href);
-    for (const s of mod.default ?? []) {
-      const expected = [...new Set([s.expectedPrimary, ...(s.expectedSecondary ?? []), ...(s.expectedAll ?? [])].filter(Boolean))];
-      const forbidden = s.activation?.forbiddenRoutes ?? [];
-      const clash = expected.filter((e) => forbidden.includes(e));
-      if (clash.length) bad.push(`${s.id}: ${clash.join(", ")} is both expected and forbidden`);
-    }
-  }
-  if (bad.length) fail("INV-13 expected and forbidden routes are disjoint", bad.join("\n        "));
-  else pass("INV-13 expected and forbidden routes are disjoint", "no scenario claims a route twice");
-}
-
-
-// ---------------------------------------------------------------------------
-// INV-18 manifest depth and scope are independent.
-// This checks the declared scenario contract, not what a model would do.
-// A complete pass must expect every category even with a limited subject.
-// ---------------------------------------------------------------------------
-{
-  const DECLARED = ["standard", "complete"];
-  const seen = new Map(DECLARED.map((m) => [m, 0]));
-  const bad = [];
-  for (const file of scenarioFiles) {
-    const mod = await import(pathToFileURL(file).href);
-    for (const s of mod.default ?? []) {
-      const mode = s.skillMode;
-      if (s.activation?.shouldActivate === true) {
-        if (!DECLARED.includes(mode)) { bad.push(`${s.id}: activates but skillMode is ${JSON.stringify(mode)}`); continue; }
-        seen.set(mode, seen.get(mode) + 1);
-        const scope = s.reviewScope ?? "whole";
-        if (!["whole", "limited"].includes(scope)) bad.push(`${s.id}: invalid reviewScope ${JSON.stringify(scope)}`);
-        const forbidden = s.activation?.forbiddenRoutes ?? [];
-        if (mode === "complete") {
-          if (forbidden.length) bad.push(`${s.id}: complete depth cannot forbid a category`);
-          const expected = new Set(s.expectedAll ?? []);
-          for (const name of ruleNames) {
-            if (!expected.has(`rules/${name}.md`)) bad.push(`${s.id}: complete depth omits rules/${name}.md from expectedAll`);
-          }
-        }
-      } else if (mode !== "none") {
-        bad.push(`${s.id}: does not activate, so skillMode must be "none"`);
-      }
-    }
-  }
-  for (const [m, n] of seen) if (n === 0) bad.push(`declared depth ${m} owns no scenario`);
-  if (bad.length) fail("INV-18 manifest depth and scope contracts are valid", bad.join("\n        "));
-  else pass("INV-18 manifest depth and scope contracts are valid", [...seen].map(([m, n]) => `${m}:${n}`).join(" "));
-}
-
 // --- report ----------------------------------------------------------------
 
 const line = (n) => "-".repeat(n);
@@ -589,7 +447,6 @@ if (failures.length === 0) {
     console.log(`  ${r.name.padEnd(nameWidth)}  ${String(r.lines).padStart(5)}  ${String(r.words).padStart(5)}  ${fm.severity ?? "?"}`);
   }
   console.log(`\n  SKILL.md ${skillLines} lines · INDEX.md ${indexLines} lines · ${ruleNames.length} rules`);
-  console.log(`  scenarios: ${scenarioCount} total, ${positiveCount} positive, ${negativeCount} near-miss negative`);
 }
 
 console.log(`\n${passes.length} passed, ${failures.length} failed (of ${passes.length + failures.length} invariants)\n`);
