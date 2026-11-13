@@ -537,7 +537,10 @@ test("ompRun keeps the judge's key out of the agent's environment", async (t) =>
   process.env.OPENROUTER_API_KEY = "judge-only-fixture";
   process.env.VLOOP_JUDGE_MODEL = "judge-only-model";
   t.after(() => {
-    for (const [name, value] of [["OPENROUTER_API_KEY", saved.key], ["VLOOP_JUDGE_MODEL", saved.model]] as const) {
+    for (const [name, value] of [
+      ["OPENROUTER_API_KEY", saved.key],
+      ["VLOOP_JUDGE_MODEL", saved.model],
+    ] as const) {
       if (value === undefined) delete process.env[name];
       else process.env[name] = value;
     }
@@ -562,7 +565,11 @@ test("ompRun keeps the judge's key out of the agent's environment", async (t) =>
   assert.ok(seen, "the agent must get an explicit environment, not the parent's");
   assert.equal(seen.OPENROUTER_API_KEY, undefined);
   assert.equal(seen.VLOOP_JUDGE_MODEL, undefined);
-  assert.equal(seen.PATH ?? seen.Path, process.env.PATH ?? process.env.Path, "the agent still needs its PATH");
+  assert.equal(
+    seen.PATH ?? seen.Path,
+    process.env.PATH ?? process.env.Path,
+    "the agent still needs its PATH",
+  );
 });
 
 test("ompRun appends system-prompt text only when it is given", async () => {
@@ -580,9 +587,13 @@ test("ompRun appends system-prompt text only when it is given", async () => {
       systemPrompt,
       spawnImpl: ((_command: string, args: string[]) => {
         seen = args;
-        return spawn(process.execPath, ["-e", `process.stdout.write(${JSON.stringify(terminal)})`], {
-          stdio: ["pipe", "pipe", "pipe"],
-        });
+        return spawn(
+          process.execPath,
+          ["-e", `process.stdout.write(${JSON.stringify(terminal)})`],
+          {
+            stdio: ["pipe", "pipe", "pipe"],
+          },
+        );
       }) as never,
     });
     return seen;

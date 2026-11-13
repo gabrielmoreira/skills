@@ -69,7 +69,7 @@ if (args.includes("--self-test")) {
   // The measure must refuse a case built to fool it. Here the confounder is a
   // scenario that has a fixture directory whose name merely starts with the
   // scenario id: a prefix match would count it as present.
-  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
+  const { mkdtempSync, mkdirSync, rmSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const root = mkdtempSync(join(tmpdir(), "cov-selftest-"));
   mkdirSync(join(root, "evals", "fixtures", "alpha-scenario-extended"), { recursive: true });

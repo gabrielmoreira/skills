@@ -12,7 +12,17 @@
  * 5. Both arms differ in exactly one thing: the files the skill was read from.
  */
 import { spawn } from "node:child_process";
-import { cp, mkdir, mkdtemp, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
+import {
+  cp,
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rename,
+  rm,
+  stat,
+  writeFile,
+} from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
@@ -333,7 +343,11 @@ function failureOf(stage: string, cause: unknown): Failure {
  * The skill text a sample starts with, read from the arm's own copy so each
  * arm is handed exactly the bytes it is measured on. Files are passed whole.
  */
-async function preloadText(arm: Arm, target: Target, preload: Preload): Promise<string | undefined> {
+async function preloadText(
+  arm: Arm,
+  target: Target,
+  preload: Preload,
+): Promise<string | undefined> {
   if (preload === "off" || !arm.dir) return undefined;
   const files = ["SKILL.md"];
   if (preload === "target" && target.kind === "rule") files.push(target.path);
@@ -879,7 +893,11 @@ export async function runPairedBaseline(
   });
   let baselineRun: Run;
   try {
-    baselineRun = await evaluateArm({ ...shared, arm: "baseline", preparedArm: baseline }, deps, model);
+    baselineRun = await evaluateArm(
+      { ...shared, arm: "baseline", preparedArm: baseline },
+      deps,
+      model,
+    );
   } finally {
     if (baseline.dir) await removeDir(baseline.dir);
   }

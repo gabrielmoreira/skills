@@ -447,7 +447,10 @@ export async function ompRun(options: RunOptions): Promise<RunResult> {
   if (options.systemPrompt) args.push("--append-system-prompt", options.systemPrompt);
 
   const { promise, resolve, reject } = Promise.withResolvers<RunResult>();
-  const child = spawnImpl("omp", args, { stdio: ["ignore", "pipe", "pipe"], env: agentEnvironment() });
+  const child = spawnImpl("omp", args, {
+    stdio: ["ignore", "pipe", "pipe"],
+    env: agentEnvironment(),
+  });
   let stream = "";
   let lastProgressAt: string | null = null;
   const pending = { stdout: "", stderr: "" };

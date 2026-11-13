@@ -239,7 +239,13 @@ test("runPairedBaseline: preload hands each skill arm its own text and the contr
           requests.push(request);
           return { conclusion: concluded, stream: "{}" };
         },
-        judge: async () => ({ qualityScore: 1, criteriaResults: [], decided: 1, met: 1, unknown: [] }),
+        judge: async () => ({
+          qualityScore: 1,
+          criteriaResults: [],
+          decided: 1,
+          met: 1,
+          unknown: [],
+        }),
       },
     );
     const of = (arm: string) => requests.find((request) => request.arm === arm)!.systemPrompt;
@@ -320,7 +326,13 @@ test("runPairedBaseline: no sample can see another sample's workspace", async (t
         siblings.push(entries.filter((entry) => entry !== basename(request.cwd)));
         return { conclusion: concluded, stream: "{}" };
       },
-      judge: async () => ({ qualityScore: 1, criteriaResults: [], decided: 1, met: 1, unknown: [] }),
+      judge: async () => ({
+        qualityScore: 1,
+        criteriaResults: [],
+        decided: 1,
+        met: 1,
+        unknown: [],
+      }),
     },
   );
 
@@ -357,12 +369,22 @@ test("runPairedBaseline: an arm's skill copy does not exist while the other arm 
         visible[request.arm]!.push(...fresh.map((entry) => entry.split("-")[1]!));
         return { conclusion: concluded, stream: "{}" };
       },
-      judge: async () => ({ qualityScore: 1, criteriaResults: [], decided: 1, met: 1, unknown: [] }),
+      judge: async () => ({
+        qualityScore: 1,
+        criteriaResults: [],
+        decided: 1,
+        met: 1,
+        unknown: [],
+      }),
     },
   );
 
   assert.deepEqual(visible, { baseline: ["baseline"], candidate: ["candidate"] });
-  assert.deepEqual((await armCopies()).filter((entry) => !before.has(entry)), [], "an arm copy outlived the run");
+  assert.deepEqual(
+    (await armCopies()).filter((entry) => !before.has(entry)),
+    [],
+    "an arm copy outlived the run",
+  );
 });
 
 test("evaluateTargets: concurrent samples never share a task and results keep plan order", async (t) => {
@@ -379,7 +401,13 @@ test("evaluateTargets: concurrent samples never share a task and results keep pl
     armRef: "none" as const,
     concurrency,
   });
-  const judge = async () => ({ qualityScore: 1, criteriaResults: [], decided: 1, met: 1, unknown: [] });
+  const judge = async () => ({
+    qualityScore: 1,
+    criteriaResults: [],
+    decided: 1,
+    met: 1,
+    unknown: [],
+  });
   const running: string[] = [];
   let most = 0;
   const overlaps: string[][] = [];
@@ -487,7 +515,11 @@ test("evaluateTargets: an identical run is reused from the cache unless forced, 
   const recovered = await evaluateTargets(options(), deps);
   assert.equal(generated, 14, "a truncated cache file is a miss, not a crash");
   assert.deepEqual(hits(recovered), [false, false]);
-  assert.deepEqual(hits(await evaluateTargets(options(), deps)), [true, true], "and it is rewritten whole");
+  assert.deepEqual(
+    hits(await evaluateTargets(options(), deps)),
+    [true, true],
+    "and it is rewritten whole",
+  );
 });
 
 test("control profile characterization excludes skills while preserving execution settings", async (t) => {
