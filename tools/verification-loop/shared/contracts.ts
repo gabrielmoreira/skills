@@ -204,7 +204,7 @@ export type ModelPreflight = z.infer<typeof ModelPreflight>;
 
 export const Run = z.looseObject({
   ranAt: iso,
-  command: z.enum(["evaluate", "compare", "optimize"]),
+  command: z.enum(["evaluate", "compare"]),
   model: nonEmpty,
   partition: z.enum(["development", "confirmation"]).optional(),
   preflight: ModelPreflight.optional(),
@@ -311,16 +311,6 @@ export const Comparison = z.looseObject({
   scope: z.enum(["configuration-local", "transfer-confirmed"]),
 });
 
-export const Optimization = z.looseObject({
-  ranAt: iso,
-  target: nonEmpty,
-  partition: z.enum(["development", "confirmation"]).optional(),
-  budget: z.number().int().positive(),
-  candidates: z.array(z.looseObject({ id: nonEmpty, path: nonEmpty, comparisonRef: nonEmpty })),
-  retained: z.looseObject({ id: nonEmpty, reason: nonEmpty }).nullable(),
-  failures: z.array(Failure),
-});
-
 export const Report = z.looseObject({
   command: nonEmpty,
   generatedAt: iso,
@@ -339,7 +329,6 @@ export const CONTRACTS = {
   "vloop/failure": Failure,
   "vloop/fixture": Fixture,
   "vloop/metric-record": MetricRecord,
-  "vloop/optimization": Optimization,
   "vloop/report": Report,
   "vloop/router-index": RouterIndex,
   "vloop/run": Run,
@@ -361,7 +350,6 @@ export type EvalManifest = z.infer<typeof EvalManifest>;
 export type Failure = z.infer<typeof Failure>;
 export type Fixture = z.infer<typeof Fixture>;
 export type MetricRecord = z.infer<typeof MetricRecord>;
-export type Optimization = z.infer<typeof Optimization>;
 export type Report = z.infer<typeof Report>;
 export type RouterIndex = z.infer<typeof RouterIndex>;
 export type Run = z.infer<typeof Run>;

@@ -3,7 +3,7 @@
  * model or git.
  *
  * lint, verify, standardize, and report are tested end to end against a
- * throwaway skills root. evaluate, compare, and optimize are tested at their
+ * throwaway skills root. evaluate and compare are tested at their
  * refusal boundary: no scenario matched is an exit-2 before any model call or
  * git ref is touched, which is the behavior that keeps those commands safe to
  * invoke by accident.
@@ -29,7 +29,6 @@ test("parseArgs maps every command with its defaults", () => {
     "evaluate",
     "judge",
     "compare",
-    "optimize",
     "report",
   ]) {
     const options = optionsOf([command]);
@@ -42,7 +41,6 @@ test("parseArgs maps every command with its defaults", () => {
     assert.equal(options.timeoutSeconds, 600);
     assert.equal(options.baselineRef, "HEAD");
     assert.equal(options.candidateRef, "worktree");
-    assert.equal(options.budget, 3);
     assert.equal(options.write, false);
     assert.equal(options.file, null);
     assert.equal(options.metrics, ".local/verification-loop/metrics");
@@ -66,7 +64,6 @@ test("parseArgs reads selectors, flags, and numerics", () => {
   ]);
   assert.equal(compare.baselineRef, "abc123");
   assert.equal(compare.candidateRef, "worktree");
-  assert.equal(optionsOf(["optimize", "x", "--budget", "5"]).budget, 5);
   assert.equal(optionsOf(["report", "--metrics", "some/dir"]).metrics, "some/dir");
   assert.equal(optionsOf(["evaluate", "x", "--model", "m"]).model, "m");
   assert.equal(optionsOf(["evaluate", "x", "--scenario", "s1"]).scenario, "s1");
@@ -355,10 +352,10 @@ test("vloop standardize keeps a declared confirmation file held out", async (t) 
   assert.match(manifest, /"development": \[\s*"cases.ts",\s*"more.ts"\s*\]/, manifest);
 });
 
-test("vloop evaluate, compare, and optimize refuse before spending without scenarios", async (t) => {
+test("vloop evaluate and compare refuse before spending without scenarios", async (t) => {
   const { base, root } = await fixture();
   t.after(() => rm(base, { recursive: true, force: true }));
-  for (const command of ["evaluate", "compare", "optimize"]) {
+  for (const command of ["evaluate", "compare"]) {
     const result = await runCli([command, "demo", "--root", root]);
     assert.equal(result.code, 2, `${command}: ${result.output}`);
     assert.match(result.output, /no scenario/);
@@ -678,7 +675,7 @@ test("judge reports concluded samples whose scenario no selector loaded, instead
 });
 
 test("unknown scenario partitions are usage errors before any work", async () => {
-  for (const command of ["evaluate", "compare", "optimize"]) {
+  for (const command of ["evaluate", "compare"]) {
     const result = await runCli([command, "--partition", "training"]);
     assert.equal(result.code, 2);
     assert.match(result.output, /partition needs development or confirmation/);
@@ -772,7 +769,7 @@ test("CLI evaluation partitions keep held-out scenarios quarantined and record s
       );
     }
   }
-  for (const command of ["evaluate", "compare", "optimize"]) {
+  for (const command of ["evaluate", "compare"]) {
     for (const [partition, scenario] of [
       ["development", "confirmation-task"],
       ["confirmation", "development-task"],
@@ -796,23 +793,6 @@ test("CLI evaluation partitions keep held-out scenarios quarantined and record s
       assert.match(result.output, /no scenario/);
     }
   }
-  const selected = await runCli(
-    [
-      "optimize",
-      "skill:demo",
-      "--root",
-      root,
-      "--partition",
-      "confirmation",
-      "--scenario",
-      "confirmation-task",
-      "--judge-model",
-      "not-validated",
-    ],
-    refuseUnexpectedGeneration,
-  );
-  assert.equal(selected.code, 2);
-  assert.match(selected.output, /JUDGE_NOT_VALIDATED/);
   const heldOnly = await fixture();
   t.after(() => rm(heldOnly.base, { recursive: true, force: true }));
   const heldEvals = join(heldOnly.root, "demo", "evals");
@@ -830,7 +810,7 @@ test("CLI evaluation partitions keep held-out scenarios quarantined and record s
     join(heldEvals, "held.ts"),
     'export default [{ id: "held", target: { kind: "skill" }, task: "held-out task", criteria: { must: ["answers"], mustNot: [] } }];\n',
   );
-  for (const command of ["evaluate", "compare", "optimize"]) {
+  for (const command of ["evaluate", "compare"]) {
     const empty = await runCli(
       [
         command,

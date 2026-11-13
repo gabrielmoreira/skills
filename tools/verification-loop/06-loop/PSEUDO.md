@@ -6,11 +6,11 @@ Phase 6 is the only layer that executes agents and the only layer that may suppo
 
 ## Inputs
 
-- `skills/<skill>/evals/manifest.json` (`vloop/eval-manifest`).
-- `skill/*.json` and `rules/<rule>/*.json` (`vloop/scenario`).
+- `skills/<skill>/evals/manifest.ts` (`vloop/eval-manifest`).
+- The scenario files the manifest lists under `development` and `confirmation` (`vloop/scenario`).
 - Referenced workspaces and deterministic verifiers.
 - Exact OMP model selector or a provider shorthand that resolves to exactly one advertised model.
-- Explicit sample count, timeout, and revision budget.
+- Explicit sample count and timeout.
 
 ## Output
 
@@ -100,7 +100,7 @@ Invariants:
 
 Start with 3–5 tasks and at least four samples per arm for a directional screen. Confirmation tasks are disjoint from development tasks.
 
-Evaluate, compare, and optimize select the `development` partition by default. Held-out confirmation scenarios run only with explicit `--partition confirmation`; `--partition development` is the explicit default. Partition filtering precedes `--scenario`, so naming a held-out scenario cannot bypass quarantine. Unknown partition values are usage errors (exit 2); an empty filtered set refuses before readiness, revision generation, or samples. The selected partition is recorded on run/comparison/optimization documents and printed in CLI summaries and Markdown reports; old runs may omit it.
+Evaluate and compare select the `development` partition by default. Held-out confirmation scenarios run only with explicit `--partition confirmation`; `--partition development` is the explicit default. Partition filtering precedes `--scenario`, so naming a held-out scenario cannot bypass quarantine. Unknown partition values are usage errors (exit 2); an empty filtered set refuses before readiness or samples. The selected partition is recorded on run and comparison documents and printed in CLI summaries and Markdown reports; old runs may omit it.
 
 ## Coverage
 
@@ -121,7 +121,7 @@ replayDiff(recordedSessions, changedSkills) -> diff
     same recording + same instrument stamp -> same deterministic observations
 ```
 
-## Stage C — Trace-conditioned repair
+## Stage C — Trace-conditioned repair (not implemented)
 
 ```
 repairCycle(skill, budget) -> retainedRevision
@@ -132,7 +132,7 @@ repairCycle(skill, budget) -> retainedRevision
     confirm survivors on quarantined tasks and a second executor
 ```
 
-Every retained revision ships its inverse: defect, pair, delta, model stamp, cost, and limitations.
+No command implements this stage. The `optimize` command that stood here generated a revision from scenario criteria alone, kept any positive quality delta on the partition it selected on, and could write it back; it skipped the diagnosis, the guardrails and the confirmation this stage requires, so it was removed. A revision is written by hand and measured with `compare`.
 
 ## Stage D — Feedback
 
@@ -145,7 +145,6 @@ vloop lint <skill>
 vloop evaluate <skill> --model <provider-or-selector> --samples <n> --timeout <seconds> [--partition development|confirmation]
 vloop judge <run>
 vloop compare <skill> --baseline-ref HEAD --candidate-ref worktree [--partition development|confirmation]
-vloop optimize <skill> --budget <n> [--partition development|confirmation]
 vloop report [--file <compare.run.json>]
 ```
 
@@ -156,7 +155,7 @@ The CLI validates contracts before spending calls and writes metric records for 
 1. **No delta, no claim.**
 2. **Completion and quality stay separate.**
 3. **No concluded answer, no quality denominator.**
-4. **Revision budget is explicit and recorded.**
+4. **A revision is registered with its prediction before it is measured.**
 5. **Confirmation cases are quarantined and disjoint.**
 6. **Transfer or annotate.**
 7. **Everything is version-stamped, never alias-only.**

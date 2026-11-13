@@ -137,13 +137,6 @@ export const INSTRUMENTS: Record<string, Instrument> = {
     pairs: [],
     note: "C3 wording fragility; KNOWN LIMIT (2026-09-19): cannot separate the enshrined-wording field pair bare (0.15/0.37); only defect-naming framing separates (0.83/0.51) and that is leading. Neutral framing and atomic missing-word spans do not separate.",
   },
-  "eval-lint/scenario-battery": {
-    phase: 4,
-    spec: "04-eval-lint/PSEUDO.md",
-    status: "screen",
-    pairs: [],
-    note: "per-scenario battery (realism, answerability, leakage, redundancy, tier honesty, over-application pressure), licensed by the jev-audit scenario battery which validated the dictated-criterion check against hand-verified leaks",
-  },
   "result-judging/profile": {
     phase: 5,
     spec: "05-result-judging/PSEUDO.md",

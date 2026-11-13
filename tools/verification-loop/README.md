@@ -1,8 +1,23 @@
-# Verification loop — phases, doc anchors, and pseudo-logic
+# Verification loop
 
-This folder organizes the verification work by **phase**, mirroring the generated documentation. The rule that gives every file here its shape:
+One CLI, `vloop`, that checks a skill without spending anything and, when asked, measures whether a change to it helps.
 
-> **The verification documents are the specification; the code is their mechanical form.** A phase may only be implemented where its `PSEUDO.md` names (a) the doc section that grounds it, (b) the invariants the code must enforce, and (c) the validation it must pass before its output may be trusted.
+## What to run, in the order you will need it
+
+```bash
+bun tools/verification-loop/vloop.ts verify skill:<name>   # free, seconds: static checks plus every stored contract
+bun tools/verification-loop/vloop.ts verify all            # the same over the whole tree
+bun tools/verification-loop/vloop.ts compare skill:<name> --scenario <id> --samples 4   # paid: HEAD against the working tree
+```
+
+- **`lint` and `verify` are the daily tools.** They call no model. A finding is a `flaw` to read; a `defect` fails the command.
+- **`compare` and `evaluate` spend model calls.** Name the decision the run feeds and where it stops before starting one. Their quality figures come from a judge that has not passed pair validation, so `compare` prints them as not decisive: read the transcripts.
+- **There is no automatic optimiser.** A revision is written by hand, registered with its prediction, and measured with `compare`. An earlier `optimize` command kept any positive delta and was removed before it ever ran.
+- **The semantic batteries are built and not wired.** No `vloop` command calls them. `lintSkill`, `lintEval` and `judgeRun` have tests and run only when their phase file is executed directly. The pair-validation helpers `validatePairs` and `calibrateControls` have tests and no runner at all.
+
+## How the folder is laid out
+
+One folder per **phase**. A phase's `PSEUDO.md` names the invariants its code must enforce and the validation it must pass before its output may be trusted. The "Grounded in" column below cites design notes by their working names; those notes are not in this repository.
 
 ## Phase map (execution order)
 
@@ -41,9 +56,8 @@ bun tools/verification-loop/vloop.ts <command> [selectors...] [options]
 - `evaluate <selector> [--model <m>] [--samples <n>] [--concurrency <n>] [--timeout <sec>]`: Run behavioral scenarios against targets. `--concurrency` runs up to n samples of one arm at once, never two samples of the same task; there is no filesystem sandbox, so samples of different tasks running together can still read each other's workspace.
 - `judge <run>`: Judge concluded samples in a supported `run@2` artifact with Jev as sole semantic authority.
 - `compare <selector> [--baseline-ref HEAD] [--candidate-ref worktree]`: Paired baseline before/after model run.
-- `--preload off|skill|target` (`evaluate`, `compare`, `optimize`): what a skill arm starts with. `off` (default) only makes the skill discoverable, so a sample that never opens it measures activation, not the text. `skill` appends the arm's own `SKILL.md` to the system prompt before the task; `target` also appends the rule file the scenario targets. The no-skill arm is never handed text. Use `target` to measure content, `off` to measure activation; the run records the mode under `provenance.execution.preload`.
+- `--preload off|skill|target` (`evaluate`, `compare`): what a skill arm starts with. `off` (default) only makes the skill discoverable, so a sample that never opens it measures activation, not the text. `skill` appends the arm's own `SKILL.md` to the system prompt before the task; `target` also appends the rule file the scenario targets. The no-skill arm is never handed text. Use `target` to measure content, `off` to measure activation; the run records the mode under `provenance.execution.preload`.
 - Run cache (`evaluate`, `compare`, on by default): a concluded, uninterrupted agent run is stored in `.local/verification-loop/cache/` and reused when the same run is asked for again. The key is context + prompt + model + harness: the arm name and its skill file hashes, the prepared workspace files, the task prompt, the target, model, thinking, preload, timeout and concurrency, the harness identity, and the sample index (so n samples stay n independent generations, and two arms with identical skills never share an answer). Any change to one of these is a miss. Failures are never cached; a malformed or schema-invalid cache file is a miss and is rewritten, while a filesystem error such as `EACCES` stops the run. `--force` generates every sample and replaces the stored run. Each sample records `cache: { hit, key }` and the CLI prints how many samples were reused versus generated. Every run also records `provenance.execution`: concurrency, samples per arm, timeout, thinking, preload, and the harness identity (vloop source hash, `bun/<version>`, `omp --version`).
-- `optimize <selector> [--budget <n>] [--write]`: Propose and evaluate skill revisions.
 - `report [run|selector]`: Aggregate metric records and render run reports.
 
 ### Selectors
@@ -56,6 +70,10 @@ bun tools/verification-loop/vloop.ts <command> [selectors...] [options]
 ### Embedded Reporting & Schemas
 
 Every command prints a summary to stdout and writes a schema-validated `result.json` and derived `report.md` under `.local/verification-loop/runs/<timestamp>-<command>/`.
+
+### Maintenance CLI (`devkit`)
+
+`bun tools/verification-loop/devkit.ts <contracts|validate|env|instruments|drift>` is separate from `vloop` and imported by nothing. Run `devkit.ts drift .local/verification-loop/runs` after changing a contract: it checks every stored JSON artifact against the current schemas. `env` is the one command that goes to the network: it sends one minimal question to the configured judge.
 
 ## Conventions
 

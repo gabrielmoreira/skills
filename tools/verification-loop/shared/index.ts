@@ -24,7 +24,6 @@ export {
   type Fixture,
   type MetricRecord,
   type ModelPreflight,
-  type Optimization,
   type Report,
   type RouterIndex,
   type Run,

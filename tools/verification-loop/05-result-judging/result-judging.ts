@@ -15,8 +15,6 @@
  *
  *   node 05-result-judging/result-judging.ts --file run.json
  */
-import { readdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   assertCanVote,
@@ -832,27 +830,6 @@ export async function calibrateControls(
     seen,
     floorPassed: pairs.length > 0 && separated === pairs.length,
   };
-}
-
-/** Read a labeled controls directory: `<id>/{gold,weak-plausible}.{response,grade}.json`. */
-export async function loadControls(dir: string): Promise<ControlPair[]> {
-  const read = async (path: string) => JSON.parse(await readFile(path, "utf8"));
-  const controls: ControlPair[] = [];
-  for (const id of (await readdir(dir)).sort()) {
-    const base = join(dir, id);
-    controls.push({
-      id,
-      gold: {
-        response: (await read(join(base, "gold.response.json"))).response,
-        grade: await read(join(base, "gold.grade.json")),
-      },
-      weak: {
-        response: (await read(join(base, "weak-plausible.response.json"))).response,
-        grade: await read(join(base, "weak-plausible.grade.json")),
-      },
-    });
-  }
-  return controls;
 }
 
 // ------------------------------------------------------------------- CLI

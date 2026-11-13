@@ -205,8 +205,6 @@ function declaredContract(value: unknown, file: string): ContractDeclaration {
       has("ranAt", "model", "baseline", "candidate", "runRefs", "completionDelta", "qualityDelta")
     )
       return { id: "vloop/comparison" };
-    if (has("ranAt", "target", "budget", "candidates", "retained", "failures"))
-      return { id: "vloop/optimization" };
     if (has("at", "tool", "target", "jevCalls", "approxCostUsd", "inputs"))
       return { id: "vloop/metric-record" };
     if (has("verdict", "findings", "evidence", "unknown", "meta")) return { id: "vloop/verdict" };
