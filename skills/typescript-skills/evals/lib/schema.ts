@@ -12,7 +12,10 @@ export function validateScenario(scenario: import("../evals.types.ts").EvalScena
   }
   if (!scenario.bundle || typeof scenario.bundle !== "string") errors.push("bundle is required");
   if (!scenario.prompt || typeof scenario.prompt !== "string") errors.push("prompt is required");
-  if (!Array.isArray(scenario.must) || scenario.must.length === 0) errors.push("must must be a non-empty array");
+  // A scenario that must not activate has nothing a grader reads, so its `must` is empty.
+  const negative = scenario.activation?.shouldActivate === false;
+  if (!Array.isArray(scenario.must)) errors.push("must must be an array");
+  else if (scenario.must.length === 0 && !negative) errors.push("must must be a non-empty array");
   if (!Array.isArray(scenario.mustNot)) errors.push("mustNot must be an array");
 
   if (scenario.activation !== undefined) {
