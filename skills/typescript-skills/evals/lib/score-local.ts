@@ -47,6 +47,14 @@ if (scenarioFailures.length) {
 const scenarioById = new Map(scenarios.map((scenario) => [scenario.id, scenario]));
 const grades = (await Promise.all(args.grades.map(loadGrades))).flat();
 
+// An activation-only scenario has no `must`; deriveScore would return 0 for it.
+const unscorable = grades.filter((grade) => scenarioById.get(grade.scenarioId)?.must.length === 0);
+if (unscorable.length) {
+  console.error("No answer criteria to score; use score-activation.ts for:");
+  for (const grade of unscorable) console.error(`  ${grade.scenarioId}`);
+  process.exit(1);
+}
+
 let failed = false;
 let total = 0;
 let scoreSum = 0;
