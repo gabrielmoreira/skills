@@ -72,12 +72,12 @@ Choose the appropriate path:
 
 **Size it to the claim before step 1.**
 
-- **One behaviour, or a cost change:** steps 1 to 4, then 6. Run the three to six
-  scenarios the edit targets plus the guardrail scenarios it must not move, four
-  samples an arm, more where one scenario carries the decision. Claim only what
-  those scenarios show.
-- **The whole skill:** better than none, safe to publish, a template for others.
-  All six steps.
+- **One behaviour, or a cost change:** a screen, steps 1 to 4 then 6. Run the
+  three to six scenarios the edit targets plus the guardrail scenarios it must
+  not move, four samples an arm, more where one scenario carries the decision. A
+  keep decided here is recorded as screened, not confirmed, and states no effect.
+- **The whole skill, or any effect claim:** better than none, safe to publish, a
+  template for others. All six steps.
 - **Name the budget before the first paid call.** When it is spent on flat
   results, keep the simpler text. That stop is a cost decision, not evidence that
   nothing better exists.
