@@ -82,22 +82,22 @@ still get the argument.
 
 ## What the checks are
 
-Everything runs on bare node. No install, no toolchain, no dependency.
+The collection's checks run on Bun through one command line,
+`tools/verification-loop/vloop.ts`. The static ones call no model. The scripts
+this section used to list were retired on 2026-10-02;
+[CONTRACT-MAP.md](../tools/verification-loop/CONTRACT-MAP.md) records what
+replaced each one.
 
-| Script | What it proves |
+| Command | What it proves |
 | --- | --- |
-| `check-all.mjs` | the whole suite, with totals that compare between runs |
-| `verify-skill.mjs` | 16 structural invariants, frontmatter validation included |
-| `mutate-skill.mjs` | that each invariant fires for its own reason |
-| `readability.mjs` | prose share, bullets, bold, clause density, paragraph length |
-| `check-yaml-parity.mjs` | the built-in frontmatter parser against a full YAML one |
-| `route-baseline.mjs` | how many scenarios a router with no understanding solves |
-| `run-activation.mjs` | activation and routing against a real agent, two arms |
-| `tests/grading.test.mjs` | the graders, which are the code most able to lie |
-| `tests/no-local-paths.test.mjs` | that no committed file names the machine that wrote it |
+| `bun run check` | `vloop verify all`: the static checks plus every stored contract |
+| `bun run lint` | `vloop lint all`: skills, rules, prompts and eval criteria |
+| `bun test tools/verification-loop/` | the tools themselves, offline |
+| `vloop compare <selector>` | two versions of a skill against the same scenarios, with a real agent |
 
-**A skill may add its own invariants on top of the portable ones.** Two do. They
-run from the same entry point, whatever they are written in.
+**A skill may add its own invariants on top of the portable ones.** Two do, each
+from its own script: `node skills/evidence-backed-review/evals/invariants.mjs`
+and `node skills/typescript-skills/evals/run-evals.ts`.
 
 ## An eval that passes without the skill never failed
 
