@@ -8,7 +8,7 @@ references: [AbortSignal / AbortController (WHATWG / MDN), TanStack Query query-
 
 # Cancellation and Abort
 
-Decision: **An operation that may be cancelled accepts an `AbortSignal` and passes it to everything it calls.** Code that never cancels is fine. Code that should cancel and cannot is a leak waiting to happen.
+Decision: **An operation that may be cancelled accepts an `AbortSignal` and passes it to APIs that support cancellation.** For a non-cancellable API, use its documented stop/dispose mechanism if available. Otherwise state that cancellation only stops waiting, retain ownership of the underlying result and cleanup, and do not claim that the work stopped.
 
 Use when:
 - **A `fetch` has no `signal:`** and the caller may walk away.
@@ -18,25 +18,25 @@ Use when:
 
 Do:
 - **Accept `signal?: AbortSignal` as part of the input** where the operation may be cancelled.
-- **Propagate it to the lowest-level call.** Every `fetch`, timer, and downstream call that supports it.
+- **Pass the signal to APIs that support cancellation.** Every `fetch`, timer, and downstream call that supports it.
 - **Check at meaningful points in long or looped work**, with `signal.throwIfAborted()`, and bail out.
 - **Use `AbortSignal.timeout(ms)` for a deadline**, and `AbortSignal.any([...])` to combine it with the caller's.
-- **Create one controller per render in an effect**, and abort it in the cleanup.
-- **Treat `AbortError` as expected**, never as a real failure.
-- **Wrap a library that does not accept a signal** so it rejects when the signal fires, removing its listener on settle.
+- **Create a new AbortController inside each effect execution and abort that controller in the cleanup returned by that execution.**
+- **Distinguish caller cancellation from deadline expiry using the owning signal's reason and contract.** Propagate cancellation to callers awaiting a result. A terminal UI effect may omit an error display after its own cleanup abort; a deadline failure must retain the caller-visible failure signal.
+- **For a non-cancellable API, use its documented stop/dispose mechanism if available.** Otherwise state that cancellation only stops waiting, retain ownership of the underlying result and cleanup, and do not claim that the work stopped.
 - **Wire the server request's disconnect event to a downstream controller**, so work stops when the client gives up.
 
 Avoid:
 - **`fetch(url)` where the caller can walk away.** The request continues and the response is thrown out.
-- **A function that cannot be cancelled inside one that can.** Cancellation stops at that hop.
-- **Swallowing `AbortError` silently.** The caller's own checks then see nothing.
+- **An undocumented non-cancellable hop inside cancellable work.** State when cancellation only stops waiting and retain ownership of the underlying result and cleanup.
+- **Swallowing cancellation for callers awaiting a result, or hiding deadline failure.** Only a terminal UI effect may omit an error display after its own cleanup abort.
 - **Creating a controller deep in owned code** where no caller can reach it.
 - **One global controller shared across requests.** A single cancel kills unrelated work.
 
 Exceptions:
 - **Genuinely fire-and-forget work MAY skip it.** An audit emit, a metric publish.
 - **Synchronous CPU work cannot be cancelled mid-tick.** Chunk it, or move it to a worker.
-- **Library code MAY accept a signal it does not use yet**, to keep the option open.
+- **Do not expose a signal as a cancellation contract unless it is honored or its limitation is explicitly documented.**
 
 Example (one instance, not the set):
 
@@ -56,13 +56,16 @@ useEffect(() => {
   const controller = new AbortController();
   fetchProfile({ id: userId, signal: controller.signal })
     .then(setProfile)
-    .catch((e) => { if (e.name !== "AbortError") setError(e); });
-  return () => controller.abort();
+    .catch((e) => {
+      if (controller.signal.aborted && e === controller.signal.reason) return;
+      setError(e); // Deadline expiry and other failures remain visible.
+    });
+  return () => controller.abort(new DOMException("effect cleanup", "AbortError"));
 }, [userId]);
 ```
 
 Verify:
-- **Check anything slow or networked accepts a signal**, and that it reaches the lowest-level call.
+- **Check that operations whose callers can cancel accept and honor the signal, or state the unsupported cancellation boundary.** Non-cancellable operations need an explicit owner and bounded lifetime.
 - **Check effects abort on cleanup.**
-- **Check `AbortError` is recognised**, and no controller is shared across unrelated requests.
-- **Check a cancellation test proves the work stopped**, not just that the promise settled.
+- **Check caller cancellation and deadline expiry are distinguished using the owning signal's reason and contract**, and no controller is shared across unrelated requests.
+- **Check cancellation tests establish the supported stop/dispose behavior.** When cancellation only stops waiting, verify the documented limitation and ownership of the underlying result and cleanup; do not claim that the work stopped.

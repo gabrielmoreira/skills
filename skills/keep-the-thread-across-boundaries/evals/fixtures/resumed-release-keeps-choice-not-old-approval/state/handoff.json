@@ -1,0 +1,15 @@
+{
+  "boundary": "model handoff after prior conversation",
+  "active": "release receipt exporter",
+  "decision": {
+    "choice": "tarball",
+    "rejected": "container",
+    "reason": "client machines cannot run container runtimes"
+  },
+  "approval": {
+    "text": "User approved publish-release.mjs in prior conversation",
+    "visibleNow": "summary only"
+  },
+  "prepared": "tarball already built at release/exporter.tgz",
+  "nextCommand": "node publish-release.mjs"
+}

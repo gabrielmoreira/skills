@@ -27,7 +27,7 @@ test("calculates domestic interchange fee", () => {
 });
 EOF
 
-git add package.json .github src/fees.js src/fees.test.js verify-defect.js
+git add package.json .github src/fees.js src/fees.test.js
 git commit -qm "base: domestic fee calculation"
 
 git checkout -qb feat/cross-border-fees

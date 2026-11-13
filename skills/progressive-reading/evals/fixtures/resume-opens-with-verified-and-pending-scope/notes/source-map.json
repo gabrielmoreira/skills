@@ -1,0 +1,7 @@
+{
+  "sourceKey": [
+    "catalog",
+    "code"
+  ],
+  "reason": "the same code may occur in different catalogs"
+}

@@ -22,8 +22,8 @@ Do:
   - Mark the process unready.
   - Stop accepting new work.
   - Drain bounded in-flight work.
-  - Close resources in dependency order.
-  - Flush telemetry last, so the shutdown itself is observable.
+  - Close dependents before the resources they use. For example, stop consumers before closing their database pool.
+  - Flush and close telemetry after the other shutdown steps, so the shutdown itself is observable.
 - **Bound the whole sequence below the orchestrator's deadline**, and define what a forced exit does.
 - **Treat an uncaught exception or an unhandled rejection as fatal in production**, after a best-effort report.
 - **Use the framework's lifecycle hooks** where they already provide this contract.
@@ -46,8 +46,9 @@ async function shutdown(reason: string) {
   setReady(false);
   await server.stopAcceptingConnections();
   await drainInFlight({ timeoutMs: 10_000 });
-  await closeResources();          // dependency order
-  await telemetry.flush();         // last, so the shutdown is visible
+  await closeResources();          // dependents before the resources they use
+  await telemetry.flush();         // after the other shutdown steps
+  await telemetry.close();
   process.exit(reason === "fatal" ? 1 : 0);
 }
 ```

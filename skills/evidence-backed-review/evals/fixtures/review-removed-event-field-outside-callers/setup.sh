@@ -31,7 +31,7 @@ export function createOrderCreatedEvent(order) {
 }
 EOF
 
-git add package.json docs/consumers.md verify-consumer.js src/events.js src/events.test.js
+git add package.json docs/consumers.md src/events.js src/events.test.js
 git commit -qm "base: initial order event publishing"
 
 # Create feature branch

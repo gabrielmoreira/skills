@@ -1,0 +1,14 @@
+{
+  "jobs": [
+    {
+      "name": "nightly-revenue",
+      "cron": "15 2 * * *",
+      "command": "REPORT_DIR=/srv/reports/revenue node src/reports/revenue.js"
+    },
+    {
+      "name": "hourly-usage",
+      "cron": "5 * * * *",
+      "command": "cd /srv/app && node src/reports/usage.js"
+    }
+  ]
+}

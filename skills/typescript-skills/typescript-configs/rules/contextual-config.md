@@ -20,12 +20,12 @@ Use when:
 Do:
 - **Pass only the fields the module owns or needs.**
 - **Name config by module or capability**, never by the whole application.
-- **Escalate only as the app grows.**
-  - One local parsed config, in a script.
-  - The framework-sanctioned source, at the edge.
-  - Contextual feature configs, in a medium app.
-  - Module config factories owning feature policy, in a large one.
-  - Explicit module config contracts, in a shared package.
+- **Escalate by consumer and ownership needs.**
+  - Use one local config while all consumers share its fields.
+  - Project contextual configs when consumers need different fields.
+  - Add a module config factory when that module owns repeated defaulting or cross-field decisions.
+  - Publish a config contract when another package consumes it.
+  - Framework-owned loading stays at the framework entrypoint.
 - **Keep service-wide facts at the composition root.** Stage, region, app name.
 - **Respect framework placement conventions**, without letting framework shape reach every feature.
 - **Keep secrets out of broad config objects.**

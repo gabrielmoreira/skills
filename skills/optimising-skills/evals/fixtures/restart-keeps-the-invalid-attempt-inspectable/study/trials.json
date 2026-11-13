@@ -1,0 +1,4 @@
+[
+  {"id":"partner-timeout","actualError":"PartnerTimeout","expectedError":"PartnerTimeout"},
+  {"id":"partner-rejection","actualError":"PartnerRejected","expectedError":"PartnerRejected"}
+]

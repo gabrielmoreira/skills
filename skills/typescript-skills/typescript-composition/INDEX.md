@@ -4,7 +4,7 @@
 
 **This table is a gate, not a checklist.** Match the left column against what you can see in the code.
 
-- **Enter at the matched row, and read a second where the code matches two.** Say which of them owns the decision and why the other applies. What costs is reading every row, not reading two.
+- **Read all gate rows; open only the rule files whose visible conditions apply.** If several apply, state the primary decision and why each additional rule is needed.
 
 | If you see... | Read |
 | --- | --- |

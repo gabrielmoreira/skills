@@ -1,18 +1,14 @@
 ---
 name: progressive-reading
 description: >-
-  Make an answer easier to start, scan, pause, and resume without making it
-  shallower: a reply that is correct but too dense to enter, a wall of text with
-  the useful part buried, a summary that dropped the caveat that mattered, or
-  prose that reads as machine-generated. Covers useful-answer-first ordering,
-  short paragraphs, literal headings, preserved nuance, and a small diagram where
-  structure is the difficulty. Use when the user says "I do not understand",
-  "explain this more simply", "make this clearer", "too dense", "break it into
-  parts", "step by step", or "without losing the details". Not for shortening at the
-  cost of accuracy, not for compressing an ordered procedure or a security
-  warning, and not for a draft that sounds generated rather than dense, which
-  is a question about voice and belongs elsewhere. An answer nobody can get into was not
-  delivered, and one shortened until it is wrong was not either.
+  Use when an answer is correct but hard to get into: too dense, a wall of text
+  with the useful part buried, or a summary that dropped the caveat that
+  mattered. Use when the user says "I do not understand", "explain this more
+  simply", "make this clearer", "too dense", "break it into parts", "step by
+  step", or "without losing the details". An answer nobody can get into was not
+  delivered, and one shortened until it is wrong was not either. Not for
+  shortening at the cost of accuracy, compressing an ordered procedure or a
+  security warning, or a draft that sounds generated rather than dense.
 ---
 
 # Progressive Reading

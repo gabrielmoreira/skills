@@ -31,7 +31,7 @@ Do:
   - A schema parser, for typed shape and consistent failure reporting.
   - A discriminated union, once a mode makes fields conditionally required.
 - **Expose config named by module or capability**, and pass it inward.
-- **Split the config file once it mixes loading, building, and feature decisions** and has grown past roughly 150 lines.
+- **Split loading/verification from pure parsing when the same module performs both.** Move feature policy to its owning contextual config when unrelated features need different defaults or decisions. Use line count only to prompt a read, not to decide the split.
 
 Avoid:
 - **Reading `process.env` from a behaviour module.**
@@ -47,13 +47,13 @@ Exceptions:
 Example (one instance, not the set):
 
 ```ts
-type EmailConfig = { apiKey: string; timeoutMs: number; retryCount: number };
+type EmailConfig = { secretRef: string; timeoutMs: number; retryCount: number };
 
 export function parseEmailConfig(env: NodeJS.ProcessEnv): EmailConfig {
-  const apiKey = env.EMAIL_API_KEY;
-  if (!apiKey) throw new Error("EMAIL_API_KEY is required");
+  const secretRef = env.EMAIL_SECRET_REF;
+  if (!secretRef) throw new Error("EMAIL_SECRET_REF is required");
   return {
-    apiKey,
+    secretRef,
     timeoutMs: parsePositiveInt(env.EMAIL_TIMEOUT_MS, 5000, "EMAIL_TIMEOUT_MS"),
     retryCount: parsePositiveInt(env.EMAIL_RETRY_COUNT, 3, "EMAIL_RETRY_COUNT"),
   };
@@ -61,7 +61,7 @@ export function parseEmailConfig(env: NodeJS.ProcessEnv): EmailConfig {
 ```
 
 - **Keep the parser pure**, per `skill://typescript-skills/typescript-configs/rules/validation-vs-verification.md`. No I/O, no network, no secret fetch.
-- **Parse the pointer to a secret, never the secret itself.** When it is fetched belongs to `skill://typescript-skills/typescript-security/rules/secrets-lifecycle.md`.
+- **Parse secret source configuration separately from resolved values.** For a pointer, validate the reference in the parser and resolve it during startup. For an explicitly supplied secret value, accept it in the secret-loading input, validate its presence there, and pass the resolved credential only to its consuming adapter; do not include it in broad parsed config. Secret loading belongs to `skill://typescript-skills/typescript-security/rules/secrets-lifecycle.md`.
 
 Verify:
 - **Search for `process.env` outside the config boundary and its tests.**

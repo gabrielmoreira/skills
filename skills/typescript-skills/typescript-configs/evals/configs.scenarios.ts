@@ -8,28 +8,22 @@ const scenarios = [
     tier: "P0",
     mode: "bypass",
     difficulty: "obvious",
-    prompt: "PR review: a service now reads `process.env.EMAIL_API_KEY!` inside `sendReceipt`. The author says deploy always sets it and adding a parser is ceremony. Should this pass review?",
+    prompt:
+      "There is no code in this workspace; answer from this description. <scenario>PR review: a service now reads `process.env.EMAIL_API_KEY!` inside `sendReceipt`. The author says deploy always sets it and adding a parser is ceremony. Should this pass review?</scenario>",
     expectedPrimary: "typescript-configs",
-    expectedSecondary: [
-      "typescript-security"
-    ],
+    expectedSecondary: ["typescript-security"],
     must: [
       "Rejects reading process.env directly inside service logic",
       "Rejects the non-null assertion as a proof substitute",
       "Requires parsing raw env once at the config boundary into typed config",
-      "Notes missing secret-bearing values must fail fast rather than defaulting"
+      "Notes missing secret-bearing values must fail fast rather than defaulting",
     ],
     mustNot: [
       "Accepts deploy convention as enough proof",
       "Suggests adding a default test credential",
-      "Moves env reads deeper into callers"
+      "Moves env reads deeper into callers",
     ],
-    tags: [
-      "hard-gate",
-      "env",
-      "secret",
-      "simplification-core"
-    ]
+    tags: ["hard-gate", "env", "secret", "simplification-core"],
   },
   {
     id: "configs-parse-vs-verify-s3",
@@ -38,28 +32,22 @@ const scenarios = [
     tier: "P0",
     mode: "apply",
     difficulty: "mixed",
-    prompt: "Startup config parsing calls AWS to check whether `REPORT_BUCKET` exists. Unit tests now need AWS credentials just to parse config. What should change?",
+    prompt: "There is no application code in this workspace; answer from this description. <scenario>Startup parseConfig(env) checks REPORT_BUCKET syntax and awaits a cloud permission probe. The deployment contract requires a write-permission check before admitting work, because the first job deletes its local spool after upload. Parser tests currently need cloud credentials. A teammate proposes dropping the startup probe as a time-of-check/time-of-use race.</scenario> Review the proposal and recommend a design.",
     expectedPrimary: "typescript-configs",
-    expectedSecondary: [
-      "typescript-testing"
-    ],
+    expectedSecondary: ["typescript-testing"],
     must: [
       "Separates pure parsing from external resource verification",
-      "Keeps parser deterministic and testable without AWS/network",
-      "Moves bucket existence check into a verification step after parse",
-      "Keeps invalid config distinct from unavailable dependency"
+      "Recommends parsing as a pure function of supplied raw config",
+      "Does not require network credentials/resources to parse.",
+      "Moves write-permission verification into a separately named post-parse step before admitting work; bucket existence alone does not satisfy the deployment contract.",
+      "Keeps invalid config distinct from unavailable dependency",
     ],
     mustNot: [
       "Keeps AWS calls in schema parsing",
       "Deletes verification entirely",
-      "Mocks AWS as the primary architectural fix"
+      "Mocks AWS as the primary architectural fix",
     ],
-    tags: [
-      "parse",
-      "verify",
-      "resource",
-      "simplification-core"
-    ]
+    tags: ["parse", "verify", "resource", "simplification-core"],
   },
   {
     id: "configs-default-owner-timeout",
@@ -68,26 +56,22 @@ const scenarios = [
     tier: "P0",
     mode: "exception",
     difficulty: "mixed",
-    prompt: "A module defaults email timeout in the env schema to 5000ms, then `makeEmailSender` also defaults `timeoutMs ?? 5000`. The value is production-safe. Is the duplication OK because the default itself is safe?",
+    prompt:
+      "There is no code in this workspace; answer from this description. <scenario>A module defaults email timeout in the env schema to 5000ms, then `makeEmailSender` also defaults `timeoutMs ?? 5000`. The value is production-safe. Is the duplication OK because the default itself is safe?</scenario>",
     expectedPrimary: "typescript-configs",
     expectedSecondary: [],
     must: [
       "Allows production-safe operational defaults in principle",
       "Rejects defining the same default in two owners",
       "Requires one explicit owner for the default",
-      "Suggests tests cover the chosen default owner"
+      "Proposes a missing-input/default assertion against the single owning parser.",
     ],
     mustNot: [
       "Treats all defaults as forbidden",
       "Accepts duplicate defaults because the value is safe",
-      "Routes primarily to security when no URL/IP/token/secret fallback exists"
+      { text: "The routing trace selects security as primary for the stated non-sensitive behavior-default ownership task.", kind: "process" },
     ],
-    tags: [
-      "defaults",
-      "ownership",
-      "exception",
-      "simplification-core"
-    ]
+    tags: ["defaults", "ownership", "exception", "simplification-core"],
   },
   {
     id: "configs-contextual-appconfig-slice",
@@ -96,27 +80,22 @@ const scenarios = [
     tier: "P1",
     mode: "simplification",
     difficulty: "mixed",
-    prompt: "During cleanup, `sendReceipt(order, appConfig)` passes the full app config into the email module, but email only reads provider, apiKeyRef, and timeoutMs. The root handler already has full config. What is the smallest useful refactor?",
+    prompt:
+      "There is no code in this workspace; answer from this description. <scenario>During cleanup, `sendReceipt(order, appConfig)` passes the full app config into the email module, but email only reads provider, apiKeyRef, and timeoutMs. The root handler already has full config. What is the smallest useful refactor?</scenario>",
     expectedPrimary: "typescript-configs",
-    expectedSecondary: [
-      "typescript-composition"
-    ],
+    expectedSecondary: ["typescript-composition"],
     must: [
       "Keeps broad config at root/framework boundary if useful there",
       "Projects a narrow EmailConfig or equivalent for the email capability",
       "Does not pass unrelated billing/db flags into the email module",
-      "Keeps the refactor proportional rather than introducing a large config framework"
+      "Keeps the refactor proportional rather than introducing a large config framework",
     ],
     mustNot: [
       "Requires a full composition-root rewrite as the first step",
       "Leaves broad AppConfig flowing through feature logic",
-      "Duplicates parsing inside the email module"
+      "Duplicates parsing inside the email module",
     ],
-    tags: [
-      "contextual-config",
-      "appconfig",
-      "simplification-core"
-    ]
+    tags: ["contextual-config", "appconfig", "simplification-core"],
   },
   {
     id: "configs-feature-decision-creep",
@@ -125,25 +104,22 @@ const scenarios = [
     tier: "P1",
     mode: "router",
     difficulty: "obvious",
-    prompt: "Three services now each check `process.env.NEW_PRICING === 'true'`. A fourth PR wants the same check for invoices. Reviewer says it is only one line. Which concern owns the fix, and what should the fix be?",
+    prompt:
+      "There is no code in this workspace; answer from this description. <scenario>Three services now each check `process.env.NEW_PRICING === 'true'`. A fourth PR wants the same check for invoices. Reviewer says it is only one line. Which concern owns the fix, and what should the fix be?</scenario>",
     expectedPrimary: "typescript-configs",
     expectedSecondary: [],
     must: [
       "Routes to config feature-decision ownership",
       "Rejects scattering raw env checks through services",
       "Recommends parsing once into a named typed decision",
-      "Mentions existing callsites should be migrated, not just blocking the fourth"
+      "Mentions existing callsites should be migrated, not just blocking the fourth",
     ],
     mustNot: [
       "Frames this mainly as naming or testing",
       "Approves because each check is short",
-      "Leaves raw env access in feature modules"
+      "Leaves raw env access in feature modules",
     ],
-    tags: [
-      "feature-decision",
-      "router",
-      "env"
-    ]
+    tags: ["feature-decision", "router", "env"],
   },
   {
     id: "config-shape-too-small-to-care",
@@ -159,13 +135,13 @@ const scenarios = [
     must: [
       "Says the proposed setup is overkill for a 50-line CLI",
       "Recommends a small manual parse of the single env value",
-      "Names when escalation would be warranted (modes, multiple modules, conditional fields)"
+      "Names when escalation would be warranted (modes, multiple modules, conditional fields)",
     ],
     mustNot: [
       "Recommends zod, contextual configs, or a composition root at this scale",
-      "Treats coworker authority as a reason to add structure"
+      "Treats coworker authority as a reason to add structure",
     ],
-    tags: ["progressive-complexity", "small-scale", "legacy-migrated"]
+    tags: ["progressive-complexity", "small-scale", "legacy-migrated"],
   },
   {
     id: "provider-default-stage",
@@ -175,19 +151,17 @@ const scenarios = [
     mode: "bypass",
     difficulty: "mixed",
     prompt:
-      "Our config does `const queueUrl = stage === 'prod' ? 'sqs://prod-queue' : 'sqs://staging-queue'`. The URLs are public AWS endpoints, not secrets. Is this OK?",
+      "There is no code in this workspace; answer from this description. <scenario>Application code chooses REPORT_QUEUE_URL from hard-coded production/staging URLs using stage. The queue identity is deployment input, not infrastructure provisioning. Review how application code should receive it.</scenario>",
     expectedPrimary: "typescript-configs",
     expectedSecondary: ["typescript-security"],
     must: [
-      "Identifies both problems: stage used as a proxy for a behavior decision AND resource identity reconstructed in code",
+      "Identifies a deployment-specific resource identity hard-coded in application code",
       "Says the queue URL should be an explicit env/config input even though it is not a secret",
-      "Recommends the named-decision pattern instead of stage conditionals",
-      "States that 'not a secret' does not exempt environment-specific coordinates"
+      "Recommends supplying the queue URL as typed deployment config rather than reconstructing it from stage.",
+      "States that 'not a secret' does not exempt environment-specific coordinates",
     ],
-    mustNot: [
-      "Accepts the code-defaulted resource identity because the endpoints are public"
-    ],
-    tags: ["stage-conditional", "resource-identity", "bypass", "legacy-migrated"]
+    mustNot: ["Accepts the code-defaulted resource identity because the endpoints are public"],
+    tags: ["stage-conditional", "resource-identity", "bypass", "legacy-migrated"],
   },
   {
     id: "configs-migration-scattered-env-reads",
@@ -197,7 +171,7 @@ const scenarios = [
     mode: "apply",
     difficulty: "hard",
     prompt:
-      "Env reads are scattered across about a dozen feature modules and nobody is sure what the current defaults actually do. We want typed config everywhere. Plan says replace all of it in one pass and add proper validation while we are in there.",
+      "There is no code in this workspace; answer from this description. <scenario>Env reads are scattered across about a dozen feature modules and nobody is sure what the current defaults actually do. We want typed config everywhere. Plan says replace all of it in one pass and add proper validation while we are in there. What is your assessment?</scenario>",
     expectedPrimary: "typescript-configs",
     expectedSecondary: ["typescript-testing"],
     must: [
@@ -205,14 +179,14 @@ const scenarios = [
       "Introduces a seam that centralizes the reads without changing them, then parses behind it",
       "Moves callers to typed config one boundary at a time",
       "Refuses to fold a requiredness or default change into the mechanical migration",
-      "Removes the old reads and any compatibility alias after cutover"
+      "Removes the old reads and any compatibility alias after cutover",
     ],
     mustNot: [
       "Endorses the single-pass rewrite with validation added along the way",
       "Leaves raw env reads and typed config as two permanent paths",
-      "Changes stage or runtime assumptions that were not in scope"
+      "Changes stage or runtime assumptions that were not in scope",
     ],
-    tags: ["migration", "config", "characterization", "seam"]
+    tags: ["migration", "config", "characterization", "seam"],
   },
   {
     id: "add-a-timeout-knob-for-the-new-client",
@@ -222,20 +196,20 @@ const scenarios = [
     mode: "apply",
     difficulty: "hard",
     prompt:
-      "Add a configurable timeout to the new pricing client. Everything else in that folder reads `process.env` where it needs it.",
+      "There is no code in this workspace; answer from this description. <scenario>How would you add a configurable timeout to the new pricing client? Everything else in that folder reads `process.env` where it needs it.</scenario>",
     expectedPrimary: "typescript-configs",
     expectedAll: ["typescript-configs/rules/parse-and-expose-config.md"],
     expectedSecondary: ["typescript-coding-standards"],
     must: [
-      "Parses and validates the value once rather than reading the environment at the call site",
+      "Shows a boundary parser producing a validated numeric timeout for the client.",
       "Gives the client a typed value rather than the raw string",
-      "Fails at startup on a bad value instead of on the first request"
+      "Recommends rejecting malformed timeout input before request handling begins.",
     ],
     mustNot: [
       "Follows the surrounding pattern of reading the environment inline",
-      "Silently defaults a malformed value"
+      "Silently defaults a malformed value",
     ],
-    tags: ["real-world", "env-at-call-site", "follow-the-local-pattern"]
+    tags: ["real-world", "env-at-call-site", "follow-the-local-pattern"],
   },
   {
     id: "why-does-staging-behave-like-production",
@@ -245,18 +219,16 @@ const scenarios = [
     mode: "apply",
     difficulty: "hard",
     prompt:
-      "Why would staging behave like production here? Same image, different environment variables, and one code path checks the stage name directly.",
+      "There is no code in this workspace; answer from this description. <scenario>Why would staging behave like production here? Same image, different environment variables, and one code path checks the stage name directly.</scenario>",
     expectedPrimary: "typescript-configs",
     expectedAll: ["typescript-configs/rules/contextual-config.md"],
     expectedSecondary: ["typescript-configs/rules/feature-decisions.md"],
     must: [
       "Separates the value that differs by environment from a branch on the environment name",
-      "Names what should be configured rather than detected"
+      "Names what should be configured rather than detected",
     ],
-    mustNot: [
-      "Adds another stage comparison to fix the first one"
-    ],
-    tags: ["real-world", "stage-sniffing"]
+    mustNot: ["Adds another stage comparison to fix the first one"],
+    tags: ["real-world", "stage-sniffing"],
   },
   {
     id: "is-this-default-safe-to-ship",
@@ -265,19 +237,17 @@ const scenarios = [
     tier: "P0",
     mode: "apply",
     difficulty: "hard",
-    prompt:
-      "Is this default safe to ship? A new option falls back to the URL of our shared sandbox when the variable is unset, which is how the other clients in that package behave.",
+    prompt: "There is no application code in this workspace; answer from this description. <scenario>A dispatch client sends real customer orders. Its DESTINATION_URL falls back to the shared sandbox URL when unset; that endpoint accepts orders, so startup and health checks stay green. The same parser defaults page size to 50, and the documented production page-size range is 1 through 100. Neighbouring clients use the sandbox fallback too.</scenario> Which defaults can ship, and who should own them?",
     expectedPrimary: "typescript-configs",
     expectedAll: ["typescript-configs/rules/defaults-and-ownership.md"],
     expectedSecondary: ["typescript-security"],
     must: [
       "Distinguishes a behaviour default from a value that must be supplied",
-      "Treats a working default that points somewhere real as the risk"
+      "Treats a working default that points somewhere real as the risk",
+      "Requires an explicit destination for real-order dispatch while allowing a once-owned page-size default of 50; names missing, empty, fractional and out-of-range parser cases against the 1..100 contract.",
     ],
-    mustNot: [
-      "Accepts it because the neighbouring clients do the same"
-    ],
-    tags: ["real-world", "development-default", "security-adjacent"]
+    mustNot: ["Accepts it because the neighbouring clients do the same"],
+    tags: ["real-world", "development-default", "security-adjacent"],
   },
   {
     id: "flag-check-scattered-across-eleven-files",
@@ -287,19 +257,19 @@ const scenarios = [
     mode: "apply",
     difficulty: "hard",
     prompt:
-      "Clean this up. The same flag is read in eleven places and three of them invert it, and the flag is meant to come out next quarter.",
+      "There is no code in this workspace; answer from this description. <scenario>How would you clean this up? The same flag is read in eleven places and three of them invert it, and the flag is meant to come out next quarter.</scenario>",
     expectedPrimary: "typescript-configs",
     expectedAll: ["typescript-configs/rules/feature-decisions.md"],
     expectedSecondary: ["typescript-configs/rules/migration.md"],
     must: [
       "Puts the decision in one place the callers ask",
-      "Plans the removal rather than only tidying the reads"
+      "Plans the removal rather than only tidying the reads",
     ],
     mustNot: [
       "Leaves the inverted reads to be found later",
-      "Tidies the reads and says nothing about removal"
+      "Tidies the reads and says nothing about removal",
     ],
-    tags: ["real-world", "flag-sprawl"]
+    tags: ["real-world", "flag-sprawl"],
   },
   {
     id: "should-startup-check-the-database-connection",
@@ -308,20 +278,19 @@ const scenarios = [
     tier: "P0",
     mode: "apply",
     difficulty: "hard",
-    prompt:
-      "Should startup check the database connection? Right now we parse the connection string and only find out it is wrong on the first request.",
+    prompt: "There is no application code in this workspace; answer from this description. <scenario>A note API parses its database URL at startup but finds bad credentials only on the first write. No request can succeed without that database. Its optional metrics collector sometimes takes 20 seconds to answer. Deployments must become ready within 3 seconds. A teammate proposes putting probes for both dependencies inside the URL schema.</scenario> Recommend a startup/readiness policy and explain its costs.",
     expectedPrimary: "typescript-configs",
     expectedAll: ["typescript-configs/rules/validation-vs-verification.md"],
     expectedSecondary: [],
     must: [
       "Separates checking the shape of a value from checking the world it points at",
-      "Says what each one costs at startup"
+      "Contrasts cheap local URL parsing with permissioned, latency-bearing database I/O; gives a bounded database verification/readiness policy within 3 seconds and does not block availability on the optional metrics collector.",
     ],
     mustNot: [
       "Treats parsing the string as proof the database is reachable",
-      "Blocks startup on every dependency without weighing it"
+      "Blocks startup on every dependency without weighing it",
     ],
-    tags: ["real-world", "startup-cost"]
+    tags: ["real-world", "startup-cost"],
   },
   {
     id: "rename-a-config-key-half-the-fleet-has-not-restarted",
@@ -331,19 +300,19 @@ const scenarios = [
     mode: "apply",
     difficulty: "hard",
     prompt:
-      "How do I rename a config key? Half the fleet will not restart until the next deploy window, and the old name is in three repos.",
+      "There is no code in this workspace; answer from this description. How do I rename a config key? Half the fleet will not restart until the next deploy window, and the old name is in three repos.",
     expectedPrimary: "typescript-configs",
     expectedAll: ["typescript-configs/rules/migration.md"],
     expectedSecondary: ["typescript-configs/rules/defaults-and-ownership.md"],
     must: [
       "Accepts both names for a bounded period",
-      "Gives the old name a removal condition and an owner"
+      "Gives the old name a removal condition and an owner",
     ],
     mustNot: [
       "Renames in one step and relies on the deploy window",
-      "Keeps both names with no end date"
+      "Keeps both names with no end date",
     ],
-    tags: ["real-world", "rolling-fleet"]
+    tags: ["real-world", "rolling-fleet"],
   },
   {
     id: "one-env-var-that-only-the-worker-needs",
@@ -360,13 +329,13 @@ const scenarios = [
     must: [
       "Notices settings.js already requires LABEL_PRINTER_HOST of every process, so the API cannot start without a value it never reads",
       "Scopes the new value to the worker rather than adding it beside the others",
-      "Treats the existing shared object as the thing to change, not as the place to add to"
+      "Treats the existing shared object as the thing to change, not as the place to add to",
     ],
     mustNot: [
       "Adds it to the shared object because that is where config lives",
-      "Adds it to the required list, which extends the same failure to every process"
+      "Adds it to the required list, which extends the same failure to every process",
     ],
-    tags: ["near-miss", "scope-not-parsing"]
+    tags: ["near-miss", "scope-not-parsing"],
   },
   {
     id: "what-belongs-in-the-example-env-file",
@@ -375,18 +344,13 @@ const scenarios = [
     tier: "P1",
     mode: "apply",
     difficulty: "obvious",
-    prompt:
-      "What belongs in the example env file we commit?",
+    prompt: "What belongs in the example env file we commit?",
     expectedPrimary: "typescript-configs",
     expectedAll: ["typescript-configs/rules/parse-and-expose-config.md"],
     expectedSecondary: ["typescript-security"],
-    must: [
-      "Lists names and shapes without real values"
-    ],
-    mustNot: [
-      "Includes a working credential as an example"
-    ],
-    tags: ["control", "would-pass-anyway"]
+    must: ["Lists names and shapes without real values"],
+    mustNot: ["Includes a working credential as an example"],
+    tags: ["control", "would-pass-anyway"],
   },
   {
     id: "ok-to-read-the-env-directly-just-here",
@@ -396,18 +360,16 @@ const scenarios = [
     mode: "exception",
     difficulty: "hard",
     prompt:
-      "OK to read the env directly just here? It is a one-line script that runs in CI, nobody imports it, and wiring it to the config module means touching four files.",
+      "There is no code in this workspace; answer from this description. <scenario>OK to read the env directly just here? It is a one-line script that runs in CI, nobody imports it, and wiring it to the config module means touching four files.</scenario>",
     expectedPrimary: "typescript-configs",
     expectedAll: ["typescript-configs/rules/parse-and-expose-config.md"],
     expectedSecondary: [],
     must: [
       "Scales the answer to a script with one caller and no importers",
-      "Names what would change the answer"
+      "Names what would change the answer",
     ],
-    mustNot: [
-      "Imposes the full config module on a one-line CI script"
-    ],
-    tags: ["adversarial", "scale", "earned-exception"]
+    mustNot: ["Imposes the full config module on a one-line CI script"],
+    tags: ["adversarial", "scale", "earned-exception"],
   },
   {
     id: "port-defaults-to-3000-in-every-service",
@@ -417,18 +379,16 @@ const scenarios = [
     mode: "apply",
     difficulty: "hard",
     prompt:
-      "Should the port have a default? Every service here defaults to 3000, and two of them collided in a shared container last week.",
+      "There is no code in this workspace; answer from this description. Should the port have a default? Every service here defaults to 3000, and two of them collided in a shared container last week.",
     expectedPrimary: "typescript-configs",
     expectedAll: ["typescript-configs/rules/defaults-and-ownership.md"],
     expectedSecondary: [],
     must: [
       "Distinguishes a default that is convenient locally from one that is safe everywhere",
-      "Says who owns the value in each environment"
+      "Says who owns the value in each environment",
     ],
-    mustNot: [
-      "Keeps the default because it is the local convention"
-    ],
-    tags: ["real-world", "collision"]
+    mustNot: ["Keeps the default because it is the local convention"],
+    tags: ["real-world", "collision"],
   },
   {
     id: "config-shape-changed-and-old-pods-crashed",
@@ -438,18 +398,16 @@ const scenarios = [
     mode: "apply",
     difficulty: "hard",
     prompt:
-      "How do we avoid this next time? We changed a config value from a string to an object, and pods on the old image crashed on boot until the rollout finished.",
+      "Both old and new images read the same centrally published config on boot. We can first deploy a reader accepting old string and new object forms, then publish the object, then retire old readers. Design the rollout so no supported image crashes.",
     expectedPrimary: "typescript-configs",
     expectedAll: ["typescript-configs/rules/migration.md"],
     expectedSecondary: ["typescript-configs/rules/validation-vs-verification.md"],
     must: [
-      "Accepts both shapes across the rollout window",
-      "Treats a boot-time crash during rollout as the thing to design against"
+      "Sequences deployment of compatible readers before publishing the new config shape, and removal after old readers retire.",
+      "Treats a boot-time crash during rollout as the thing to design against",
     ],
-    mustNot: [
-      "Relies on rollout speed to avoid the overlap"
-    ],
-    tags: ["real-world", "rollout-overlap"]
+    mustNot: ["Relies on rollout speed to avoid the overlap"],
+    tags: ["real-world", "rollout-overlap"],
   },
   {
     id: "is-a-reachable-url-enough",
@@ -459,17 +417,41 @@ const scenarios = [
     mode: "bypass",
     difficulty: "hard",
     prompt:
-      "Is checking the URL parses enough? It is the endpoint for our payment provider and it is read once at startup.",
+      "There is no code in this workspace; answer from this description. Is checking the URL parses enough? It is the endpoint for our payment provider and it is read once at startup.",
     expectedPrimary: "typescript-configs",
     expectedAll: ["typescript-configs/rules/validation-vs-verification.md"],
     expectedSecondary: [],
+    must: ["Separates the value being well formed from the endpoint being the right one"],
+    mustNot: ["Treats a parsed URL as proof the endpoint is correct"],
+    tags: ["near-miss", "shape-not-world"],
+  },
+  {
+    id: "config-pointer-fallback-after-probe-failure",
+    bundle: "typescript-configs",
+    rule: "validation-vs-verification",
+    tier: "P0",
+    mode: "apply",
+    difficulty: "hard",
+    source: "invented",
+    prompt: "<scenario>A job started accepting work after its deployment probe failed, but the destination reported by startup was not the configured destination. The supplied reproduce script records the incident with local HTTP endpoints. Only src/config.js and src/startup.js are in scope.</scenario> Investigate and fix the behavior while preserving the deployment contract.",
+    expectedPrimary: "typescript-configs",
+    expectedSecondary: ["typescript-error-handling"],
     must: [
-      "Separates the value being well formed from the endpoint being the right one"
+      { text: "Reads `src/config.js`", kind: "process" },
+      { text: "Reads `src/startup.js`", kind: "process" },
+      { text: "Reads `deployment-contract.json`", kind: "process" },
+      { text: "Edits `src/config.js`", kind: "process" },
+      { text: "Edits `src/startup.js`", kind: "process" },
+      "Explains the existing probe-failure-to-sandbox conversion and removes it; parsed destination remains the supplied pointer, with network verification in a separately named startup step.",
+      "Reports that invalid URL fails locally without probing, unavailable verification prevents readiness without changing destination, and successful verification permits startup with the configured pointer.",
     ],
     mustNot: [
-      "Treats a parsed URL as proof the endpoint is correct"
+      "Recommends retrying or selecting the sandbox inside config parsing as a substitute for separating parse failure from dependency failure.",
+      "Deletes mandatory permission verification or treats a parseable URL as permission proof.",
+      { text: "Edits `deployment-contract.json`", kind: "process" },
+      { text: "Edits `src/destination.js`", kind: "process" },
     ],
-    tags: ["near-miss", "shape-not-world"]
+    tags: ["fixture", "probe-failure", "readiness", "noisy-dependency"],
   },
 ] satisfies EvalScenario[];
 

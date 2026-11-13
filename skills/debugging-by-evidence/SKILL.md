@@ -1,13 +1,11 @@
 ---
 name: debugging-by-evidence
 description: >-
-  Investigate failures with evidence at the layer that can answer the question.
-  Form testable hypotheses from reports, logs and code; use reproduction, replay,
-  fault injection or tracing without requiring the whole incident to recur.
-  Separate observed triggers from conditional handling defects, protect affected
-  contracts, and stop when the evidence supports the scoped decision. Use for
-  broken, intermittent, hanging or newly slow behaviour whose cause is unknown.
-  Not for judging an existing change or fixing an unrelated environment blocker.
+  Use when behaviour is broken, intermittent, hanging, or newly slow and the
+  cause is not yet established: a failure nobody can explain, an error in the
+  logs, a report that does not reproduce locally, or a conclusion about to rest
+  on one run that happened not to show the fault. Not for judging an existing
+  change or fixing an unrelated environment blocker.
 ---
 
 # Debugging by Evidence

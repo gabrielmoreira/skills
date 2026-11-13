@@ -22,27 +22,21 @@ For every instrument record:
 An instrument can deterministically produce a wrong conclusion. Determinism is a
 reproducibility property, not semantic validity.
 
-## Existing tools: contracts, not endorsements
+## Legacy tool findings
 
-- `tools/verify-skill.mjs` and `tools/mutate-skill.mjs` check declared structural
-  invariants and whether planted structural defects trigger them. They do not prove
-  instructional quality or validate arbitrary behavioural counters.
-- `tools/scenario-confidence.mjs` scores prompt/fixture characteristics. Those proxies
-  cannot identify whether a failing model output was caused by the rule or scenario.
-  Do not use its high/low label as a causal verdict.
-- `tools/route-baseline.mjs` measures lexical routing. A task it solves can still be
-  a valid regression case; a task it misses can still be impossible or badly specified.
-- `tools/outcome-check.mjs` compares artifacts for supported executable mutation cases.
-  Its oracle does not automatically generalise to prose quality, architecture or safety.
-- `scripts/coverage-audit.mjs` and `scripts/read-answers.mjs` can help inspect a suite
-  and its answers. Confirm their parsing and the relevant input format before use.
-- `scripts/session-extract.mjs` and `scripts/session-signal.mjs` describe recorded
-  sessions. Their output is not evidence that opening a skill helped.
+The tools evaluated in this historical inventory have been retired from the
+public surface. Their old measurements are not replacements for current
+evidence. Task 7's `tools/verification-loop/CONTRACT-MAP.md` records what was
+ported, what was retired, and the limits of each disposition.
 
-These are scope observations, not a completed correctness or security audit of the tools.
-Use only the portion validated for the current question. Keep unsupported tools out of
-an automated decision path even when their current output agrees with your hypothesis.
+Use `bun tools/verification-loop/vloop.ts lint <selector>` for the current
+offline static checks. Use paired phase-6 comparisons for behavioral claims;
+the vloop report keeps completion, quality, failures and attempts separate.
+Neither command reproduces the retired mutation, lexical-baseline, confidence,
+or outcome-artifact tools.
 
+These are scope observations, not a correctness or security audit of the retired
+tools. Do not cite their historical outputs as current validation.
 ## Observe events honestly
 
 A requested read, completed read, user invocation, automatic injection and textual mention
@@ -77,6 +71,12 @@ Use materially different correct implementations to test overconstraint, and pla
 incorrect ones to test complacency. Keep known expected outcomes independent of the
 candidate's wording. Record unsupported formats as errors rather than tolerant guesses.
 A successful empty result must be distinguishable from command failure or truncated output.
+
+Validate the grader's returned criterion IDs, not just its JSON shape. Require one
+label per expected ID; record missing, duplicate and unknown IDs before computing
+agreement. Report matched-label agreement separately from expected-label coverage.
+Keep the original records and adjudicate only the affected criteria. A successful
+call with an incomplete label array is an instrument failure, not a task failure.
 
 ## Data boundaries
 

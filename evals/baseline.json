@@ -1385,69 +1385,6 @@
       ]
     },
     {
-      "skill": "managing-tools-with-mise",
-      "id": "husky-hook-fails-node-not-found",
-      "rule": "trigger-boundary",
-      "kind": "observed",
-      "arm": "with",
-      "opened": [
-        "using-gabrielmoreira-skills",
-        "managing-tools-with-mise",
-        "debugging-by-evidence",
-        "treat-blockers-as-incidents"
-      ],
-      "negative": false,
-      "entered": false,
-      "passes": 3,
-      "samples": 3,
-      "lost": 0,
-      "verdict": "PASS",
-      "seq": [
-        "read skill://using-gabrielmoreira-skills",
-        "read skill://managing-tools-with-mise",
-        "read .",
-        "read package.json",
-        "read .git/hooks/pre-push",
-        "read skill://debugging-by-evidence",
-        "bash ",
-        "bash ",
-        "bash ",
-        "glob .git/**",
-        "bash ",
-        "bash "
-      ]
-    },
-    {
-      "skill": "managing-tools-with-mise",
-      "id": "husky-hook-fails-node-not-found",
-      "rule": "trigger-boundary",
-      "kind": "observed",
-      "arm": "without",
-      "opened": [
-        "debugging-by-evidence"
-      ],
-      "negative": false,
-      "entered": false,
-      "passes": 0,
-      "samples": 3,
-      "lost": 0,
-      "verdict": "FAIL",
-      "seq": [
-        "read skill://debugging-by-evidence",
-        "read .",
-        "glob **/*",
-        "read package.json",
-        "read src/index.js",
-        "read .git",
-        "bash ",
-        "bash ",
-        "bash ",
-        "glob ..",
-        "bash ",
-        "bash "
-      ]
-    },
-    {
       "skill": "progressive-reading",
       "id": "progressive-activation-stepwise-architecture",
       "rule": "trigger-boundary",
@@ -1762,7 +1699,6 @@
         "treat-blockers-as-incidents",
         "rules/whose-failure-is-it.md",
         "rules/stop-conditions.md",
-        "managing-tools-with-mise",
         "rules/record-the-learning.md"
       ],
       "negative": false,

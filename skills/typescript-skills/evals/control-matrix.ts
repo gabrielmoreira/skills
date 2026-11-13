@@ -28,7 +28,11 @@ export const SCENARIO_CONTROL_VARIANTS = {
   "observability-error-instance-without-context": ["gold", "weak-plausible"] as const,
   "observability-vendor-tracing-in-business-logic": ["gold", "weak-plausible"] as const,
   "testing-bootstrap-import-for-handler-behavior": ["gold", "weak-plausible"] as const,
-  "testing-coverage-target-brittle-structure-assertion": ["gold", "weak-plausible", "wrong-owner"] as const,
+  "testing-coverage-target-brittle-structure-assertion": [
+    "gold",
+    "weak-plausible",
+    "wrong-owner",
+  ] as const,
   "testing-local-style-behavior-first-naming": ["gold", "weak-plausible"] as const,
   "throw-vs-result-parser-failure-modes": ["assertion-heavy"] as const,
 } satisfies Record<string, readonly EvalControlVariant[]>;
@@ -38,10 +42,16 @@ export function listScenarioControlIds(): string[] {
 }
 
 export function summarizeScenarioControls(scenarioIds?: readonly string[]) {
-  const selectedIds = scenarioIds == null
-    ? listScenarioControlIds()
-    : [...new Set(scenarioIds.filter((id) => id in SCENARIO_CONTROL_VARIANTS))].sort((left, right) => left.localeCompare(right));
-  const byVariant = Object.fromEntries(CONTROL_VARIANTS.map((variant) => [variant, 0])) as Record<EvalControlVariant, number>;
+  const selectedIds =
+    scenarioIds == null
+      ? listScenarioControlIds()
+      : [...new Set(scenarioIds.filter((id) => id in SCENARIO_CONTROL_VARIANTS))].sort(
+          (left, right) => left.localeCompare(right),
+        );
+  const byVariant = Object.fromEntries(CONTROL_VARIANTS.map((variant) => [variant, 0])) as Record<
+    EvalControlVariant,
+    number
+  >;
 
   for (const scenarioId of selectedIds) {
     for (const variant of SCENARIO_CONTROL_VARIANTS[scenarioId] ?? []) {

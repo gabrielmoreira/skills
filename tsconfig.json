@@ -12,5 +12,14 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
   },
-  "include": ["skills/**/evals/fixtures/**/*.ts"]
+  "include": ["skills/**/evals/**/*.ts", "tools/verification-loop/**/*.ts"],
+  // The typescript-skills legacy runner (run-evals.ts and its helpers) is not
+  // type-checked against the vloop contracts. The vloop entry points are, and
+  // through their imports so are the adapter and every scenario module.
+  "files": [
+    "skills/typescript-skills/evals/manifest.ts",
+    "skills/typescript-skills/evals/development.ts",
+    "skills/typescript-skills/evals/confirmation.ts"
+  ],
+  "exclude": ["node_modules", "skills/typescript-skills/**"]
 }

@@ -1,0 +1,4 @@
+2026-09-29T21:14:07Z POST /refund order=8841 status=500 error="TypeError: Cannot read properties of undefined (reading 'code')"
+2026-09-29T21:14:07Z POST /refund order=8841 client-result={"status":"error","message":"upstream timeout"}
+2026-10-01T06:03:52Z POST /refund order=8863 status=500 error="TypeError: Cannot read properties of undefined (reading 'code')"
+2026-10-01T06:03:52Z POST /refund order=8863 client-result={"status":"error","message":"upstream timeout"}

@@ -43,7 +43,7 @@ Avoid:
 
 Exceptions:
 - **An identifier classified as non-sensitive MAY be logged** where traceability needs it.
-- **Short-lived local debugging MAY log more**, outside committed code, and never left behind.
+- **Temporary local debugging may add non-sensitive diagnostic fields outside committed code.** Secret values and sensitive pointers remain redacted before every output sink, including local logs; remove the temporary diagnostics afterward.
 
 Example (one instance, not the set):
 

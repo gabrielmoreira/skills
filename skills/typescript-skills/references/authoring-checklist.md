@@ -43,10 +43,13 @@ references: [recognized sources]
 ## Before promoting
 
 ```bash
-node tools/check-all.mjs typescript-skills
-node skills/typescript-skills/evals/check-invariants.ts
+bun tools/verification-loop/vloop.ts lint skill:typescript-skills
+bun tools/verification-loop/vloop.ts verify skill:typescript-skills
+bun skills/typescript-skills/evals/check-invariants.ts
 ```
 
-- **Both must exit clean.** The first is the portable suite, the second is this tree's own 27 invariants.
+- **Read each result on its own terms.** vloop does not replace this skill's domain-specific invariant suite.
+
+- **All three commands must exit clean.** The vloop commands run collection instruments/contracts; the invariant command checks this tree's own structural rules.
 - **Add or update scenarios** in the topic's `evals/*.scenarios.ts`.
 - **Run at least one routing scenario and one pressure scenario** for the changed topic.

@@ -8,7 +8,7 @@ references: [OpenTelemetry Specification, Distributed Tracing (Dapper)]
 
 # Tracing Boundary
 
-Decision: **Trace request paths and meaningful sub-operations from the start, and keep every vendor SDK, exporter, and provider API behind an observability adapter or the framework edge.**
+Decision: **Name request operations and record their important outcomes from the first implementation.** Use structured logs initially; add spans when a stated diagnostic question needs duration or parent/child/cross-boundary correlation. Keep tracing SDK setup and exporters at the bootstrap edge whenever spans are used, with vendor APIs behind an observability adapter or the framework edge.
 
 Use when:
 - **A request crosses a boundary and needs correlation.**
@@ -22,7 +22,7 @@ Use when:
 - **Owned code imports a vendor SDK directly**, or a library must emit telemetry without owning setup.
 
 Do:
-- **Start with one observability capability**: a logger, plus a tracer once there is something to correlate.
+- **Use structured logs initially; add spans when a stated diagnostic question needs duration or parent/child/cross-boundary correlation.**
 - **Initialise the SDK and exporters exactly once**, in the composition root or the framework bootstrap.
 - **Scale up only as the need appears.**
   - A local adapter around the tracing API.

@@ -26,6 +26,7 @@ Do:
 - **Name the topic's edges.** An index that quietly claims a neighbour's territory steals routing from it.
 - **Report an absent signal as not-applicable, naming the signal.**
 - **Keep the gate inside `SKILL.md`.** A separate index costs a read per activation and serves no external consumer.
+- **Point at a reference from the step that needs it**, by path, and name a required neighbour skill by its name. An import syntax that loads a file at start pays for every line before the first is needed.
 
 Avoid:
 - **A concept name in the left column.** "Error taxonomy" is vocabulary; "a retry loop that retries a stable 400" is evidence.

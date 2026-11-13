@@ -17,7 +17,14 @@ export const TIERS = ["P0", "P1", "P2"] as const;
  * - `complexity`: tests choosing the smallest correct escalation level.
  * - `simplification`: tests whether a simplified rule still steers correctly.
  */
-export const MODES = ["router", "apply", "bypass", "exception", "complexity", "simplification"] as const;
+export const MODES = [
+  "router",
+  "apply",
+  "bypass",
+  "exception",
+  "complexity",
+  "simplification",
+] as const;
 
 /**
  * Human-facing difficulty label for calibration.
@@ -35,7 +42,12 @@ export const DIFFICULTIES = ["obvious", "mixed", "hard"] as const;
  * Raw control prompts and grades stay local in `evals/workspace/`; this union
  * only names the durable variant kinds we keep under source control.
  */
-export const CONTROL_VARIANTS = ["gold", "weak-plausible", "wrong-owner", "assertion-heavy"] as const;
+export const CONTROL_VARIANTS = [
+  "gold",
+  "weak-plausible",
+  "wrong-owner",
+  "assertion-heavy",
+] as const;
 
 export type EvalControlVariant = (typeof CONTROL_VARIANTS)[number];
 
@@ -106,9 +118,9 @@ export type EvalScenario = {
   /** Optional expectation for measuring public activation or internal routing. */
   activation?: ActivationExpectation;
   /** Positive requirements that a good answer must satisfy. */
-  must: string[];
+  must: (string | { text: string; kind: "process" | "content" })[];
   /** Forbidden moves that should trigger a failing grade when violated. */
-  mustNot: string[];
+  mustNot: (string | { text: string; kind: "process" | "content" })[];
   /** Free-form labels for local filtering and review. */
   tags?: string[];
 };

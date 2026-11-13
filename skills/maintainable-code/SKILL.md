@@ -1,19 +1,15 @@
 ---
 name: maintainable-code
 description: >-
-  Decide where code goes and which direction it points: where a new module
-  belongs, whether a dependency may flow that way, what stays behind a boundary,
-  whether an abstraction has been earned yet, and when a long flow should stay in
-  one piece. Covers investigating before changing, proving a technical unknown
-  before choosing the placement, keeping effects and dependencies explicit, and
-  recording the compromise when existing architecture forces one. Use when the
-  user says "where should this live", "is this the right structure", "should I
-  split this", "this file is doing too much", or "clean this up", and when code
-  hides I/O, passes a broad context object, hardcodes one caller into a generic
-  mechanism, or grows a second architecture beside the first. Not for judging a
-  change that already exists, and not for language-specific idiom. Structure
-  chosen while a technical unknown is still open is a guess wearing the costume
-  of design.
+  Use when deciding where code goes and which direction it points: where a new
+  module belongs, whether a dependency may flow that way, what stays behind a
+  boundary, whether an abstraction has been earned yet, or whether a long flow
+  should stay in one piece. Use when the user says "where should this live", "is
+  this the right structure", "should I split this", "this file is doing too
+  much", or "clean this up", and when code hides I/O, passes a broad context
+  object, hardcodes one caller into a generic mechanism, or grows a second
+  architecture beside the first. Not for judging a change that already exists,
+  and not for language-specific idiom.
 ---
 
 # Maintainable Code
@@ -96,7 +92,8 @@ composition root -> route -> use case -> focused subtask -> connector
 - **Pass a dependency explicitly when it is stateful, replaceable, lifecycle-sensitive, or does I/O.**
 - **Do not inject a stable pure utility or a constant just to satisfy a pattern.**
 - **Avoid globals and broad context objects**, which hide what a unit actually needs.
-- **A shared context is fine where it is the deliberate extension contract.**
+- **When existing services receive a broad context, pass only the dependencies the new unit uses.** Extract them in its caller or composition root. Do not rewrite existing services merely to introduce the new unit. The bounded extension-contract exception below still applies.
+- **A shared context is fine where it is the deliberate extension contract**: a versioned plugin or engine interface whose capabilities are bounded on purpose, not a request bag of every service the application has.
 - **Explicit in a signature is not the same as answerable while running.** Every dependency can be injected correctly and the system still have no way to say what is in flight, who started it, or where to stop it. Where effects outlive the call that started them, as retries, subscriptions and background refresh do, give them one place that can be asked and told to stop, rather than a cancel path per call site and none for the whole.
 - **Name the direction each module may depend in, and let a tool refuse the rest.** Two files with one responsibility each and one direction between them is already a module; a package is the same boundary when it must be enforced rather than agreed.
 - **Prefer a cycle check the project runs over a rule people remember.** Bidirectional dependency has no legitimate exception, which makes it the cheapest boundary to enforce and the first one worth wiring into the build.
@@ -113,6 +110,7 @@ composition root -> route -> use case -> focused subtask -> connector
 
 - **Prefer feature or domain folders in product applications.** They reveal behaviour and keep related changes together.
 - **Prefer technical or capability-based organisation in libraries, infrastructure, and framework packages**, where that is the natural public boundary.
+- **In a repository already organised by kind, a new feature follows that layout.** Moving to feature folders is a decision for the repository, raised with its cost before any code is written, never one feature's island beside the rest.
 
 ## 7. Keep units cohesive
 

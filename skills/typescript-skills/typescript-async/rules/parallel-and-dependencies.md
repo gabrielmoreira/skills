@@ -21,7 +21,7 @@ Do:
 - **Read each wait and identify its dependency or constraint.** No value flow is a reason to investigate overlap, not proof that ordering is unnecessary.
 - **Group independent operations with `Promise.all` when fail-fast aggregation fits the contract.** It observes each input but does not cancel unfinished siblings.
 - **For partial dependencies, build the dependency chains and attach all branches to their result owner before the first await.** A sibling may reject while another branch remains pending or fails.
-- **Bound active work and admission separately.** A limiter over a finite moderate array bounds active calls; streaming or unbounded input also needs bounded queues, pagination, or backpressure.
+- **Bound active work and admission separately.** For an array with a documented maximum size that fits the operation's memory budget, an active-call limiter may queue the whole array. For larger or unknown-sized input, bound queued items separately with pagination, streaming admission, or backpressure.
 - **Defer starting optional work until its branch is selected.** Moving only its await does not undo already-started work or its cost.
 - **Use `Promise.allSettled` where partial failure must not sink the batch.**
 - **Share one promise between consumers that need the same data.**
@@ -29,7 +29,7 @@ Do:
 - **Honour any concurrency or rate limit the downstream documents.**
 
 Avoid:
-- **A waterfall of awaits that pass no values.**
+- **Sequential awaits with no data, effect, permission, resource, or failure-semantics reason for their order.**
 - **`Promise.all` over unbounded input.** One burst that collapses or throttles the downstream.
 - **Awaiting before a conditional** that most branches never reach.
 - **Hand-rolling a concurrency limiter** where the project already has one.
@@ -58,7 +58,7 @@ const dataP = Promise.resolve().then(() => auth())
 const configP = Promise.resolve().then(() => fetchConfig());
 const [data, config] = await Promise.all([dataP, configP]);
 
-// Finite moderate input: bound active calls, not the number of queued tasks.
+// Documented maximum input size fits the memory budget; the limiter bounds active calls.
 const limit = pLimit(5);
 await Promise.all(ids.map((id) => limit(() => fetchProfile(id))));
 
@@ -68,6 +68,6 @@ const results = await Promise.allSettled(jobs.map(process));
 
 Verify:
 - **Check each sequential wait has a data, effect, permission, resource, or failure-semantics reason.**
-- **Check `Promise.all` is used only over bounded input.**
+- **Verify both the maximum active calls and the maximum queued items.**
 - **Check permitted independent work overlaps and every started branch is observed**, including early rejection and early return paths.
 - **Check shared data reuses one promise** rather than repeating the fetch.

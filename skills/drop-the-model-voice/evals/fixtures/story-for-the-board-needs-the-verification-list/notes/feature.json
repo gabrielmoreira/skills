@@ -1,0 +1,6 @@
+{
+  "who": "support agents",
+  "canThen": "close resolved tickets in bulk from the queue view",
+  "verifiedBy": "the audit log records one entry per closed ticket with the actor id; a test closes three tickets and asserts three log entries",
+  "outOfScope": ["auto-closing tickets", "bulk actions on escalated tickets"]
+}

@@ -1,0 +1,8 @@
+{
+  "decision": "Rotate service signing keys Friday 16:00",
+  "affected": "owners of clients using key version 1",
+  "action": "set keyVersion to 2 before Friday 16:00",
+  "guideTitle": "Client key migration playbook",
+  "guideUrl": "/docs/key-rotation#clients",
+  "questions": "#client-ops"
+}

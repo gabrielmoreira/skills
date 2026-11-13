@@ -1,0 +1,18 @@
+{
+  "period": "this week",
+  "shipped": "12 tenants migrated",
+  "nextWeek": "migrate the remaining 3 tenants",
+  "problem": "hardware token delivery blocks the signing smoke",
+  "backlog": [
+    {
+      "title": "offline mode",
+      "state": "unstarted",
+      "scheduled": "next quarter"
+    },
+    {
+      "title": "theme refresh",
+      "state": "unstarted",
+      "scheduled": "unassigned"
+    }
+  ]
+}

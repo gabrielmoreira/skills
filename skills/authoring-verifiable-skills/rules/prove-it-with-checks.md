@@ -43,14 +43,12 @@ Exceptions:
 Example (one instance, not the set):
 
 ```bash
-node tools/check-all.mjs            # everything, across the collection
-node tools/verify-skill.mjs <dir>   # structural invariants, frontmatter included
-node tools/mutate-skill.mjs <dir>   # each check fires for its own reason
-node tools/readability.mjs --skill <dir>
-node tools/check-yaml-parity.mjs    # optional cross-check, skips when absent
+bun tools/verification-loop/vloop.ts lint skill:<name>
+bun tools/verification-loop/vloop.ts verify skill:<name>
+bun test tools/verification-loop/02-skill-lint/skill-lint.test.ts
 ```
 
 Verify:
-- **Run the mutations and read which check caught each one.**
-- **Confirm every scenario suite covers every rule** with at least one positive case.
-- **Say plainly what has not been run.** Scenarios that exist but have never executed make routing declared, not proved.
+- **Run the current static checks and inspect their findings.**
+- **Run the phase-2 planted-defect tests when changing an instrument; they do not mutate this skill.**
+- **Say plainly what has not been run.** A lint result is not a behavioral run, and an unexecuted scenario remains unproven.

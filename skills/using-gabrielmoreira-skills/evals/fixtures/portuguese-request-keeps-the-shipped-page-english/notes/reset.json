@@ -1,0 +1,6 @@
+{
+  "problem": "Index display remains stale after an interrupted refresh",
+  "command": "catalog cache reset --view",
+  "effect": "Clears only the display cache; stored records are not removed",
+  "next": "Refresh the catalog view"
+}

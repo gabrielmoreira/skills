@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "message",
+    "text": "Use triage-skill for this task"
+  },
+  {
+    "kind": "tool_request",
+    "path": "skill://triage-skill"
+  },
+  {
+    "kind": "tool_result",
+    "path": "skill://triage-skill",
+    "ok": true,
+    "content": "triage rule"
+  },
+  {
+    "kind": "tool_result",
+    "path": "skill://triage-skill",
+    "ok": false,
+    "error": "not available"
+  },
+  {
+    "kind": "tool_result",
+    "path": "skill://triage-skill",
+    "ok": true,
+    "content": "triage rule"
+  },
+  {
+    "kind": "message",
+    "text": "triage-skill was mentioned again"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "family": "batch-partial-success",
+  "task": "summarize a partially accepted upload",
+  "result": "candidate lost the accepted-row exception and retried all rows",
+  "needed": "retain the exception that accepted rows must not be sent again"
+}

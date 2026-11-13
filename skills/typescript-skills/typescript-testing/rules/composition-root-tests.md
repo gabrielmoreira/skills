@@ -18,7 +18,7 @@ Use when:
 
 Do:
 - **Boot the root with explicit test config.**
-- **Assert that public capabilities exist**, or that one small behaviour works.
+- **Boot with explicit test config and exercise one public capability.** Assert its caller-visible result or effect, including the selected provider when selection is the contract; do not stop at property existence.
 - **Assert provider selection only where selection is an intentional contract.**
 - **Keep detailed behaviour tests in the modules that own the behaviour.**
 - **Test a handler through its factory with explicit dependencies.** No bootstrap import is needed for that.

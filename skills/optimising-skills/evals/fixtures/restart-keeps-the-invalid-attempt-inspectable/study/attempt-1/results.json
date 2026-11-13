@@ -1,0 +1,6 @@
+{
+  "status": "invalid",
+  "reason": "checker did not support the expected error-identity predicate",
+  "rawOutput": "candidate threw PartnerTimeout",
+  "task": "reject failed partner upload"
+}

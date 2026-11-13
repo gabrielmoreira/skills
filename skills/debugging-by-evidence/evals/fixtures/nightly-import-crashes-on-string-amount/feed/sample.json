@@ -1,0 +1,5 @@
+[
+  { "id": "inv-1", "amount": "12.50" },
+  { "id": "inv-2", "amount": 7 },
+  { "id": "inv-3", "amount": "0.99" }
+]

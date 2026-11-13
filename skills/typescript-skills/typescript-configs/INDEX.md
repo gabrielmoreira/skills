@@ -4,18 +4,19 @@
 
 **Start at the shape the application actually has.**
 
-| Application shape | Start with |
+| Consumer or ownership shape | Start with |
 | --- | --- |
-| Small script | One local parser and config object |
-| Multi-feature app | Contextual module configs |
-| Large app | Root parsing plus module projections |
-| Framework-led app | Framework entrypoint plus contextual projections |
+| All consumers share the config fields | One local config |
+| Consumers need different fields | Contextual config projections |
+| A module owns repeated defaulting or cross-field decisions | A module config factory |
+| Another package consumes the config | A published config contract |
+| Framework-owned loading | Framework entrypoint |
 
 **This table is a gate, not a checklist.** Match the left column against what you can see in the code.
 
-- **Enter at the matched row, and read a second where the code matches two.** Say which of them owns the decision and why the other applies. What costs is reading every row, not reading two.
+- **Read all gate rows; open only the rule files whose visible conditions apply.** If several apply, state the primary decision and why each additional rule is needed.
 - **Parse against contextual.** Parse owns turning unknown into typed. Contextual owns who receives which slice.
-- **Defaults against secrets.** A behaviour-tuning value may have a production-safe default. An environment-specific or security-bearing value is required, never defaulted.
+- **Defaults against secrets.** A behaviour-tuning value may have a production-safe default. Require environment-specific and security-bearing values. For a non-environment-specific public endpoint, apply only the explicit harmless production-correct default exception in secrets-lifecycle.
 
 | If you see... | Read |
 | --- | --- |

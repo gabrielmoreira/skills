@@ -4,8 +4,8 @@
 
 **This table is a gate, not a checklist.** Match the left column against what you can see in the code.
 
-- **Enter at the matched row, and read a second where the code matches two.** Say which of them owns the decision and why the other applies. What costs is reading every row, not reading two.
-- **Read all three where a change touches secret loading**, since they run in sequence: keep the value out, name the algorithm, redact what is left.
+- **Read all gate rows; open only the rule files whose visible conditions apply.** If several apply, state the primary decision and why each additional rule is needed.
+- **For secret-loading changes, read secrets-lifecycle.** Also read redaction if values or pointers can reach logs/errors, and crypto-choices only if the task chooses an algorithm, verification policy, or security mode.
 
 | If you see... | Read |
 | --- | --- |

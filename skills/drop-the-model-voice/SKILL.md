@@ -1,20 +1,15 @@
 ---
 name: drop-the-model-voice
 description: >-
-  Write the prose a software team reads so it sounds like the engineer who did
+  Use when prose a software team will read must sound like the engineer who did
   the work: a review comment, a pull request description, an incident write-up,
   a status update, a release note, a wiki page, a user story, a specification, a
-  design proposal, or an announcement to the team. Covers claims the evidence
-  does not carry, sales language where a report belongs, a coined term that
-  compresses a decision into a noun, a missing actor, a run-up before the point,
-  a defence against an objection nobody raised, decorative formatting, and the
-  shape each kind of message arrives in. Use when the user says "this sounds
-  like AI", "too corporate", "too formal", "write this in plainer english",
-  "make it sound human", "rewrite this comment", or "draft the incident report".
-  Not for whether the document should exist or is true, and not for making a
-  dense answer easier to enter. Prose that reads as generated is discounted
-  before it is judged, and in a review comment or an incident report being
-  discounted is the whole cost.
+  design proposal, or an announcement to the team. Use when the user says "this
+  sounds like AI", "too corporate", "too formal", "write this in plainer
+  english", "make it sound human", "rewrite this comment", or "draft the
+  incident report". Prose that reads as generated is discounted before it is
+  judged. Not for whether the document should exist or is true, and not for
+  making a dense answer easier to enter.
 ---
 
 # Drop the Model Voice

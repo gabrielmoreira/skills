@@ -19,6 +19,15 @@ cannot answer the third. An easy task remains a useful regression control even i
 lexical baseline also solves its routing; it simply offers little evidence of difficult
 semantic discrimination.
 
+Check exposure before interpreting either comparison. A discoverable skill that no
+sample opened has not tested its wording. For content utility, preload each arm's
+own entry and targeted rule, leave the no-skill arm empty, and record the injected
+bytes. Keep normal discovery as a separate experiment; an explicit read counter
+cannot detect content already supplied in the initial system prompt.
+A criterion graded from tool events has the same blind spot: an answer that names the
+preloaded file as read is labelled an unshown read. Decide before the run how those
+labels are set apart, and read each one.
+
 **Method contribution is a fourth question.** Give method-assisted and unaided
 optimisers the same starting skill, evidence, permitted tools and feedback. The
 control should receive a competent neutral task, not deliberately poor advice.
@@ -110,6 +119,11 @@ Separate required constraints from preference; never average a critical violatio
 away with several cosmetic successes. A location or quote supports inspection but
 does not replace the judgement.
 
+Audit the rendered packet, including temporary paths, failed reads and tool results,
+for arm names; hiding metadata alone is insufficient. Preserve each adjudication's
+criterion, input packet, label and evidence. A fresh grading call is not independent
+model replication unless the resolved model identities are known to differ.
+
 For example, when a repository names a canonical setup document, an accurate update
 in that document and an accurate linked subsection can both be acceptable. A polished
 new competing source, an unsupported configuration claim, and a summary saying the
@@ -147,6 +161,31 @@ No detected difference does not establish equivalence. A clean suite may be satu
 retain it as a regression check, then seek relevant discriminating tasks, not artificial
 tricks chosen only to make the baseline lose.
 
+## Wording micro-tests and pressure scenarios
+
+A wording micro-test screens alternative phrasings cheaply; it is development evidence,
+not confirmation. Run the no-guidance control first, on a realistic task that tempts the
+targeted failure: if the control does not fail, there is no demonstrated problem and the
+wording question stops there. Otherwise give every sample a fresh context and one call,
+with the surrounding skill or template intact rather than an isolated sentence, at five or
+more samples per variant. Read every scorer match by hand: quoted text and template echoes
+score as compliance without being it. Report spread as well as the mean. Five differently
+shaped outputs mean the wording is not binding, even when the average looks acceptable.
+
+A rule an agent knows but skips under pressure is not tested by asking it to recite the
+rule. Build the scenario so the agent must choose between concrete options with stated
+consequences, real paths and no easy deferral, and combine at least three pressures:
+time, sunk cost, authority, economic stakes, exhaustion, social or pragmatic. Record each
+rationalisation verbatim. A repair answers those exact excuses; rerun the same scenario
+after each edit, and capture any new excuse before adding anything else. Keep ordinary
+triggering and normal-path outcomes as held behaviours beside the pressured one: a cut can
+leave triggering intact and still break compliance under pressure (experiments.md, "Pick
+the intervention scale").
+
+Match the scenario to the content: pressure for discipline rules; application, variation
+and missing information for techniques; recognition and counter-examples for patterns;
+retrieval and gaps for reference material.
+
 ## Validity failures
 
 Unexpected model/provider, truncated output, failed runner startup, invalid initial state,
@@ -158,3 +197,55 @@ harness that could not run the artifact is an infrastructure failure. Explain th
 Before interpreting scores, inspect representative successes, failures, all unexpected
 regressions and grader disagreements. Confirm that the checked artifact is the one the
 agent produced, not a later repaired copy.
+
+## Denominators and unusable criteria
+
+These readings come from one measurement gate: fourteen skills, none versus HEAD arms,
+four samples per arm, 600 s, one model. Each is a decision with the alternative it rejected,
+and each is scoped to what that gate observed rather than to a general law.
+
+- **Read a scenario twice, and register which reading carries the decision.** Under
+  all-or-nothing scoring a single criterion that both arms score at zero floors every sample, so
+  the scenario reads broken and hides a real difference. Report both labels, and state which one
+  the adoption decision uses: the gate in this study used the zero-in-both-arms-dropped reading,
+  on the recorded ruling that such a criterion is an instrument defect to repair rather than a
+  requirement that held. Two cautions that ruling does not license: a zero in both arms never
+  by itself separates an unsatisfiable criterion from a real skill failure, so the defect label
+  still needs the rubric reviewed for feasibility or an experiment that makes the criterion
+  satisfiable; and the measured reading stays in the record as the sensitivity. Dropping the
+  criterion from the scenario was rejected: its text is the record of what happened.
+- **Keep the design count visible.** Transport failures are excluded and never retried, and
+  an arm left below the planned four samples is reported as limited, with its scenario
+  excluded from the adoption gate: the fractional label rule will still return a verdict at
+  one sample. Counting a reduced arm as if it were complete was rejected as the cheapest way
+  to manufacture a discriminating scenario.
+- **Exclude contamination at classification, after grading, and widen the detector.** Three
+  classes, cheapest to miss first: another skill's tree read from disk; the measured skill's
+  own tree read from disk; and the measured skill's `evals/**`, which states the criteria and
+  therefore leaks the answer. A `skill://` read of the target's own rules is the exposure, not
+  contamination. Match a configured sample to its packet by normalized full transcript path,
+  never by basename, report configured, matched, unknown and packet-less samples separately,
+  and refuse to classify when a configured id appears in no run record. Exclude at trial
+  level, then read the remaining arms: a scenario is unusable only when its clean counts fall
+  below the design, so report flagged attempts, excluded packets and packet-less samples
+  separately and never let a flagged attempt imply its neighbours are void. Criteria leakage is
+  the strongest class, because the packet may have answered from the rubric, and it invalidates
+  the trials that read the file rather than the whole skill. Re-grading or deleting the packet
+  was rejected: it edits frozen evidence and loses the record.
+- **Blindness is a property of every file a grader reads.** A run summary that writes arm
+  labels into a shared document breaks blindness for each later reader, even when the
+  packets are anonymous. Hand graders packets only, or redact the summary first. Trusting
+  the reader to ignore the label was rejected; the exposure cannot be undone once read.
+- **A scenario can move between phases without any skill change.** A later run's answers
+  can leave one criterion at zero in both arms and flip the scenario to saturated. Check the
+  earlier phase's packets before treating that criterion as an instrument defect, and before
+  reading either label as a property of the scenario.
+- **Register the repair budget, and do not read it as a result.** Stopping conditions belong in
+  the registration; the budget spent here (two rounds per skill) is written in this plan's own
+  evidence, not offered as guidance on what another skill can absorb. Reporting the number at
+  the budget was kept and a third round was not started, because the second round's returns did
+  not justify one - not because more rounds cannot help.
+- **Read exposure before explaining a null result.** Candidate trials that loaded the skill
+  were 15/16, 17/24, 12/20 and 3/20 across four of these skills, and the skill at 3/20
+  produced no discriminating scenario. Content explanations for a null are premature while a
+  large share of candidate trials never opened the skill.

@@ -1,0 +1,6 @@
+{
+  "name": "quoted-csv-test-passed-immediately",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "test": "node --test" }
+}

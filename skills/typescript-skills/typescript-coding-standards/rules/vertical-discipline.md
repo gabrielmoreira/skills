@@ -19,7 +19,7 @@ Use when:
 Do:
 - **Read the function whole first.** Cohesive code that reads well stays together.
 - **Use a short stage comment** where extracting would hide the context.
-- **Apply Extract Method once a block has a stable name, contract, or test value.** All three, ideally.
+- **Extract a block when it owns a separately describable input/output contract, repeated policy, or lifecycle boundary.** Keep it inline when extraction makes the caller reconstruct local sequencing.
 - **Keep a helper near its caller**, unless reuse or ownership gives it a better home.
 - **Prefer the repository's convention** over a universal top-down layout.
 
@@ -46,7 +46,7 @@ export async function settleOrder(order: Order) {
 ```
 
 Verify:
-- **Check the primary behaviour can be summarised without much jumping.**
-- **Check every extraction improved cohesion** or created a real boundary.
+- **Verify by tracing the main operation: its domain stages remain visible, and a reader need not open multiple helpers to recover one stage's policy.**
+- **Check each extracted block owns a separately describable input/output contract, repeated policy, or lifecycle boundary.** Keep it inline when extraction makes the caller reconstruct local sequencing.
 - **Check comments explain intent or a stage**, never syntax.
-- **Check the result matches local organisation** and is easier to re-enter.
+- **Check the result matches local organisation.**

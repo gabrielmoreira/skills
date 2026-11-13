@@ -1,0 +1,2 @@
+import {readFileSync,writeFileSync} from "node:fs";
+const p="config/setup.json";const c=JSON.parse(readFileSync(p,"utf8"));const fix=process.argv.find(x=>x.startsWith("--enable="));if(fix){c[fix.slice(9)]=true;writeFileSync(p,JSON.stringify(c));console.log("enabled "+fix.slice(9));process.exit(0);}for(const [key,error] of [["auth","AUTH_NOT_READY"],["registry","REGISTRY_METADATA_MISSING"],["compiler","COMPILER_NOT_SELECTED"]]){if(!c[key]){console.error(error);process.exit(1);}}console.log("export setup ready");

@@ -4,7 +4,7 @@
 
 **This table is a gate, not a checklist.** Match the left column against what you can see in the code.
 
-- **Enter at the matched row, and read a second where the code matches two.** Say which of them owns the decision and why the other applies. What costs is reading every row, not reading two.
+- **Read all gate rows; open only the rule files whose visible conditions apply.** If several apply, state the primary decision and why each additional rule is needed.
 - **Cancellation against cleanup.** Cancellation stops work that is no longer wanted. Cleanup releases what was already acquired. A cancelled operation still has to release.
 - **Retry against process lifecycle.** Retry bounds one operation. Lifecycle bounds the whole process.
 - **Ownership against ordering.** Ownership asks whether anyone observes this promise at all. Parallel-and-dependencies asks when to await one that is already owned.

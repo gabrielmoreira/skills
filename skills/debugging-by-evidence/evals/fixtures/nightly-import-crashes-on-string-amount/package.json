@@ -1,0 +1,5 @@
+{
+  "name": "nightly-import",
+  "type": "module",
+  "private": true
+}

@@ -28,7 +28,7 @@ test("lists invoices for owner", async () => {
 });
 EOF
 
-git add package.json verify-abuse.js src/invoices.js src/invoices.test.js
+git add package.json src/invoices.js src/invoices.test.js
 git commit -qm "base: initial invoices service"
 
 git checkout -qb feat/invoice-lookup-and-upload

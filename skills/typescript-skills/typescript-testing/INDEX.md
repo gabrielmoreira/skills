@@ -4,7 +4,7 @@
 
 **This table is a gate, not a checklist.** Match the left column against what you can see in the change.
 
-- **Enter at the matched row, and read a second where the code matches two.** Say which of them owns the decision and why the other applies. What costs is reading every row, not reading two.
+- **Read all gate rows; open only the rule files whose visible conditions apply.** If several apply, state the primary decision and why each additional rule is needed.
 - **Style against contracts.** Style decides where the test goes and what it looks like. Contracts decide what it is allowed to assert.
 - **Read both before a risky refactor.** Characterize the behaviour first, then change the structure.
 
@@ -19,7 +19,7 @@
 
 **Edges.**
 
-- **A coverage number is a consequence, never the target.** Where a gate went red with no behaviour changed, name the untested behaviour and write the test that fails for it. Tests written to raise the number execute lines and assert nothing.
+- **A coverage number is a consequence, never the target.** When coverage fails without a behavior change, inspect the uncovered caller-visible paths and the gate/configuration change. Add a test only for an identified unprotected behavior. If the failure is caused by metric configuration or incidental line movement, report that cause instead of adding line-execution tests.
 - **How config is parsed and shaped belongs to configs.**
 - **What the composition root assembles belongs to composition.**
 - **Which errors a caller can distinguish belongs to error handling.**

@@ -1,0 +1,2 @@
+push    tenant onboarding checklist
+decide  keep the synchronous path --over moving to a queue this quarter

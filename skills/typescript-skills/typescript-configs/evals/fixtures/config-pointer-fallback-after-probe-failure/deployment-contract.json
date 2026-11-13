@@ -1,0 +1,5 @@
+{
+  "destination": "DESTINATION_URL is mandatory and identifies the deployment target. An availability failure must never select a different destination.",
+  "readiness": "Before accepting work, startup must verify write permission against the configured destination.",
+  "errors": "Malformed or missing URL is a local config error; permission/availability failure is a dependency verification error, not grounds for a default."
+}

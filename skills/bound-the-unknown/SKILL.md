@@ -1,18 +1,15 @@
 ---
 name: bound-the-unknown
 description: >-
-  Probe unfamiliar ground on a stated budget, and stop when the shape appears
-  rather than when patience runs out. For the state before anything is a task,
-  where you cannot yet say whether this is a bug, a feature, or nothing. Use when
-  a second probe has run and no finding has been named, when a question needs a
-  command nobody has run yet, when a read came back different from what you
-  expected, when you are about to write a script to find something out, or when
-  a change has to reach everywhere something appears in a codebase you do not
-  know well enough to say where that is. Covers
-  the budget said out loud first, read-only probing, where the intermediate is
-  kept, when to stop, and what the probe leaves behind. Nobody needs telling to
-  look; what fails is stopping. Not for a symptom that already has a name, a
-  change that already exists, or a tool that will not run.
+  Use when a second probe has run and nothing is named yet, when you have been
+  poking around and it is still fuzzy, when a question needs a command nobody
+  has run, when a read came back different from what you expected, when you are
+  about to write a script to find something out, or when a change has to reach
+  everywhere something appears in a codebase you do not know. Applies before
+  anything is a task, while you cannot say whether this is a bug, a feature, or
+  nothing. Nobody needs telling to look; what fails is stopping. Not for a
+  symptom that already has a name, a change that already exists, or a tool that
+  will not run.
 ---
 
 # Bound the Unknown

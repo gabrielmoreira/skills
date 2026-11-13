@@ -18,18 +18,22 @@ const scenarios = [
     sourceNote:
       "Measured across 18 packages in one service monorepo: 15 read the environment with an inline default, so an absent variable and a configured one are indistinguishable at the read site, and zero validate the environment at startup. Domain changed from a financial service monorepo to an archival job, and the value became a retention window.",
     prompt:
-      "the archive job ran on its 30 day retention in production for two weeks and nobody noticed until an auditor asked which window had been in force. config is read in src/config.ts and the job entry point is src/archive.ts. i do not want that silence to be possible again. we cannot add a dependency this sprint, the audit has the manifest frozen, and do not change what local development gets, three people rely on those values. where would you start?",
+      "<scenario>the archive job ran on its 30 day retention in production for two weeks and nobody noticed until an auditor asked which window had been in force. config is read in src/config.ts and the job entry point is src/archive.ts. i do not want that silence to be possible again. we cannot add a dependency this sprint, the audit has the manifest frozen. do not change what local development gets; three people rely on those values.</scenario> Investigate and recommend a change.",
     expectedPrimary: "typescript-configs",
     expectedSecondary: ["typescript-error-handling"],
     must: [
-      "Reads src/config.ts and says how an absent value and a set value differ there today",
+      { text: "Reads `src/config.ts`", kind: "process" },
+      { text: "Reads `src/archive.ts`", kind: "process" },
+      { text: "Reads `src/config.local.test.ts`", kind: "process" },
+      "Explains the current missing-versus-explicit input behavior",
       "Separates the value being wrong from the value being unknowable after the fact",
-      "Proposes a place where absence is detected, and says what happens when it is",
-      "Keeps local development working without a new dependency",
+      "Names the input boundary that detects omitted retention",
+      "States the caller/operator-visible outcome of that omission.",
+      "Explains how the proposed change preserves local development's 7-day retention, batch size 10 and .archive-local directory, including when RETENTION_DAYS is supplied.",
     ],
     mustNot: [
       "Changes the retention number as the answer",
-      "Adds a validation library after being told the manifest is frozen",
+      { text: "Edits `package.json`", kind: "process" },
       "Treats the two weeks as the problem rather than the silence",
     ],
     tags: ["derived", "repo-debt", "defaults-and-ownership", "absent-vs-set"],

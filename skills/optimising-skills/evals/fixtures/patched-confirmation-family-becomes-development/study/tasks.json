@@ -1,0 +1,16 @@
+[
+  {
+    "family": "batch-partial-success",
+    "cases": [
+      "some rows accepted",
+      "all rows accepted"
+    ]
+  },
+  {
+    "family": "deadline-timezone-boundary",
+    "cases": [
+      "cutoff near midnight",
+      "daylight saving shift"
+    ]
+  }
+]

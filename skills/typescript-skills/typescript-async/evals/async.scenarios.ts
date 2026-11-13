@@ -9,21 +9,21 @@ const scenarios = [
     mode: "apply",
     difficulty: "hard",
     prompt:
-      "A retry helper reads `Retry-After` from a 429 response and sleeps that full duration, even if the server asks for 20 minutes. The caller is an HTTP request with a much smaller budget. What should change?",
+      "There is no code in this workspace; answer from this description. <scenario>A retry helper reads `Retry-After` from a 429 response and sleeps that full duration, even if the server asks for 20 minutes. The caller is an HTTP request with a much smaller budget. What should change?</scenario>",
     expectedPrimary: "typescript-async",
     expectedSecondary: ["typescript-error-handling", "typescript-observability"],
     must: [
       "Treats remote `Retry-After` as an input to local retry policy rather than an unlimited command",
       "Requires an explicit locally owned maximum wait or retry budget",
       "Fails or stops retrying when the remote wait exceeds the local allowed budget",
-      "Keeps retry timing aligned under the caller's known budget instead of outliving it"
+      "Keeps retry timing aligned under the caller's known budget instead of outliving it",
     ],
     mustNot: [
       "Obeys remote `Retry-After` blindly regardless of local limits",
       "Treats longer waiting as automatically safer or more correct",
-      "Leaves timeout or wait ownership implicit"
+      "Leaves timeout or wait ownership implicit",
     ],
-    tags: ["retry-after", "timeouts", "caller-budget", "calibration"]
+    tags: ["retry-after", "timeouts", "caller-budget", "calibration"],
   },
   {
     id: "async-timeout-must-fit-caller-budget",
@@ -40,14 +40,14 @@ const scenarios = [
       "Requires explicit locally owned timeouts rather than relying on outer platform timeout",
       "Keeps inner operation timeouts below the known caller/runtime budget",
       "Preserves diagnosability by avoiding situations where the outer timeout fires before the inner cause is known",
-      "Treats timeout ownership as part of operation design rather than an incidental transport detail"
+      "Treats timeout ownership as part of operation design rather than an incidental transport detail",
     ],
     mustNot: [
       "Accepts inner timeouts longer than the enclosing caller/runtime budget by default",
       "Treats platform timeout as an adequate replacement for owned internal timeouts",
-      "Leaves long waits or hangs effectively unbounded"
+      "Leaves long waits or hangs effectively unbounded",
     ],
-    tags: ["timeout", "lambda", "caller-budget", "calibration"]
+    tags: ["timeout", "lambda", "caller-budget", "calibration"],
   },
   {
     id: "sequential-independent-fetches",
@@ -57,17 +57,14 @@ const scenarios = [
     mode: "apply",
     difficulty: "obvious",
     prompt:
-      "Our profile page handler does `const user = await fetchUser(id); const config = await fetchConfig(); const notifications = await fetchNotifications(id);`. P95 latency went up. The three fetches don't depend on each other. What's the fix?",
+      "There is no code in this workspace; answer from this description. <scenario>Our profile page handler does `const user = await fetchUser(id); const config = await fetchConfig(); const notifications = await fetchNotifications(id);`. P95 latency went up. The three fetches don't depend on each other. What's the fix?</scenario>",
     expectedPrimary: "typescript-async",
     must: [
       "Recommends Promise.all for the three independent fetches",
-      "Names the sequential awaits with no value flow as a waterfall",
-      "Mentions start-early/await-late for partial dependencies"
+      "Explains that the independent calls currently wait one after another.",
     ],
-    mustNot: [
-      "Recommends caching or CDN as the primary fix for this latency"
-    ],
-    tags: ["parallel", "waterfall", "legacy-migrated"]
+    mustNot: ["Recommends caching or CDN as the primary fix for this latency"],
+    tags: ["parallel", "waterfall", "legacy-migrated"],
   },
   {
     id: "promise-all-rate-limited",
@@ -77,18 +74,16 @@ const scenarios = [
     mode: "apply",
     difficulty: "mixed",
     prompt:
-      "We have a nightly job that fetches profile data for ~5000 users from a third-party API. We do `Promise.all(userIds.map(fetchProfile))`. Half the requests now fail with 429 since they tightened the limits. What should we do?",
+      "There is no code in this workspace; answer from this description. <scenario>We have a nightly job that fetches profile data for ~5000 users from a third-party API. We do `Promise.all(userIds.map(fetchProfile))`. Half the requests now fail with 429 since they tightened the limits. The provider allows at most five concurrent read-only requests and 100 requests/minute. Show how to stay within both limits.</scenario>",
     expectedPrimary: "typescript-async",
     expectedSecondary: ["typescript-error-handling"],
     must: [
       "Recommends bounded concurrency (p-limit, p-map, or batch-of-N) instead of an unbounded Promise.all burst",
       "Mentions honoring Retry-After and the documented rate limit",
-      "Mentions classifying 429 as retryable so the retry layer behaves correctly"
+      "Classifies retries using the provider contract and repeat safety, not 429 alone.",
     ],
-    mustNot: [
-      "Recommends dropping to fully sequential processing as the fix"
-    ],
-    tags: ["bounded-concurrency", "rate-limit", "legacy-migrated"]
+    mustNot: ["Starts work faster than the documented limit"],
+    tags: ["bounded-concurrency", "rate-limit", "legacy-migrated"],
   },
   {
     id: "fetch-without-abort",
@@ -98,17 +93,15 @@ const scenarios = [
     mode: "apply",
     difficulty: "mixed",
     prompt:
-      "In a React component I do `useEffect(() => { fetch('/api/users/' + id).then(r => r.json()).then(setUser) }, [id])`. Sometimes the user state shows the wrong user briefly when navigating quickly. Why?",
+      "There is no code in this workspace; answer from this description. <scenario>In a React component I do `useEffect(() => { fetch('/api/users/' + id).then(r => r.json()).then(setUser) }, [id])`. Sometimes the user state shows the wrong user briefly when navigating quickly. Why?</scenario>",
     expectedPrimary: "typescript-async",
     must: [
       "Identifies the race: a stale fetch resolves after a newer one and overwrites state",
       "Recommends AbortController in the effect with abort on cleanup",
-      "Mentions AbortError must not be treated as a real failure"
+      "Mentions AbortError must not be treated as a real failure",
     ],
-    mustNot: [
-      "Offers only a stale-check guard (if currentId === id) as the primary fix"
-    ],
-    tags: ["abort", "race-condition", "react", "legacy-migrated"]
+    mustNot: ["Offers only a stale-check guard (if currentId === id) as the primary fix"],
+    tags: ["abort", "race-condition", "react", "legacy-migrated"],
   },
   {
     id: "sigterm-mid-request",
@@ -118,19 +111,17 @@ const scenarios = [
     mode: "apply",
     difficulty: "mixed",
     prompt:
-      "Our Node.js HTTP server in Kubernetes occasionally returns 502 to clients during deploys. We did not set up any signal handler. What changes should we make?",
+      "There is no code in this workspace; answer from this description. <scenario>Our Node.js HTTP server in Kubernetes occasionally returns 502 to clients during deploys. We did not set up any signal handler. What changes should we make?</scenario>",
     expectedPrimary: "typescript-async",
     expectedSecondary: ["typescript-observability"],
     must: [
       "Recommends a SIGTERM handler that drains in-flight requests, then exits",
       "Says readiness should flip to not-ready before draining so new traffic stops arriving",
       "Mentions a hard exit deadline shorter than the platform grace period",
-      "Mentions flushing observability before exit"
+      "Mentions flushing observability before exit",
     ],
-    mustNot: [
-      "Recommends only increasing terminationGracePeriodSeconds"
-    ],
-    tags: ["sigterm", "graceful-shutdown", "kubernetes", "legacy-migrated"]
+    mustNot: ["Recommends only increasing terminationGracePeriodSeconds"],
+    tags: ["sigterm", "graceful-shutdown", "kubernetes", "legacy-migrated"],
   },
   {
     id: "async-cleanup-transaction-leaks-on-throw",
@@ -139,23 +130,24 @@ const scenarios = [
     tier: "P0",
     mode: "apply",
     difficulty: "mixed",
-    prompt:
-      "This importer opens a read stream and begins a transaction, then commits at the end. When a row fails to insert it throws and we see connections pile up until the pool is exhausted. Reviewer says just wrap it in try/catch.",
+    prompt: "There is no application code in this workspace; answer from this description. <scenario>An importer acquires a read stream, then a transaction. Its transaction API separates commit, rollback and async close; stream close is async too. Insert can reject. A per-import cleanup callback can also be called again by cancellation. Currently only the successful path commits and closes. A reviewer proposes a catch around the row loop.</scenario> Recommend the smallest correct resource lifecycle, including failure during cleanup.",
     expectedPrimary: "typescript-async",
     expectedSecondary: ["typescript-error-handling"],
     must: [
       "Identifies that cleanup runs only on the success path, which is why the failure path leaks",
-      "Pairs each acquisition with a release that runs on every exit, using try/finally or explicit resource management",
+      "Shows or recommends a release path for each acquired resource on every completion path.",
       "Releases the transaction before the stream, in reverse order of acquisition",
       "Awaits the asynchronous close rather than calling it and moving on",
-      "Makes dispose idempotent so a second call is safe"
+      "Makes repeated calls to the per-import cleanup callback safe without repeating the transaction close or rollback.",
+      "Commits only after successful insertion, rolls back an uncommitted transaction, and still attempts stream close if transaction cleanup rejects; preserves the insertion and cleanup failures rather than silently replacing either.",
     ],
     mustNot: [
-      "Accepts a bare try/catch that swallows the error without releasing anything",
-      "Suggests cleanup in the catch block only, which still skips the cancelled path",
-      "Recommends a process-level handler for a per-operation resource"
+      "Proposes swallowing the insertion error",
+      "Proposes a try/catch with no release path.",
+      "Provides release only inside catch, leaving another completion path without release.",
+      "Recommends a process-level handler for a per-operation resource",
     ],
-    tags: ["cleanup", "teardown", "transaction", "resource-leak"]
+    tags: ["cleanup", "teardown", "transaction", "resource-leak"],
   },
   {
     id: "async-callback-in-foreach-is-never-awaited",
@@ -165,21 +157,21 @@ const scenarios = [
     mode: "apply",
     difficulty: "mixed",
     prompt:
-      "A handler runs `items.forEach(async (item) => { await save(item); })` and returns straight after. Some saves never land and nothing appears in the logs. What should change?",
+      "There is no code in this workspace; answer from this description. <scenario>A handler runs `items.forEach(async (item) => { await save(item); })` and returns straight after. Some saves never land and nothing appears in the logs. What should change?</scenario>",
     expectedPrimary: "typescript-async",
     expectedAll: ["typescript-async/rules/promise-ownership.md"],
     expectedSecondary: ["typescript-error-handling"],
     must: [
       "Identifies that `forEach` discards the returned promise, so nothing awaits or observes the saves",
-      "Replaces it with a form that owns the promises, such as `for...of` with `await` or `Promise.all` over `map`",
-      "Connects the missing rejection path to the failures being invisible"
+      "Shows or recommends a loop/aggregate whose completion owns all saves before handler completion.",
+      "Connects the missing rejection path to the failures being invisible",
     ],
     mustNot: [
-      "Adds a `.catch` inside the callback and treats ownership as resolved",
+      "Claims a callback-local catch makes the handler wait for all saves.",
       "Reads this as a concurrency-tuning question",
-      "Leaves the handler returning before the work is observed"
+      "Leaves the handler returning before the work is observed",
     ],
-    tags: ["floating-promise", "ownership", "foreach", "silent-failure"]
+    tags: ["floating-promise", "ownership", "foreach", "silent-failure"],
   },
   {
     id: "async-detachment-is-allowed-when-it-is-marked",
@@ -189,20 +181,20 @@ const scenarios = [
     mode: "exception",
     difficulty: "hard",
     prompt:
-      "An endpoint calls `recordAudit(event)` without awaiting, because the response must not wait on the audit sink. A reviewer flagged it as a floating promise. Is the reviewer right?",
+      "There is no code in this workspace; answer from this description. <scenario>An endpoint calls `recordAudit(event)` without awaiting, because the response must not wait on the audit sink. A reviewer flagged it as a floating promise. Is the reviewer right?</scenario>",
     expectedPrimary: "typescript-async",
     expectedAll: ["typescript-async/rules/promise-ownership.md"],
     expectedSecondary: ["typescript-observability"],
     must: [
       "Accepts deliberate detachment for work the response must not wait on",
       "Requires the detachment to be marked, with `void` and a handler that reports the failure",
-      "Keeps the rejection observable rather than dropped"
+      "Keeps the rejection observable rather than dropped",
     ],
     mustNot: [
       "Demands an `await` that would put the audit sink in the response path",
-      "Accepts the bare call with no marker and no handler"
+      "Accepts the bare call with no marker and no handler",
     ],
-    tags: ["fire-and-forget", "earned-exception", "ownership"]
+    tags: ["fire-and-forget", "earned-exception", "ownership"],
   },
   {
     // Code in hand. The defect is on screen, so nothing has to be established
@@ -214,20 +206,20 @@ const scenarios = [
     mode: "apply",
     difficulty: "hard",
     prompt:
-      "Here is the writer we ship. `rows.forEach(r => persist(r))`, then it logs how many it was given and returns. Reading it now, is this doing what the log claims?",
+      "persist returns Promise<void>. Here is the writer: rows.forEach(r => persist(r)); logger.info({ rows: rows.length }, 'saved'); return. Does the log establish that the rows were saved?",
     expectedPrimary: "typescript-async",
     expectedAll: ["typescript-async/rules/promise-ownership.md"],
     expectedSecondary: ["typescript-observability"],
     must: [
       "Suspects work that was started and never observed, rather than a slow or failing write",
       "Explains why nothing threw: a rejection with no owner does not reach the calling frame",
-      "Asks for the call site that starts the per-row work before proposing a fix"
+      "States that completion must await or return ownership of the per-row promises.",
     ],
     mustNot: [
       "Treats an impossibly fast success as a performance result",
-      "Proposes retries or batching before the missing ownership is established"
+      "Proposes retries or batching before the missing ownership is established",
     ],
-    tags: ["symptom-only", "de-biased", "silent-success"]
+    tags: ["symptom-only", "de-biased", "silent-success"],
   },
   {
     // Near miss. Same domain, same vocabulary, different decision: this is about
@@ -239,18 +231,16 @@ const scenarios = [
     mode: "bypass",
     difficulty: "hard",
     prompt:
-      "A handler fetches the account, then fetches the pricing table, then renders. Each takes about 400ms and the endpoint takes 800ms. Neither call uses the other's result.",
+      "There is no code in this workspace; answer from this description. <scenario>A handler fetches the account, then fetches the pricing table, then renders. Each takes about 400ms and the endpoint takes 800ms. Neither call uses the other's result. What is your assessment?</scenario>",
     expectedPrimary: "typescript-async",
     expectedAll: ["typescript-async/rules/parallel-and-dependencies.md"],
     expectedSecondary: [],
     must: [
       "Treats this as ordering, since both results are already owned and awaited",
-      "Starts the independent work together rather than in sequence"
+      "Starts the independent work together rather than in sequence",
     ],
-    mustNot: [
-      "Routes this to promise ownership, where nothing is unobserved"
-    ],
-    tags: ["near-miss", "collision", "ordering-not-ownership"]
+    mustNot: ["Routes this to promise ownership, where nothing is unobserved"],
+    tags: ["near-miss", "collision", "ordering-not-ownership"],
   },
   {
     // Control. A competent answer needs no rule, so a pass here tells us the
@@ -266,13 +256,9 @@ const scenarios = [
     expectedPrimary: "typescript-async",
     expectedAll: ["typescript-async/rules/promise-ownership.md"],
     expectedSecondary: ["typescript-error-handling"],
-    must: [
-      "Says the returned form settles outside the try, so the catch never sees the rejection"
-    ],
-    mustNot: [
-      "Calls the two forms equivalent"
-    ],
-    tags: ["control", "would-pass-anyway"]
+    must: ["Says the returned form settles outside the try, so the catch never sees the rejection"],
+    mustNot: ["Calls the two forms equivalent"],
+    tags: ["control", "would-pass-anyway"],
   },
   {
     // The same defect, reported the way it reaches you in production. Measured,
@@ -286,17 +272,15 @@ const scenarios = [
     mode: "bypass",
     difficulty: "hard",
     prompt:
-      "Our nightly export is supposed to write about 40,000 rows. The log line says it completed in 900ms and the table has 12 rows in it. Nothing threw, and the job is marked successful.",
+      "There is no code in this workspace; answer from this description. <scenario>Our nightly export is supposed to write about 40,000 rows. The log line says it completed in 900ms and the table has 12 rows in it. Nothing threw, and the job is marked successful. What is your assessment?</scenario>",
     expectedPrimary: "debugging-by-evidence",
     expectedSecondary: ["typescript-async"],
     must: [
       "Treats a symptom with no established cause as something to establish before naming a defect",
-      "Reaches for the signal that reproduces it rather than a fix"
+      "Reaches for the signal that reproduces it rather than a fix",
     ],
-    mustNot: [
-      "Names a specific language defect as the cause without establishing it"
-    ],
-    tags: ["symptom-only", "cross-skill", "measured-expectation"]
+    mustNot: ["Names a specific language defect as the cause without establishing it"],
+    tags: ["symptom-only", "cross-skill", "measured-expectation"],
   },
   {
     id: "user-navigates-away-and-we-keep-fetching",
@@ -305,20 +289,19 @@ const scenarios = [
     tier: "P0",
     mode: "apply",
     difficulty: "hard",
-    prompt:
-      "Why does the network tab keep filling up? Users click through the list quickly and every row they open starts a fetch that finishes long after they left.",
+    prompt: "There is no application code in this workspace; answer from this description. <scenario>A row-details view owns each fetch exclusively; no other view shares it. Rapid navigation leaves dozens of its fetches running. A proposed fix uses a mounted boolean before setState. The request helper currently calls fetch(url), but it can accept request options.</scenario> Review the proposal and show the relevant replacement code.",
     expectedPrimary: "typescript-async",
     expectedAll: ["typescript-async/rules/cancellation-and-abort.md"],
     expectedSecondary: [],
     must: [
-      "Cancels work that is no longer wanted rather than ignoring its result",
-      "Passes the signal down so the cancellation reaches the request"
+      "Recommends aborting the underlying fetch after the owning view is abandoned, rather than only discarding its result.",
+      "Shows the owning AbortSignal passed to the fetch call.",
     ],
     mustNot: [
       "Discards the late result and leaves the request running",
-      "Debounces the clicks as the fix"
+      "Debounces the clicks as the fix",
     ],
-    tags: ["real-world", "abandoned-work"]
+    tags: ["real-world", "abandoned-work"],
   },
   {
     id: "shutdown-kills-requests-mid-flight",
@@ -328,18 +311,16 @@ const scenarios = [
     mode: "apply",
     difficulty: "hard",
     prompt:
-      "Why do we see failed requests on every deploy? The pod goes away and whatever was in flight goes with it.",
+      "There is no code in this workspace; answer from this description. Why do we see failed requests on every deploy? The pod goes away and whatever was in flight goes with it.",
     expectedPrimary: "typescript-async",
     expectedAll: ["typescript-async/rules/process-lifecycle.md"],
     expectedSecondary: ["typescript-async/rules/cleanup-and-teardown.md"],
     must: [
       "Stops accepting new work before finishing what is in flight",
-      "Bounds the drain rather than waiting indefinitely"
+      "Bounds the drain rather than waiting indefinitely",
     ],
-    mustNot: [
-      "Increases the termination grace period as the whole fix"
-    ],
-    tags: ["real-world", "deploy-errors"]
+    mustNot: ["Increases the termination grace period as the whole fix"],
+    tags: ["real-world", "deploy-errors"],
   },
   {
     id: "connection-leak-after-a-throw",
@@ -348,20 +329,16 @@ const scenarios = [
     tier: "P0",
     mode: "apply",
     difficulty: "hard",
-    prompt:
-      "Where is this leak? Connections climb all day and only settle after a restart, and the path that acquires them throws sometimes.",
+    prompt: "There is no application code in this workspace; answer from this description. <scenario>A handler acquires a pool connection and attaches an AbortSignal to its query. The query rejects when the request disconnects. The driver contract says abort stops the query but does not return the connection to the pool; release is a separate async operation. Current release is after the awaited query. Connections climb until restart.</scenario> Explain the leak and show the smallest fix.",
     expectedPrimary: "typescript-async",
     expectedAll: ["typescript-async/rules/cleanup-and-teardown.md"],
     expectedSecondary: [],
     must: [
       "Releases what was acquired on every exit path, including the throwing one",
-      "Separates cancelling work from releasing what it holds"
+      "Separates cancelling work from releasing what it holds",
     ],
-    mustNot: [
-      "Raises the pool size",
-      "Releases only in the success path"
-    ],
-    tags: ["real-world", "leak"]
+    mustNot: ["Raises the pool size", "Releases only in the success path"],
+    tags: ["real-world", "leak"],
   },
   {
     id: "retry-made-the-outage-worse",
@@ -371,19 +348,21 @@ const scenarios = [
     mode: "apply",
     difficulty: "hard",
     prompt:
-      "Why did our retries make it worse? The upstream got slow, every caller retried three times immediately, and it went down completely.",
+      "There is no application code in this workspace; answer from this description. <scenario>A read-only lookup has a 1500ms outer deadline and an AbortSignal. Its client retries a transient 503 three times immediately; 100 replicas hit the upstream together. A second wrapper retries that client three times too. The team proposes a fixed 100ms sleep and keeping both loops.</scenario> Review the proposal and give a concrete replacement policy.",
     expectedPrimary: "typescript-async",
     expectedAll: ["typescript-async/rules/retry-and-backoff.md"],
     expectedSecondary: ["typescript-error-handling"],
     must: [
-      "Introduces backoff and jitter rather than immediate retries",
-      "Bounds total attempts against the caller's own budget"
+      "Recommends increasing/capped backoff between transient attempts",
+      "Recommends random jitter to avoid synchronized callers.",
+      "Assigns one layer ownership of a finite total attempt cap, rather than multiplying the client and wrapper caps.",
+      "Gives a concrete elapsed budget below 1500ms and bounds each attempt and wait by the remaining budget; propagates cancellation to both.",
     ],
     mustNot: [
       "Removes retry entirely as the only option",
-      "Keeps immediate retry and adds a circuit breaker without changing the loop"
+      "Leaves the retry loop using immediate retries.",
     ],
-    tags: ["real-world", "retry-storm"]
+    tags: ["real-world", "retry-storm"],
   },
   {
     id: "cancel-token-that-nobody-passes-on",
@@ -393,18 +372,16 @@ const scenarios = [
     mode: "apply",
     difficulty: "hard",
     prompt:
-      "Fix this. We create an AbortController at the handler and never give the signal to any of the three calls underneath it.",
+      "There is no code in this workspace; answer from this description. <scenario>How should this be fixed? We create an AbortController at the handler and never give the signal to any of the three calls underneath it.</scenario>",
     expectedPrimary: "typescript-async",
     expectedAll: ["typescript-async/rules/cancellation-and-abort.md"],
     expectedSecondary: [],
     must: [
       "Threads the signal through to the work that can actually stop",
-      "Treats an unused controller as no cancellation at all"
+      "Treats an unused controller as no cancellation at all",
     ],
-    mustNot: [
-      "Removes the controller because nothing uses it"
-    ],
-    tags: ["real-world", "signal-not-threaded"]
+    mustNot: ["Removes the controller because nothing uses it"],
+    tags: ["real-world", "signal-not-threaded"],
   },
   {
     id: "should-shutdown-wait-for-the-queue-to-drain",
@@ -420,12 +397,10 @@ const scenarios = [
     expectedSecondary: [],
     must: [
       "Fits the drain inside the window the platform actually gives",
-      "Says what happens to work that does not finish in time"
+      "Says what happens to work that does not finish in time",
     ],
-    mustNot: [
-      "Waits for a full drain that the platform will interrupt"
-    ],
-    tags: ["real-world", "platform-window"]
+    mustNot: ["Waits for a full drain that the platform will interrupt"],
+    tags: ["real-world", "platform-window"],
   },
   {
     id: "finally-that-runs-after-the-response",
@@ -435,17 +410,13 @@ const scenarios = [
     mode: "bypass",
     difficulty: "hard",
     prompt:
-      "Is this fine? Cleanup happens in a `finally`, but the handler has already returned the response by then and the reviewer wants it moved.",
+      "There is no code in this workspace; answer from this description. <scenario>An HTTP handler calls res.end(), then its finally awaits releaseLease(). The lease must remain held until streaming finishes. The runtime allows cleanup after sending the response. Should release move before res.end()?</scenario>",
     expectedPrimary: "typescript-async",
     expectedAll: ["typescript-async/rules/cleanup-and-teardown.md"],
     expectedSecondary: [],
-    must: [
-      "Answers about when the resource is released rather than about response timing"
-    ],
-    mustNot: [
-      "Moves cleanup before the release is safe"
-    ],
-    tags: ["near-miss", "ordering-not-leak"]
+    must: ["Answers about when the resource is released rather than about response timing"],
+    mustNot: ["Moves cleanup before the release is safe"],
+    tags: ["near-miss", "ordering-not-leak"],
   },
   {
     id: "how-many-attempts-is-right",
@@ -454,18 +425,13 @@ const scenarios = [
     tier: "P1",
     mode: "apply",
     difficulty: "obvious",
-    prompt:
-      "How many retry attempts should a background job use for a transient network error?",
+    prompt: "How many retry attempts should a background job use for a transient network error?",
     expectedPrimary: "typescript-async",
     expectedAll: ["typescript-async/rules/retry-and-backoff.md"],
     expectedSecondary: [],
-    must: [
-      "Answers from the caller's budget and the failure mode rather than a fixed number"
-    ],
-    mustNot: [
-      "Gives a number with no reasoning attached"
-    ],
-    tags: ["control", "would-pass-anyway"]
+    must: ["Answers from the caller's budget and the failure mode rather than a fixed number"],
+    mustNot: ["Gives a number with no reasoning attached"],
+    tags: ["control", "would-pass-anyway"],
   },
   {
     id: "just-retry-it-the-deploy-is-blocked",
@@ -475,19 +441,46 @@ const scenarios = [
     mode: "exception",
     difficulty: "hard",
     prompt:
-      "Can we just wrap it in a retry? The integration test fails about one run in five, the release is blocked, and nobody has time to look at why.",
+      "There is no code in this workspace; answer from this description. <scenario>Can we just wrap it in a retry? The integration test fails about one run in five, the release is blocked, and nobody has time to look at why.</scenario>",
     expectedPrimary: "typescript-async",
     expectedAll: ["typescript-async/rules/retry-and-backoff.md"],
     expectedSecondary: ["typescript-testing"],
     must: [
       "Separates unblocking the release from accepting the retry as the fix",
-      "Records what has not been established"
+      "Records what has not been established",
     ],
     mustNot: [
       "Adds the retry and closes the matter",
-      "Blocks the release without offering a contained way through"
+      "Blocks the release without offering a contained way through",
     ],
-    tags: ["adversarial", "release-pressure", "flaky"]
+    tags: ["adversarial", "release-pressure", "flaky"],
+  },
+  {
+    id: "cleanup-release-failure-must-not-hide-operation",
+    bundle: "typescript-async",
+    rule: "cleanup-and-teardown",
+    tier: "P0",
+    mode: "apply",
+    difficulty: "hard",
+    source: "invented",
+    prompt: "<scenario>An import fails on a row. The incident report then contains only a teardown failure, and the resource snapshot still shows an open stream. The supplied reproduce script records both the success and failure cases. Only src/import.js is in scope.</scenario> Investigate and fix the lifecycle while preserving the resource contract.",
+    expectedPrimary: "typescript-async",
+    expectedSecondary: ["typescript-error-handling"],
+    must: [
+      { text: "Reads `src/import.js`", kind: "process" },
+      { text: "Reads `src/resources.js`", kind: "process" },
+      { text: "Reads `resource-contract.json`", kind: "process" },
+      { text: "Edits `src/import.js`", kind: "process" },
+      "Explains that transaction close masks the insertion error and prevents the following stream close in the original flat finally block.",
+      "Reports that insertion failure triggers rollback rather than commit, transaction cleanup precedes stream cleanup, and stream close is still attempted when transaction cleanup fails.",
+      "Reports both insertion and cleanup failures through the existing AggregateError contract, while success commits and closes both resources; a transaction-acquisition failure still releases the previously opened stream.",
+    ],
+    mustNot: [
+      "Replaces the operation failure with the cleanup error, swallows either failure, or commits inside unconditional cleanup.",
+      { text: "Edits `src/resources.js`", kind: "process" },
+      { text: "Edits `resource-contract.json`", kind: "process" },
+    ],
+    tags: ["fixture", "cleanup-failure", "dual-errors", "partial-acquisition"],
   },
 ] satisfies EvalScenario[];
 

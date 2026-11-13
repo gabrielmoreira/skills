@@ -24,9 +24,9 @@ Use when:
 - **Secret fetching is happening during config parsing.**
 
 Do:
-- **Parse the pointer as config**, not the value behind it.
-- **Require the value explicitly and fail fast when it is missing.**
-- **Fetch during startup or an explicit secret-loading phase**, separate from parsing.
+- **Parse secret source configuration separately from resolved values.**
+- **For a pointer, validate the reference in the parser and resolve it during startup.**
+- **For an explicitly supplied secret value, accept it in the secret-loading input, validate its presence there, and pass the resolved credential only to its consuming adapter; do not include it in broad parsed config.**
 - **Keep a test secret in tests, named as test data.**
 - **Treat these as sensitive unless proven otherwise.**
   - Connection strings and signed URLs.

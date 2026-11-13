@@ -18,7 +18,7 @@ Use when:
 - **A block is missing**, most often `Verify:`.
 
 Do:
-- **Say each idea exactly once.** No restating `Decision:` inside `Do:`, no restating `Do:` inside `Verify:`.
+- **Say each idea exactly once.** No restating `Decision:` inside `Do:`, no restating `Do:` inside `Verify:`. A rebuttal answering a specific excuse is not a restatement; `rules/form-follows-failure.md` owns it.
 - **Make `Decision:` a single sentence** a reader could act on with nothing else open.
 - **Make `Use when:` observable.** Conditions in the work, not a description of the topic.
 - **Make `Do:` the choice**, `Avoid:` the failure it prevents, and `Verify:` the check that catches it afterwards.

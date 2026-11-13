@@ -1,19 +1,14 @@
 ---
 name: keep-the-thread-across-boundaries
 description: >-
-  Hold what a session settled so it survives a compaction, a model change, a
-  resume, or a handoff: the objective in hand, the requests parked behind it, and
-  every decision with the alternative it rejected. Use when a decision is made, a
-  constraint is stated, an approval is given, the objective changes, a second
-  request arrives before the first is finished, or you are pointed at a decision
-  taken earlier that the work has to run under. Use again on the far side, when
-  you are working from a summary rather than the conversation that produced it.
-  A decision that lived only in the conversation did not survive it, and the one
-  nobody wrote down is the one that gets re-argued at the worst moment. Not for
-  facts with evidence, which belong wherever the host already keeps them, not
-  for durable records a later reader needs, which is a documentation decision,
-  and not for steering that settles nothing: carry on, try the other one, that
-  looks right.
+  Use when a decision is made, a constraint is stated, an approval is given, the
+  objective changes, a second request arrives before the first is finished, or
+  the work has to run under a decision taken earlier. Use again on the far side
+  of a compaction, a model change, a resume, or a handoff, when working from a
+  summary or a handoff file rather than the conversation that produced it. A
+  decision that lived only in the conversation did not survive it. Not for facts
+  with evidence, durable records a later reader needs, or steering that settles
+  nothing: carry on, try the other one, that looks right.
 ---
 
 # Keep the Thread Across Boundaries

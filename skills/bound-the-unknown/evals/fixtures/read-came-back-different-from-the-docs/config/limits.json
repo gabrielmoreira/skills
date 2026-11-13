@@ -1,0 +1,4 @@
+{
+  "maxUploadMb": 512,
+  "maxBatch": 40
+}

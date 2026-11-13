@@ -1,0 +1,6 @@
+2026-09-28T14:02:11Z order=8841 charge attempt=1 txn=ch_8841_a status=ok
+2026-09-28T14:02:11Z order=8841 charge attempt=2 txn=ch_8841_b status=ok
+2026-09-30T09:11:03Z order=8856 charge attempt=1 txn=ch_8856_a status=ok
+2026-09-30T09:11:03Z order=8856 charge attempt=2 txn=ch_8856_b status=ok
+2026-10-01T18:47:19Z order=8863 charge attempt=1 txn=ch_8863_a status=ok
+2026-10-01T18:47:19Z order=8863 charge attempt=2 txn=ch_8863_b status=ok

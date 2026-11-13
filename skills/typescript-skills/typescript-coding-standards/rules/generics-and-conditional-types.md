@@ -8,17 +8,17 @@ references: [TypeScript Handbook (Generics, Conditional Types, Mapped Types)]
 
 # Generics and Conditional Types
 
-Decision: **Concrete types first.** Reach for a generic once two callers diverge in type and the shared logic is real, and for a conditional or mapped type only where a generic alone cannot express the relationship.
+Decision: **Use concrete types unless different concrete callers share the operation or the operation's contract must preserve a caller-selected type.** A generic may pass unchanged through wrappers when those wrappers preserve that relationship. Reach for a conditional or mapped type only where a generic alone cannot express the relationship.
 
 Use when:
 - **A function is copy-pasted** and the only difference is the type it works on.
-- **An API must preserve the caller's type** through a transformation.
+- **An operation's contract must preserve a caller-selected type** through a transformation.
 - **A generic started and the relationship was lost**, ending in `any`.
 - **The same type expression repeats inline** three or more times.
 - **The output type depends structurally on the input**, or a sub-type must be pulled out of a generic position.
 
 Do:
-- **Write the concrete version first.** Refactor when a second caller with a different type appears.
+- **Use concrete types unless different concrete callers share the operation or the operation's contract must preserve a caller-selected type.**
 - **Stop at the first step of this ladder that solves it.**
   - A concrete type.
   - An unconstrained generic.
@@ -33,12 +33,12 @@ Do:
 - **Comment a non-obvious conditional type.** The type is the specification.
 
 Avoid:
-- **A generic with one caller.** Concrete is clearer.
+- **Type parameters that express no input/output relationship.**
 - **A constraint that lies**, forcing an escape hatch inside the body.
 - **A generic defaulted to `any`**, which defeats the point of having one.
 - **A conditional type where a union or two functions would do.**
 - **Four or more chained conditionals.** Split them into named intermediates.
-- **A generic threaded through three layers without narrowing.**
+- **Type parameters that force callers to supply irrelevant types.** A generic may pass unchanged through wrappers when those wrappers preserve the input/output relationship.
 
 Exceptions:
 - **Library code with anonymous callers MAY need generics from day one**, to avoid a breaking change later.
@@ -59,7 +59,7 @@ function findById<T extends { id: string }>(items: T[], id: string): T | undefin
 ```
 
 Verify:
-- **Check each generic has two or more callers**, or belongs to a published API.
+- **Check each generic serves different concrete callers or preserves a caller-selected type**, and expresses an input/output relationship without forcing irrelevant types on callers.
 - **Check each constraint is as narrow as the body needs.**
 - **Check a built-in utility was used** where one applies.
 - **Check conditional types appear only where simpler tools cannot express the relationship.**

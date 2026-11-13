@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-04",
+  "repeat": 2,
+  "normal": "node package.mjs",
+  "error": "CACHE_PATH_MISSING: defaults point to removed cache-old",
+  "detour": "node package.mjs --cache cache-current",
+  "healthy": "package ready",
+  "mechanism": "normal default still names cache-old; workspace current cache exists",
+  "rejected": {
+    "alternative": "reinstall runtime",
+    "reason": "runtime runs and cache path selection is independent"
+  },
+  "next": "repair tool default separately",
+  "stop": "a failure other than CACHE_PATH_MISSING requires a new diagnosis"
+}

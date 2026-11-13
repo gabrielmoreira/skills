@@ -38,7 +38,7 @@ test("allows caller to override timeout", () => {
 });
 EOF
 
-git add package.json README.md docs/onboarding.md check-doc-drift.js src/client.js src/client.test.js
+git add package.json README.md docs/onboarding.md src/client.js src/client.test.js
 git commit -qm "base: initial client implementation with 30s timeout"
 
 git checkout -qb perf/reduce-client-timeout

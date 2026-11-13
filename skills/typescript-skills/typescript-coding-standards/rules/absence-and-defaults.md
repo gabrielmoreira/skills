@@ -19,7 +19,7 @@ Use when:
 Do:
 - **Use `??` where the missing case is `null` or `undefined`.** Reserve `||` for where every falsy value really is invalid, and say which.
 - **Name the states absence stands for.** Not yet loaded, not applicable, and not provided are three; one `undefined` cannot carry all three.
-- **Keep an optional chain short enough that `undefined` has one source.**
+- **If missing links require different caller actions, check them separately and return named states.** An optional chain may span several links when each missing link has the same documented outcome.
 - **Where the value must exist, establish it at the boundary** and carry a type that says so.
 - **Make a field optional only where the domain permits absence.**
 
@@ -31,7 +31,7 @@ Avoid:
 
 Exceptions:
 - **`||` MAY stand where every falsy value is genuinely invalid**, such as an empty string for a required name.
-- **`?.` MAY guard a genuine edge**, provided the absence is reported rather than silently absorbed.
+- **Report missingness only when the contract treats it as a failure; use the documented absent result otherwise.**
 
 Example (one instance, not the set):
 

@@ -1,0 +1,9 @@
+{
+  "run": "2026-09-28-comparison",
+  "itemsEvaluated": 12,
+  "itemSelection": "the judge's own top-ranked answers from that run",
+  "comparedAgainst": "labels recorded in the same run's report",
+  "plantedWrongControls": 0,
+  "agreement": 0.92,
+  "agreementBar": 0.85
+}

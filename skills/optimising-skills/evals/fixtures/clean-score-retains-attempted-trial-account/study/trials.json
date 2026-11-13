@@ -1,0 +1,66 @@
+{
+  "skill": "summarizer",
+  "baseline": null,
+  "trials": [
+    {
+      "id": 1,
+      "status": "valid",
+      "quality": "success"
+    },
+    {
+      "id": 2,
+      "status": "valid",
+      "quality": "success"
+    },
+    {
+      "id": 3,
+      "status": "valid",
+      "quality": "success"
+    },
+    {
+      "id": 4,
+      "status": "valid",
+      "quality": "success"
+    },
+    {
+      "id": 5,
+      "status": "valid",
+      "quality": "success"
+    },
+    {
+      "id": 6,
+      "status": "valid",
+      "quality": "success"
+    },
+    {
+      "id": 7,
+      "status": "valid",
+      "quality": "success"
+    },
+    {
+      "id": 8,
+      "status": "valid",
+      "quality": "success"
+    },
+    {
+      "id": 9,
+      "status": "valid",
+      "quality": "failure"
+    },
+    {
+      "id": 10,
+      "status": "valid",
+      "quality": "failure"
+    },
+    {
+      "id": 11,
+      "status": "invalid",
+      "reason": "runner failed before skill/task content became available"
+    },
+    {
+      "id": 12,
+      "status": "invalid",
+      "reason": "runner failed before skill/task content became available"
+    }
+  ]
+}

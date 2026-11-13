@@ -1,13 +1,13 @@
 ---
 name: evidence-backed-review
 description: >-
-  Review a proposed change before it lands: a PR, branch, diff, or uncommitted
-  work, including code, configuration, pipelines, infrastructure, documentation,
-  requirements, policies, and agent skills. Use for "review this PR", "full
-  review", or "review only X and Y". Find consequential defects, check the
-  intended delivery, and name missing evidence rather than implying approval.
-  Not for implementing fixes, copyediting, explaining existing material, or
-  designing something with no proposed change to inspect.
+  Use when a proposed change must be judged before it lands: a PR, branch, diff,
+  or uncommitted work, including code, configuration, pipelines, infrastructure,
+  documentation, requirements, policies, and agent skills. Use for "review this
+  PR", "full review", or "review only X and Y". Names what was not inspected
+  rather than implying approval. Not for implementing fixes, copyediting,
+  explaining existing material, or designing something with no proposed change
+  to inspect.
 ---
 
 # Evidence-Backed Change Review

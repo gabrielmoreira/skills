@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/mode.test.js",
+    "single": "node --test --test-name-pattern=\"B: fresh configuration\" test/mode.test.js"
+  }
+}

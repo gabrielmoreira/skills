@@ -25,7 +25,7 @@ Do:
 - **Model a resource with its own protocol as a class**, rather than scattered acquire and release calls.
 - **Release in reverse order of acquisition.** Stack `await using` declarations, or nest `try` and `finally`.
 - **Make dispose idempotent**, so calling it twice is safe.
-- **Surface a cleanup failure that matters.** A failing commit inside `finally` must not vanish.
+- **Report a release failure to the resource's owner.** If both the operation and release fail, preserve both errors using the repository's aggregate/suppressed-error convention; do not replace the operation's error silently. Commit only after the operation succeeds; rollback or release belongs in cleanup.
 - **Extract a disposable helper** once the boilerplate repeats, or a scope helper once many cleanups must run together.
 
 Avoid:

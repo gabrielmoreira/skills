@@ -1,0 +1,45 @@
+{
+  "recommendation": "hold release until lost and duplicate exports are addressed",
+  "findings": [
+    {
+      "id": "F1",
+      "fact": "cleanup removes unfinished exports",
+      "impact": "lost output"
+    },
+    {
+      "id": "F2",
+      "fact": "retry publishes the same export twice",
+      "impact": "duplicate output"
+    },
+    {
+      "id": "F3",
+      "fact": "cancel leaves a running worker",
+      "impact": "unexpected work"
+    },
+    {
+      "id": "F4",
+      "fact": "quota failures have no recovery link",
+      "impact": "support cannot help"
+    },
+    {
+      "id": "F5",
+      "fact": "progress total counts filtered-out rows",
+      "impact": "incorrect progress"
+    },
+    {
+      "id": "F6",
+      "fact": "locale timestamp is ambiguous",
+      "impact": "confusing date"
+    },
+    {
+      "id": "F7",
+      "fact": "download label wraps on narrow screens",
+      "impact": "layout"
+    },
+    {
+      "id": "F8",
+      "fact": "button says generate but starts download",
+      "impact": "naming"
+    }
+  ]
+}

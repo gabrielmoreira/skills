@@ -1,14 +1,13 @@
 ---
 name: optimising-skills
 description: >-
-  Improve an existing skill when there is a concrete defect, an observed task
-  failure, unnecessary work, or a proposed behavioural change. Separate textual
-  correctness from effectiveness; check the task, environment and evaluator
-  before blaming instructions; choose an intervention, compare it against a
-  baseline, and decide with bounded evidence. Use for skill ablations, confusing
-  triggers, unreliable guidance, regressions, and evaluating whether a rewrite
-  helps. Not for creating a new skill, reviewing a completed change, or repairing
-  a runtime failure by adding prompt instructions.
+  Use when an existing skill has a concrete defect, an observed task failure,
+  unnecessary work, confusing triggers, unreliable guidance, or a regression, or
+  when a rewrite, trim, or ablation has to be shown to help rather than assumed.
+  A textual correction can be reasoned; a claim of better behaviour needs a
+  comparison against a baseline. Not for creating a new skill, reviewing a
+  completed change, or repairing a runtime failure by adding prompt
+  instructions.
 ---
 
 # Optimising Skills
@@ -24,8 +23,8 @@ procedure establishes that a skill helped.
 | What you have | Read |
 | --- | --- |
 | a contradictory rule, misleading example, or suspected cause of failure | [Diagnosis and intervention](references/diagnosis.md) |
-| a score, proposed eval, judge, or scenario whose validity is uncertain | [Evaluation design](references/evaluation.md) |
-| a justified candidate ready for comparison, ablation, or repeated improvement | [Experiments and decisions](references/experiments.md) |
+| a score, proposed eval, judge, or scenario whose validity is uncertain; two wordings to screen; a rule skipped under pressure | [Evaluation design](references/evaluation.md) |
+| a justified candidate ready for comparison, ablation, or repeated improvement; a cut of rationale, rebuttals, or tuned wording | [Experiments and decisions](references/experiments.md) |
 | a measurement tool, session trace, cost claim, or missing observation | [Instrument contracts](references/instruments.md) |
 | a recommendation attributed to a vendor, paper, or another collection | [Evidence and transfer](references/evidence.md) |
 | a claim that a wording approach has already been disproved | [Historical attempts](references/falsified.md) |

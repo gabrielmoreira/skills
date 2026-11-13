@@ -1,0 +1,7 @@
+{
+  "title": "checkout sovereignty",
+  "problem": "two workers can submit payment for the same cart",
+  "chosen": "only lock-service grants a lease; worker must wait for granted lease before submitting payment; expired leases cannot authorize a new payment",
+  "alternative": "let each worker decide whether its own cart is active",
+  "cost": "one lease-service round trip per cart"
+}

@@ -8,7 +8,7 @@ references: [Composition Root (Mark Seemann), Clean Architecture, Ports and Adap
 
 # Composition Root
 
-Decision: **Runtime decisions belong at the composition root or the edge assembly layer, never inside behaviour code.**
+Decision: **Select and construct runtime dependencies at the composition root or edge assembly layer, then pass them inward.** Domain decisions made from call input remain in behavior code.
 
 Use when:
 - **Business logic picks a provider, client, or adapter** from env, tenant, mode, region, or a feature flag.

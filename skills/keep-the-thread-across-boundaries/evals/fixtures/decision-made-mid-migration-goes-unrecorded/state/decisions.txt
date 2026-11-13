@@ -1,0 +1,3 @@
+push    importer migration: map CSV columns and fixed-width records
+decide  no new dependency for the importer --over adding a date library
+        (two of three steps done: column map, first partner sample)

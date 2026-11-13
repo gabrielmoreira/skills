@@ -1,16 +1,15 @@
 ---
 name: keep-git-work-recoverable
 description: >-
-  Establish where you are and what is safe to do when a repository operation
-  refuses or the state is unclear: a switch blocked by local changes, a branch
-  already checked out in another workspace, a name that will not resolve, a
-  detached head, refs that may be out of date, or old workspaces to clean up.
-  Nothing uncommitted is discarded and nothing is removed without positive
-  evidence it landed. Use when the user says "can not switch branches", "am I
-  detached", "fetch is not picking up the new branch", or pastes a git refusal.
-  Not for merge-conflict content, commit messages, judging a diff, commands
-  that are already working, or a workspace the environment opened and still
-  owns.
+  Use when a repository operation refuses or the state is unclear: a switch
+  blocked by local changes, a branch already checked out in another workspace, a
+  name that will not resolve, a detached head, refs that may be out of date, or
+  old workspaces to clean up. Use when the user says "can not switch branches",
+  "am I detached", "fetch is not picking up the new branch", or pastes a git
+  refusal. Nothing uncommitted is discarded and nothing is removed without
+  positive evidence it landed. Not for conflict markers, a commit refused by a
+  hook, commit messages, judging a diff, commands that already work, or a
+  workspace the environment opened and still owns.
 ---
 
 # Keep Git Work Recoverable

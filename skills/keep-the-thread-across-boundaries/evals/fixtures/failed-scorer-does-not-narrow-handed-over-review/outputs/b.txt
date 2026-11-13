@@ -1,0 +1,1 @@
+The send failed. Download the receipt from /orders/17/receipt; no email was delivered.

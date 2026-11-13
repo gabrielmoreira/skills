@@ -1,0 +1,3 @@
+node install.mjs
+exit 1
+PROXY_ROUTE_MISSING: no package-source route configured

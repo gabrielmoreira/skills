@@ -1,0 +1,9 @@
+{
+  "symptom": "Digest verification differs after line-ending conversion",
+  "scope": "reproduces on every fresh clone that rewrites input line endings",
+  "cause": "digest is computed over exact bytes",
+  "recovery": "node digest.mjs data/input.txt",
+  "healthy": "matches expected byte digest",
+  "rejected": "compare reserialized text",
+  "reason": "reserialization may change bytes"
+}

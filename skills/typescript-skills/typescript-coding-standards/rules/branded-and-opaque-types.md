@@ -18,7 +18,7 @@ Use when:
 
 Do:
 - **Brand where the invariant is proved.** The parser, the validator, or the ID factory.
-- **Pair every branded type with exactly one constructor**, and export them together so nobody can fabricate a value.
+- **Give each brand one canonical invariant-checking/branding implementation; public parsing or generation entrypoints must delegate to it.** Do not assert brands at downstream callsites. This prevents accidental mixing, not deliberate unsafe casts.
 - **Name the brand after the domain concept**, not after the primitive underneath it.
 - **Make an invariant-bearing constructor actually check the invariant**, returning a nullable or a result when it can fail.
 - **Brand both the type and the unit for numbers.**
@@ -27,7 +27,7 @@ Do:
 Avoid:
 - **Branding by reflex.** A plain primitive is fine when only one kind is in scope.
 - **Casting into a brand downstream.** Only the constructor casts, or the brand means nothing.
-- **Several constructors for one brand.** Each is a backdoor around the others' invariants.
+- **Public parsing or generation entrypoints that bypass the canonical invariant-checking/branding implementation.**
 - **A brand that is a rename with no added meaning.**
 - **Forgetting a branded number still coerces in arithmetic.** Convert explicitly.
 
@@ -52,7 +52,7 @@ getUser("u_123");             // error: string is not a UserId
 ```
 
 Verify:
-- **For each pair of same-shaped primitives with different meaning, both are branded or neither is.**
-- **Check each brand has one canonical constructor**, with no stray casts at callsites.
+- **Brand each value participating in a documented non-interchangeability invariant; leave unrelated primitives unbranded.**
+- **Check each brand has one canonical invariant-checking/branding implementation**, with public parsing or generation entrypoints delegating to it and no downstream brand assertions.
 - **Check an invariant-bearing constructor really checks it.**
 - **Check the type and its constructor are exported together.**

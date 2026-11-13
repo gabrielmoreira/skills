@@ -1,0 +1,4 @@
+{
+  "reviewDate": "2026-10-03",
+  "policy": "In a changed function, expired suppressions must be removed by correcting the mismatch. Unexpired suppressions outside the authorized function remain until their documented removal condition is met."
+}

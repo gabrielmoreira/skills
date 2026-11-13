@@ -130,9 +130,10 @@ list*), and fail it for general design advice that would fit any file.
 | **Teaching to the test** | scenarios written with the rule open | the rule and its test share one author's blind spot |
 | **Absent control** | no without-arm | a high pass rate that the agent would reach anyway |
 
-The first is measured by `tools/route-baseline.mjs`, which reports how many
+The first is the lexical no-skill baseline: a historical run reported how many
 scenarios a router with no understanding already solves. `typescript-skills` sat
-at 55%, the worst in the collection.
+at 55%, the worst in that collection snapshot. The old baseline tool is retired;
+vloop does not produce this metric.
 
 **The train/validation split does not fix the third.** It controls the rule
 overfitting to the scenarios. A held-out half written by the same process carries
@@ -155,8 +156,9 @@ that also reaches 90% without is worth nothing, and the runner reports that as
 
 **Acceptance is a non-overlap test, not a chosen percentage:** the with-arm's
 Wilson lower bound must clear the without-arm's upper bound. It needs no invented
-number and tightens on its own as samples are added. `acceptance()` in
-`tools/run-activation.mjs` implements it. Calibrated:
+number and tightens on its own as samples are added. The legacy runner
+implemented `acceptance()` for this rule. Current vloop comparisons report paired
+deltas, not this Wilson-bound acceptance verdict. Calibrated then:
 
 | Samples per arm | Result | Verdict |
 | --- | --- | --- |
@@ -183,8 +185,8 @@ these was found by looking at a recorded run rather than by reading config.
 
 - **The user's global config.** `omp --profile <name>` isolates settings. It
   isolates credentials too, so the profile is built empty, given our config, and
-  handed a copy of the credential store. `tools/omp-eval-profile.mjs` does this,
-  prefixes every profile it makes, and can prune only its own.
+  handed a copy of the credential store. The retired profile script did this,
+  prefixed every profile it made, and could prune only its own.
 - **Tool sources, which a profile does not isolate.** A first run through an
   isolated profile still mounted fifteen MCP tools from the user's environment
   and behaved differently. `tools.xdev` and `mcp.enableProjectConfig` are the
@@ -218,9 +220,10 @@ them turns a debugging session into a reading.
 - **What was expected, and how the target was derived.** `bullets+rows is 31,
   needs at least 33 (11 rules x 3, capped at 40)`.
 
-`node tools/mutate-skill.mjs skills/* --diagnose` breaks every check on purpose
-and reports whether each one's own message names the unit and gives a value. It
-runs 231 mutations across 16 checks and currently finds none that fail this.
+The retired mutation diagnostic deliberately broke every legacy invariant and
+reported whether its message named the unit and gave a value. Its recorded run
+caught 231 mutations across 16 checks. That battery is not part of the current
+vloop contract; see the dated disposition in `tools/verification-loop/CONTRACT-MAP.md`.
 
 ---
 

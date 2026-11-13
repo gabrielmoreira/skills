@@ -39,7 +39,7 @@ Avoid:
 - **Environment-specific security branches scattered through behaviour code.**
 
 Exceptions:
-- **A boolean is fine with exactly two obvious states** and no security nuance hidden behind it.
+- **Use a boolean only when its name states one on/off action and both states have a documented security contract.** Do not use a boolean to select an algorithm, key source, verification policy, or compatibility mode.
 - **A compatibility mode MAY exist temporarily**, with an owner, tests, a warning, and a stated removal condition.
 
 Example (one instance, not the set):

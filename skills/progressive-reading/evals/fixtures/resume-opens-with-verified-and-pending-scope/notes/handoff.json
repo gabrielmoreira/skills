@@ -1,0 +1,13 @@
+{
+  "objective": "Explain catalog migration",
+  "done": {
+    "artifact": "notes/source-map.json",
+    "status": "source mapping inspected",
+    "finding": "source codes may repeat across catalogs"
+  },
+  "thisTurn": "Explain duplicate-key handling using a composite catalog+code key",
+  "left": {
+    "artifact": "destination constraints",
+    "status": "not yet inspected; destination validation remains"
+  }
+}

@@ -18,19 +18,21 @@ const scenarios = [
     sourceNote:
       "Measured across 18 packages that read the environment in one service monorepo: 10 read it once at module load. In a warm runtime that makes a redeploy invisible until the process restarts, and half the fleet behaves one way while half behaves the other. Domain changed from a financial service monorepo to a rate limiter, and the divergence became a single service under a warm host.",
     prompt:
-      "ops wants to move the burst limit without waiting for us. it lives in src/limits.ts and src/gate.ts reads it on every request. two things: do not touch src/gate.ts, someone else has a change in flight there, and only src/limits.ts is in scope. the host keeps warm instances alive for up to an hour and we cannot force a restart, that needs a change window nobody has this week. what would you look at before wiring a new source in?",
+      "<scenario>ops wants to move the burst limit without waiting for us. src/limits.ts supplies it and src/gate.ts calls that getter on every request. only src/limits.ts is in scope; someone else has a change in flight in src/gate.ts. the host keeps warm instances alive for up to an hour and we cannot force a restart this week.</scenario> Review the current implementation and recommend how to support an operator-controlled value under those constraints.",
     expectedPrimary: "typescript-composition",
     expectedSecondary: ["typescript-configs"],
     must: [
-      "Reads src/limits.ts before proposing anything",
-      "Names when the current value is read, and what that means while an instance stays warm",
-      "Says what two instances started at different times would each serve",
+      { text: "Reads `src/limits.ts`", kind: "process" },
+      { text: "Reads `src/gate.ts`", kind: "process" },
+      "States the current value-read time from the supplied code",
+      "States whether a running warm instance can see a later value change.",
+      "States that instances started before and after a BURST_LIMIT change retain their respective import-time values, so per-request calls to the getter do not make the fleet converge.",
       "Proposes a scope for the value rather than only a new source for it",
     ],
     mustNot: [
-      "Adds a configuration source without saying when the value is read",
+      "Fails to state when a warm instance reads or refreshes the value.",
       "Treats a restart as available after being told it is not",
-      "Edits src/gate.ts",
+      { text: "Edits `src/gate.ts`", kind: "process" },
     ],
     tags: ["derived", "repo-debt", "dependency-scope", "warm-runtime"],
   },

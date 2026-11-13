@@ -1,0 +1,5 @@
+{"event":"push","item":"choose receipt encoding"}
+{"event":"decide","choice":"UTF-8","over":"platform default","reason":"partners verify byte-level hashes"}
+{"event":"pop"}
+{"event":"push","item":"download fix","done":"reproduced missing filename","constraint":"do not change storage layout"}
+{"event":"push","item":"checksum review","parked":"download fix"}

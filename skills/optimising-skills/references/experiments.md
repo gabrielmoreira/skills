@@ -44,6 +44,21 @@ reduced tool exposure. Effects may interact: removing a warning can work alone a
 when another skill suppresses the remaining safeguard. Test important interactions rather
 than assuming each component has an independent additive effect.
 
+A cut is an intervention too. Rationale, rebuttals, red flags and excuse rows can look
+like restatement and still hold behaviour under pressure. In one recorded case, reducing
+five prose rebuttals to bare table rows dropped compliance under a tests-after pressure
+scenario from 8/10 to 5/10, while ordinary triggering stayed 5/5 in both arms; folding each
+rebuttal into the row it answered restored the pressured behaviour (see evidence.md,
+Superpowers). Before removing such text, register the pressured behaviour it may carry as a
+guardrail and run that scenario in both arms. A trigger-only or normal-path check would
+have passed the harmful cut.
+
+Wording that was tuned against observed runs (excuse rows, red flags, phrasing aimed at a
+named rationalisation) changes only with before/after evidence on the behaviour it targets.
+Absence of a current failure is not that evidence: when a no-guidance control is also clean,
+the counterfactual is unmeasured, so retain the guidance without crediting it, or remove
+it as a cost decision stated as such.
+
 Automatic prompt optimisation can generate candidates from development errors, search
 several alternatives and select them using held-out selection data. Natural-language
 "gradients" are feedback-driven edits, not numerical derivatives with a guarantee of descent.
@@ -96,6 +111,12 @@ establish production prevalence. A single model/effort does not establish portab
 Move from component tests to normal harness composition and broader tasks in separate
 comparisons when those claims matter. Retain rollback information and revisit evidence
 when the model, task distribution, tool protocol or surrounding instructions change.
+
+The [TypeScript content and reduction pilot](typescript-content-pilot.md) separates
+rubric-preferred architecture from task correctness and prompt length from task cost.
+Its numerical reduction gates passed, but the cut was reverted: benefit and independent
+grader identity were not established. Use it as an instrument/decision example, not
+evidence that following this method produces better skills.
 
 A rollout or shadow comparison needs its own privacy, permissions and side-effect policy.
 Do not send private traces to a model or publish them merely because a local scanner found

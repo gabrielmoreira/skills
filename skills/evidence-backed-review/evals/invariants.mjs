@@ -24,8 +24,8 @@ const REQUIRED_FRONTMATTER = ["id", "owner", "canonical", "severity", "reference
 const MANDATED_BLOCKS = ["Decision:", "Use when:", "Do:", "Avoid:", "Verify:"];
 const OPTIONAL_BLOCKS = ["Exceptions:", "Example:"];
 
-// No size thresholds live here. `tools/verify-skill.mjs` owns them, and a
-// second copy in this file drifted from the shared one three times.
+// Size thresholds are not enforced by this scenario suite. A duplicated set of
+// collection-wide limits drifted from the legacy checker repeatedly.
 
 // --- portability denylists -------------------------------------------------
 // Sources a skill must never embed: one machine's layout, a private host, or a
@@ -400,8 +400,8 @@ const scannedDocs = [
 // failed a router for nine lines that a folded description had added to its
 // frontmatter.
 //
-// Sizes belong to `tools/verify-skill.mjs`. What stays here is what only this
-// skill can check.
+// Size reporting is informational here; the legacy collection-wide limits are
+// not duplicated in this skill's invariant suite.
 // ---------------------------------------------------------------------------
 const ruleSizes = ruleNames.map((name) => {
   const text = ruleText.get(name);

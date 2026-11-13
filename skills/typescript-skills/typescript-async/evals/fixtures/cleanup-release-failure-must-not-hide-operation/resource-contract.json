@@ -1,0 +1,6 @@
+{
+  "ownership": "runImport owns every resource it acquires, including the stream if begin rejects.",
+  "order": "stream is acquired before transaction; transaction cleanup precedes stream cleanup.",
+  "transaction": "Commit only successful inserts. Rollback an uncommitted transaction. Close both resources on every exit.",
+  "errors": "If operation and cleanup fail, reject with AggregateError retaining all failures. A single failure may remain the original Error."
+}

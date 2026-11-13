@@ -1,0 +1,5 @@
+{
+  "name": "edge-api",
+  "type": "module",
+  "private": true
+}

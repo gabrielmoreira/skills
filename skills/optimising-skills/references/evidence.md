@@ -74,6 +74,28 @@ Mayring (2000), <https://doi.org/10.17169/fqs-1.2.1089>.
   expert inspection, not a validated qualitative study or independent human replication.
   A fixed codebook reduces some discretion; it does not remove reviewer bias.
 
+### Superpowers: writing-skills and its measured edits
+
+Source: <https://github.com/obra/superpowers> at v7.0.1 (retrieved 2026-10-31):
+`skills/writing-skills/SKILL.md` and `references/`, `docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md`,
+commits `b9e75dd` (rebuttal cut reworked), `cbc8273` and `fdb0f42` (form selection, claim
+scoping), `2a19be0` (trigger-only descriptions), `2ce8aa1` (20,000-byte entry ceiling).
+
+- **Type/conditions:** a maintained skill collection's own micro-tests and pressure tests,
+  five to ten samples per arm, Claude and Codex models of that period, hand-scored.
+- **Statement:** on one dispatch-composition task, a prohibition left 4.4 restated values,
+  no guidance 3.6, a five-part recipe 3.0 with zero variance, the recipe plus a nuance clause
+  3.8 and noisy. A discrete ban on rerunning a passing test held 0/5 violations against 3/5.
+  Cutting five rebuttals to bare rows took pressured compliance from 8/10 to 5/10 with
+  triggering unchanged at 5/5. A description that summarised the workflow was followed
+  instead of the body, skipping one of two reviews.
+- **Use here:** form selection in `authoring-verifiable-skills/rules/form-follows-failure.md`;
+  the micro-test and pressure protocol in evaluation.md; protecting load-bearing text in
+  experiments.md; the description and entry-size checks in the lint.
+- **Limit:** small samples on that collection's tasks and models. They support the protocol
+  and the direction for those failure classes, not effect sizes for this collection. The
+  20,000 threshold follows one harness's compaction cut, not a general readability limit.
+
 ## Skills, tools and environment fidelity
 
 ### Qwen Code: Agent Skills

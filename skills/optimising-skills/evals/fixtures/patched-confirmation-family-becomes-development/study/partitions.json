@@ -1,0 +1,11 @@
+{
+  "development": [
+    "single-job-recovery"
+  ],
+  "confirmation": [
+    "batch-partial-success"
+  ],
+  "unused": [
+    "deadline-timezone-boundary"
+  ]
+}

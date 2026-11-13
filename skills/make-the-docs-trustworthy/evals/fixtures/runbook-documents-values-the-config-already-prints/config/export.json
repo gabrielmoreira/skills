@@ -1,0 +1,6 @@
+{
+  "schedule": "0 2 * * *",
+  "retries": 3,
+  "retryDelayMs": 60000,
+  "bucket": "s3://ops-exports/nightly"
+}

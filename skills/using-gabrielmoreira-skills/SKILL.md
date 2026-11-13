@@ -1,20 +1,22 @@
 ---
 name: using-gabrielmoreira-skills
 description: >-
-  Read at the start of every session, before any other skill, and again after
-  any compaction, model change, resume, or handoff. Routes the work to the
-  right skill in this collection and holds one person's decisions rather than
-  a recommendation: where generated files go, which skill wins when two match,
-  which borrowed collections are trusted, where the ceremony is not wanted, and
-  what the portable skills deliberately leave open. Machine-specific on
-  purpose. Not a summary of the other skills, and not a substitute for reading
-  the one that matched.
+  Use at the start of every top-level session, before any other skill, and
+  again after a compaction, model change, resume, or handoff. Not for a
+  subagent dispatched with a bounded task: its brief already carries the
+  routing, and it skips this file unless it writes files or commits. Holds
+  one person's decisions rather than a recommendation: where generated files
+  go, which skill wins when two match, which borrowed collections are
+  trusted, where the ceremony is not wanted, and what the portable skills
+  leave open. Not a summary of the other skills, and not a substitute for
+  reading the one that matched.
 ---
 
 # Using Gabriel Moreira's Skills
 
 **Core principle.** The other skills say how to do the work. This one says how *I* want it done, and it is the only file here that is allowed to be opinionated.
 
+- **Dispatched as a subagent with a bounded task? Do the task.** Skip this file, except two sections when the task writes a file or a commit: *Where generated files go* and *What must not leave this machine*. Open a skill from the table only when the brief names it.
 - **Nothing here is a recommendation.** It is one person's configuration, named after him so nobody mistakes it for advice.
 - **The skill that matched still owns its subject.** This resolves what that skill left open, and never overrides it.
 - **You opened this in the middle of something.** This is how to do that work, not a replacement for it. Name what you were doing before you start, and return to it when this is done.
@@ -24,7 +26,7 @@ description: >-
 **Assume a long, interrupted session, because that is what the record says.** Boundaries are frequent rather than exceptional here, and what fills the context is probing rather than conversation.
 
 - **Requests arrive before the previous one closes.** That is how I work, not a lapse to apologise for. Classify the new one and carry on.
-- **Two disciplines are therefore not optional here.** Bounding a probe before it runs long, and keeping what settled so a boundary costs less. The skills that own them exist because of the numbers above.
+- **Two disciplines are therefore not optional here.** Bounding a probe before it runs long, and keeping what settled so a boundary costs less. `bound-the-unknown` and `keep-the-thread-across-boundaries` own them.
 - **Measure before arguing, and say the age of the number.** A measurement six days old that predates the change under discussion is not evidence about it.
 - **Prefer optimising what exists to adding something new.** A second way to do something already done here is the expensive case.
 
@@ -49,13 +51,8 @@ description: >-
 | a skill to write, split, rename, or check, or one that never fires | `authoring-verifiable-skills` |
 | a skill that exists, evidence that it underperforms, and a change about to be made to it | `optimising-skills` |
 
-- **Know what you are in before matching a row.** The project's own instruction file, its README,
-  and what the files actually are. Usually one read, and it is what makes a row land on the right
-  skill rather than the nearest-sounding one.
-- **Where no row matches, the domain is in the material and not in the request.** File extensions,
-  a diagnostic code, the failing command, a dependency in a stack trace. A question that never
-  names a language, asked over a tree of `.ts` files, is still about that language.
-
+- **Know what you are in before matching a row.** The project's own instruction file, its README, and what the files actually are. Usually one read, and it is what makes a row land on the right skill rather than the nearest-sounding one.
+- **Where no row matches, the domain is in the material and not in the request.** File extensions, a diagnostic code, the failing command, a dependency in a stack trace. A question that never names a language, asked over a tree of `.ts` files, is still about that language.
 - **Boundaries, so they do not fight.** Review judges a change that already exists; debugging establishes a cause when there is no change yet; once a fix exists it becomes a change again. `maintainable-code` owns language-neutral structure and only material architecture work; `typescript-skills` owns the ecosystem and is the primary one when both apply. Docs inside a diff belong to review; docs on their own belong to `make-the-docs-trustworthy`.
 - **Other skills may fire alongside these.** On a procedure conflict, follow the one more adequate to the situation and say which one lost.
 

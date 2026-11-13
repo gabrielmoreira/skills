@@ -8,7 +8,7 @@ references: [Discriminated unions (TypeScript Handbook), "`never` exhaustiveness
 
 # Exhaustive Narrowing
 
-Decision: **Model closed variant sets as discriminated unions (like sealed classes) and prove every case is handled.** Adding a variant must fail compilation at each unhandled callsite. Distinguishing same-shaped values belongs to `skill://typescript-skills/typescript-coding-standards/rules/branded-and-opaque-types.md`.
+Decision: **For every consumer intended to cover a closed owned union, enforce compile-time completeness regardless of the current variant count.** Use a never check or an exhaustively typed dispatch map. A consumer of only a subset must accept that subset in its input type. Distinguishing same-shaped values belongs to `skill://typescript-skills/typescript-coding-standards/rules/branded-and-opaque-types.md`.
 
 Use when:
 - **A discriminated union is consumed by an if-chain or a switch.**
@@ -18,7 +18,7 @@ Use when:
 
 Do:
 - **Emulate pattern matching using a literal-typed discriminant** dispatched with a switch.
-- **Enforce a `never` exhaustiveness check in the default branch**, or call an `assertNever` helper.
+- **Use a never check or an exhaustively typed dispatch map** to enforce compile-time completeness.
 - **Let narrowing do the work inside each case.** No cast is needed there.
 - **Extract a shared `assertNever` helper** once several consumers need it.
 - **Consider a map keyed by the discriminant** where the same dispatch repeats across consumers.
@@ -32,7 +32,7 @@ Avoid:
 
 Exceptions:
 - **An explicit unknown branch is fine where the input genuinely can be unknown**, such as parsing untrusted data.
-- **A union of one or two variants MAY skip the ceremony.**
+- **A consumer of only a subset must accept that subset in its input type.**
 
 Example (one instance, not the set):
 
@@ -65,7 +65,7 @@ function areaSilent(s: Shape): number {
 ```
 
 Verify:
-- **Check every switch over an owned union ends in a `never` assignment.**
+- **Check every consumer intended to cover a closed owned union enforces compile-time completeness**, using a never check or an exhaustively typed dispatch map regardless of variant count.
 - **Check no default returns a placeholder** for a union you control.
 - **Check discriminants are literal unions**, not bare strings.
 - **Check a partial consumer narrows its input** rather than ignoring variants.

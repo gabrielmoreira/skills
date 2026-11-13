@@ -1,16 +1,15 @@
 ---
 name: authoring-verifiable-skills
 description: >-
-  Write, split, rename, or repair an agent skill so it activates when it should
-  and can be proved rather than believed: a new skill, a description that never
-  fires or fires on everything, a rule that has grown two decisions, an index
-  that routes nothing an agent can see, a file too dense to read in one pass, or
-  a check suite nobody has watched fail. Covers the activation surface, the
-  routing gate, rule anatomy, page shape, naming, portability, and the invariant
-  and mutation scripts. Use when the user says "write a skill", "this skill never
-  triggers", "split this skill", "standardise these skills", or "how do I check
-  this skill". Not for authoring product documentation, and not for deciding
-  whether a task needs a skill at all.
+  Use when a skill is being written, split, renamed, or repaired: a description
+  that never fires or fires on everything, an index that makes the agent open
+  every rule or the wrong one, a rule holding two decisions, steps a skill skips
+  or runs out of order, every line marked MUST, a page too dense to read in one
+  pass, a name that will not settle, or checks and scores about a skill that
+  nobody has watched fail. Use when the user says "write a skill", "this skill
+  never triggers", "split this skill", "standardise these skills", or "how do I
+  check this skill". Not for product documentation, or for deciding whether a
+  task needs a skill at all.
 ---
 
 # Authoring Verifiable Skills
@@ -36,6 +35,7 @@ description: >-
 | a new skill, or one that never fires, fires on everything, or loses to a neighbour | `rules/activation-surface.md` |
 | an index routing concepts rather than what an agent can see, or a skill with no gate at all | `rules/gate-not-checklist.md` |
 | a rule carrying two decisions, missing a mandated block, or restating another rule | `rules/one-rule-one-decision.md` |
+| guidance about to be added to fix something an agent did: a `don't` routed around, a field left out, an excuse table no run produced | `rules/form-follows-failure.md` |
 | a wall of prose, a paragraph that is really a list, or a file that cannot be skimmed | `rules/readable-in-one-pass.md` |
 | a check suite that has never been watched fail, or a skill with no scenarios | `rules/prove-it-with-checks.md` |
 | a tool returning a number rather than a verdict, or a number about to enter a report or a decision | `rules/prove-a-measure.md` |
@@ -49,6 +49,7 @@ description: >-
 - **Activation against name.** Activation owns whether the skill is reached. Name owns whether it is distinguishable once it is.
 - **Gate against one-rule.** The gate owns which file opens. One-rule owns what is inside it.
 - **Readable against order.** Readable owns the shape of a line. Order owns which line comes first.
+- **Form against order.** Form owns whether guidance is a prohibition, a recipe, a slot, or a condition. Order owns how strongly it is worded and where it sits.
 
 **Default stance.**
 
@@ -82,11 +83,14 @@ description: >-
 ## Prove it before you believe it
 
 ```bash
-node tools/verify-skill.mjs skills/<name>      # structural invariants
-node tools/mutate-skill.mjs skills/<name>      # each check fires for its own reason
-node tools/readability.mjs --skill skills/<name>
-node tools/check-yaml-parity.mjs               # frontmatter against a real YAML parser
+bun tools/verification-loop/vloop.ts lint skill:<name>
+bun tools/verification-loop/vloop.ts verify skill:<name>
 ```
+
+`lint` checks the current static skill/eval predicates; `verify` additionally
+validates contracts. Neither mutates the skill or proves that its instructions
+change agent behavior. Judge those claims with a paired phase-6 comparison and
+inspect its separate completion and quality evidence.
 
 - **A green suite proves nothing until a broken skill fails it for the right reason.**
 - **A missing scenario suite is reported as UNPROVEN, never as passing.**

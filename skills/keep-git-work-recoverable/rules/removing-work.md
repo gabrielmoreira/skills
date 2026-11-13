@@ -45,7 +45,9 @@ Do:
 Avoid:
 
 - **Inverting the evidence test to save time.** An agent that does it deletes everything.
-- **Deleting on an ancestry check alone**, or force-deleting after the safe delete refused.
+- **Deleting on an ancestry check alone**, or force-deleting because the safe delete refused.
+  The refusal is never the evidence. Squash-landed work always draws it: once patch comparison
+  has recorded the branch as landed, the force delete is the removal that evidence authorised.
 - **Removing a workspace with a flag that skips the dirty-tree check.**
 - **Accepting an unverified merge claim as grounds for removal.**
 
@@ -55,11 +57,14 @@ Example (one instance, not the set):
 is-ancestor <topic> <trunk>   exit 1     "not merged"
 cherry <trunk> <topic>        all "-"    every patch is already on the trunk
 => landed by squash. Ancestry alone would have called this unmerged work.
-Blocked: the workspace holds 2 modified tracked files. Removal is yours to call.
+branch -d <topic>             refused   "not fully merged": expected after a squash
+branch -D <topic>             authorised by the cherry line above, named in the report
+Blocked: workspace ../spike holds 2 modified tracked files. Removal is yours to call.
 ```
 
 Verify:
 
 - **Read the report.** Each removal names the evidence class that authorised it.
-- **Confirm no force flag and no skip-checks flag reached a removal command.**
+- **Confirm every force delete names the positive evidence recorded for that branch**, and no
+  skip-checks flag reached a workspace removal.
 - **Confirm every workspace left in place is listed** with the reason it was left.

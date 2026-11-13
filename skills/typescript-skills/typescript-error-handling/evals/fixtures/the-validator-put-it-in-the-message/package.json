@@ -1,0 +1,6 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@fixture/field-validator": "file:./vendor/field-validator"
+  }
+}

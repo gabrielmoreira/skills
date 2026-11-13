@@ -1,0 +1,6 @@
+{
+  "name": "terminal-bar-width-cap",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "test": "node --test" }
+}

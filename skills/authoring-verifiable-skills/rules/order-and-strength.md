@@ -8,7 +8,7 @@ references: [RFC 2119 keyword strength, measured ceremony escalation under absol
 
 # Order And Strength
 
-Decision: **A reader who stops after the first item SHOULD have got the most valuable thing in the file, and an uppercase keyword MUST mean what it says.**
+Decision: **A reader who stops after the first item SHOULD have got the most valuable thing in the file, and an uppercase keyword MUST mean what it says.** Whether guidance is a prohibition, a recipe, a slot, or a condition belongs to `rules/form-follows-failure.md`.
 
 Use when:
 - **A file is ordered by the sequence the author thought of things.**
@@ -23,7 +23,7 @@ Do:
 - **Let dependency win where it is real, and only there.** A mode chosen before work begins, a range resolved before anything is read. Name those, and let the rest fall by impact.
 - **Budget the keywords.** At most two or three MUSTs in a rule.
 - **Give every rule at least one SHOULD or MAY.**
-- **Pick the keyword for the cost of violation. Which form repairs which failure is measured in `optimising-skills`**, where a prohibition beats a recipe on a rule broken under pressure and loses to it on output of the wrong shape.
+- **Pick the keyword for the cost of violation.**
 
 | Keyword | Means | The reader may |
 | --- | --- | --- |

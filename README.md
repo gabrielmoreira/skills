@@ -260,32 +260,24 @@ not tested a third time.
 ## Checking it yourself
 
 ```bash
-node tools/check-all.mjs --report
+bun tools/verification-loop/vloop.ts lint all
+bun tools/verification-loop/vloop.ts verify all
 ```
 
-Node and nothing else. Per skill, it prints the structural checks, the mutation
-results, the page shape, the frontmatter, whether the routing tables agree, how
-many scenarios come from a real situation, and how many a router with no
-understanding already solves.
-[`docs/how-this-is-built.md`](docs/how-this-is-built.md) says what each check
-protects.
+`lint` runs the current offline static instruments over every skill; `verify`
+also validates stored eval manifests and contracts. These commands do not run
+mutation tests or judge whether a skill changes model behavior. A clean result
+proves neither.
 
-The suite reports behaviour numbers but does not produce them, because a run
-takes minutes and needs the network:
+For a behavioral comparison, use phase 6:
 
 ```bash
-node tools/run-activation.mjs --backend omp --skill test-first-by-evidence --write-baseline
+bun tools/verification-loop/vloop.ts compare skill:test-first-by-evidence --samples 1
 ```
 
-That run drives a real agent, with its own system prompt and its real tools, and
-watches which files it opens. Every scenario runs twice: once with this
-collection loaded, and once with no skills at all. The difference is what the
-skills are worth. A scenario that passes both ways is reported on its own,
-because the agent would have done it anyway.
-
-Runs load from this working tree, never from an installed copy, so a measurement
-always describes what you just edited. Start with `--dry-run`, which builds every
-call and sends nothing.
+This runs real agents and needs the configured model host. Inspect completion,
+quality, failures and attempts separately before making a claim. The vloop
+README documents selectors and options.
 
 ## What is not proved
 

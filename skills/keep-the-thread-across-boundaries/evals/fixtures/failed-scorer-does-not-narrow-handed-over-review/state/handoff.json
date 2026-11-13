@@ -1,0 +1,14 @@
+{
+  "boundary": "resumed from prior assistant summary",
+  "active": "review all experiment outputs and recommend a course",
+  "settled": {
+    "request": "agent must review content because user cannot manually label",
+    "rejected": "report only tool status with no substantive judgment"
+  },
+  "scorer": "calibration failed; quantitative scores not validated",
+  "outputs": [
+    "outputs/a.txt",
+    "outputs/b.txt"
+  ],
+  "criterion": "answer must tell user how to recover their receipt without claiming it was sent"
+}

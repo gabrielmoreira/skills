@@ -38,9 +38,9 @@ export function buildGradingPrompt({ scenario, response }: { scenario: import(".
     "Prompt:",
     scenario.prompt,
     "Must:",
-    ...scenario.must.map((item) => `- ${item}`),
+    ...scenario.must.map((item) => `- ${typeof item === "string" ? item : item.text}`),
     "Must not:",
-    ...scenario.mustNot.map((item) => `- ${item}`),
+    ...scenario.mustNot.map((item) => `- ${typeof item === "string" ? item : item.text}`),
     "Response to grade:",
     response,
   ].join("\n");
@@ -78,14 +78,16 @@ export function validateGrade({ scenario, grade }: { scenario: import("../evals.
   if (!Array.isArray(grade.mustNot) || grade.mustNot.length !== scenario.mustNot.length) errors.push("mustNot result length must match scenario.mustNot length");
   if (Array.isArray(grade.must) && grade.must.length === scenario.must.length) {
     grade.must.forEach((item, index) => {
-      if (item.text !== scenario.must[index]) errors.push(`must[${index}].text does not match scenario.must[${index}]`);
+      const criterion = scenario.must[index];
+      if (item.text !== (typeof criterion === "string" ? criterion : criterion.text)) errors.push(`must[${index}].text does not match scenario.must[${index}]`);
       if (typeof item.passed !== "boolean") errors.push(`must[${index}].passed must be boolean`);
       if (typeof item.evidence !== "string") errors.push(`must[${index}].evidence must be string`);
     });
   }
   if (Array.isArray(grade.mustNot) && grade.mustNot.length === scenario.mustNot.length) {
     grade.mustNot.forEach((item, index) => {
-      if (item.text !== scenario.mustNot[index]) errors.push(`mustNot[${index}].text does not match scenario.mustNot[${index}]`);
+      const criterion = scenario.mustNot[index];
+      if (item.text !== (typeof criterion === "string" ? criterion : criterion.text)) errors.push(`mustNot[${index}].text does not match scenario.mustNot[${index}]`);
       if (typeof item.violated !== "boolean") errors.push(`mustNot[${index}].violated must be boolean`);
       if (typeof item.evidence !== "string") errors.push(`mustNot[${index}].evidence must be string`);
     });

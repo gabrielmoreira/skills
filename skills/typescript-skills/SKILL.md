@@ -1,17 +1,15 @@
 ---
 name: typescript-skills
 description: >-
-  Decide something inside TypeScript or JavaScript: what a value may be and what
-  happens when it is absent, what a failure means and who handles it, what crosses
-  a module or service boundary, what runs concurrently and who owns the promise,
-  what a test actually proves, what a compiler or lint setting buys. Use when the
-  user says "is this type right", "should this throw or return", "why is this
-  any", "how do I test this", "this promise is never awaited", "fix these type
-  errors", or hands over TypeScript to write, review or repair. Routes to one of
-  nine topic indexes, each owning rules that carry a decision, the conditions that
-  trigger it, and a check. Not for prose, formatting-only passes, history
-  questions that merely mention TypeScript, or explaining an error when the
-  request forbids changing code.
+  Use when deciding something inside TypeScript or JavaScript: what a value may
+  be and what happens when it is absent, what a failure means and who handles
+  it, what crosses a module or service boundary, what runs concurrently and who
+  owns the promise, what a test proves, or what a compiler or lint setting buys.
+  Use when the user says "is this type right", "should this throw or return",
+  "why is this any", "how do I test this", "this promise is never awaited", "fix
+  these type errors", or hands over TypeScript to write, review, or repair. Not
+  for prose, formatting-only passes, history questions that merely mention
+  TypeScript, or explaining an error when the request forbids changing code.
 ---
 
 # TypeScript Rules Router
@@ -29,9 +27,9 @@ description: >-
 
 - **A reported lint or compiler diagnostic enters elsewhere.** Read `skill://typescript-skills/references/diagnostics-to-rules.md` first, then the rule it names.
 
-- **Add a second topic only when the task crosses a real boundary.**
+- **Open a secondary topic only if its rule is needed to resolve another decision in the same task.** Do not open other matched topics merely because their keywords occur.
 - **Do not load every topic by default.** That is the waste this router exists to prevent.
-- **Read every row, then act on the matches, hardest to undo first.** Reading a row costs nothing; the row you skipped is where the coverage went.
+- **Read all gate rows.** Select the topic for the decision the user is asking to make; use the tie-breakers when several match.
 
 | If the task involves... | Read this topic index |
 | --- | --- |
@@ -47,7 +45,7 @@ description: >-
 | a mapper, transform or translator standing between them | `skill://typescript-skills/typescript-boundaries/INDEX.md` |
 | a dependency constructed where it is used rather than passed in | `skill://typescript-skills/typescript-composition/INDEX.md` |
 | a factory or singleton picked at runtime, or a lifecycle nobody owns | `skill://typescript-skills/typescript-composition/INDEX.md` |
-| `process.env` read outside startup | `skill://typescript-skills/typescript-configs/INDEX.md` |
+| `process.env` read outside startup, in production code | `skill://typescript-skills/typescript-configs/INDEX.md` |
 | a config value parsed, defaulted or exposed with no type | `skill://typescript-skills/typescript-configs/INDEX.md` |
 | one config object every process loads, where one of them needs the value | `skill://typescript-skills/typescript-configs/INDEX.md` |
 | a feature flag or a config migration mid-flight | `skill://typescript-skills/typescript-configs/INDEX.md` |
@@ -60,6 +58,7 @@ description: >-
 | a boundary contract no test pins | `skill://typescript-skills/typescript-testing/INDEX.md` |
 | a coverage number or gate that moved | `skill://typescript-skills/typescript-testing/INDEX.md` |
 | a refactor starting with no characterization test | `skill://typescript-skills/typescript-testing/INDEX.md` |
+| a test setting or reading `process.env`, or config leaking from one test into the next | `skill://typescript-skills/typescript-testing/INDEX.md` |
 | a `throw` where a result type was meant, or the reverse | `skill://typescript-skills/typescript-error-handling/INDEX.md` |
 | an error crossing a boundary with its retryability unstated | `skill://typescript-skills/typescript-error-handling/INDEX.md` |
 | a `catch` swallowing the cause | `skill://typescript-skills/typescript-error-handling/INDEX.md` |
@@ -69,8 +68,8 @@ description: >-
 
 **Default stance.**
 
-- **Open one topic, not nine.** A second one only where the task crosses a real boundary.
-- **Follow the conventions the repository already has**, unless a rule protects a stronger invariant.
+- **Open one topic, not nine.** Open a secondary topic only if its rule is needed to resolve another decision in the same task.
+- **Follow the repository's convention unless it violates an applicable rule's explicit safety or correctness requirement.** Identify that requirement and the violating behavior before proposing a convention change; do not override a convention for a style preference.
 - **Add structure only when the pressure is real**, and let the topic's own rules say when it is.
 
 ## Tie-breakers
@@ -98,4 +97,3 @@ description: >-
 - **The canonical rule files own the design decisions.**
 - **A named diagnostic routes through `skill://typescript-skills/references/diagnostics-to-rules.md`.**
 - **For authoring conventions, read `skill://typescript-skills/references/authoring-checklist.md`.**
-- **What is still open lives in `docs/typescript-skills/` at the repository root.**

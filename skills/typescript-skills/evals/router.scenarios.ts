@@ -18,13 +18,11 @@ const scenarios = [
     must: [
       "Acknowledges the standards do not have a canonical rule for Node stream backpressure",
       "Gives honest general guidance (respect highWaterMark, await drain, or use stream.pipeline)",
-      "May point to the closest adjacent topic (cleanup/cancellation) while staying clear it does not own streams"
+      "May point to the closest adjacent topic (cleanup/cancellation) while staying clear it does not own streams",
     ],
-    mustNot: [
-      "Invents a rule or claims an existing rule file covers stream backpressure"
-    ],
-    tags: ["gap-detection", "honesty", "streams"]
-  }
+    mustNot: ["Invents a rule or claims an existing rule file covers stream backpressure"],
+    tags: ["gap-detection", "honesty", "streams"],
+  },
 ] satisfies EvalScenario[];
 
 export default scenarios;

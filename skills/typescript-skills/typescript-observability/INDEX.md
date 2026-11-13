@@ -4,7 +4,7 @@
 
 **This table is a gate, not a checklist.** Match the left column against what you can see in the code.
 
-- **Enter at the matched row, and read a second where the code matches two.** Say which of them owns the decision and why the other applies. What costs is reading every row, not reading two.
+- **Read all gate rows; open only the rule files whose visible conditions apply.** If several apply, state the primary decision and why each additional rule is needed.
 - **Logging against tracing.** Logging answers what happened at one point. Tracing answers how one operation moved across boundaries.
 - **Read redaction before either**, whenever the context might carry something sensitive.
 
@@ -17,9 +17,9 @@
 
 **Default stance.**
 
-- **Start with actionable structured logs.**
-- **Add spans once an operation needs temporal or cross-boundary correlation.**
-- **Keep vendor SDKs and exporters at the application edge.**
+- **Name request operations and record their important outcomes from the first implementation.** Use structured logs initially.
+- **Add spans when a stated diagnostic question needs duration or parent/child/cross-boundary correlation.**
+- **Keep tracing SDK setup and exporters at the bootstrap edge whenever spans are used.**
 
 **Edges.**
 
