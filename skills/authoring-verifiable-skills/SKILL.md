@@ -66,7 +66,7 @@ description: >-
   - `Do:` the choice.
   - `Avoid:` the failure it prevents.
   - `Verify:` the check that can come back negative.
-- **`evals/*.scenarios.mjs`** carries the activation scenarios, positive and negative.
+- **`evals/manifest.ts`** lists the scenario files beside it: activation scenarios, positive and negative, and the behaviour scenarios held out for confirmation.
 
 **Three shapes are legal, and the checker knows all three.**
 
@@ -74,9 +74,9 @@ description: >-
 - **Flat.** An entry file alone, for a skill with a single topic and no routing to do.
 - **Multi-topic.** An entry routing to topic directories, each of them routed. The one case where a separate `INDEX.md` earns its hop.
 
-**The budgets, all enforced.**
+**The budgets, all reported by the checker.**
 
-- **A rule.** Under 450 words of prose, under 600 read, 24 to 70 prose lines.
+- **A rule.** Under 450 words of prose, under 600 read, at most 70 prose lines. This skill's own rules are checked at 520 and 690, an exemption the checker hardcodes: a debt, not a precedent.
 - **An entry.** Under 160 prose lines, and at least as many gate rows as it has rules.
 - **A description.** Near 500 characters, 700 at the ceiling.
 
