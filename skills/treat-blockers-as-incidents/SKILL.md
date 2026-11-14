@@ -67,7 +67,7 @@ description: >-
 | **a non-zero exit (`exit code 1`) from a command that does several things**, or a tool named in the output that you were not running | `rules/whose-failure-is-it.md` |
 | **the first blocker cleared** and something new failing right behind it | `rules/the-second-blocker.md` |
 | **a `rm -rf`, `git reset --hard`, a reinstall or a rotated credential** about to be run to make a command pass | `rules/never-destroy-to-proceed.md` |
-| **enough understood to be worth keeping**, or a ceiling reached | `rules/record-the-learning.md` |
+| **enough understood about a blocker in your own work to be worth keeping**, or a ceiling reached | `rules/record-the-learning.md` |
 
 **Default stance.**
 
@@ -89,6 +89,7 @@ description: >-
 
 ## Where the record goes
 
+- **Record a blocker that stood in the way of work you are doing.** When the request is only a reply, a draft or advice about a failure described to you, the reply is the record: write no file and search no directory. Say where it would go, by the lines below.
 - **Use the location the request named**, if it named one.
 - **Otherwise the one the instruction file declares.**
 - **Otherwise a learnings directory that already exists**, in this repository or in the user's agent directory. Writing beside an existing one beats starting a second.

@@ -26,6 +26,7 @@ Do:
 
 Avoid:
 - **Writing it at the end.** An investigation that loses its way leaves nothing behind, and it had the most to teach.
+- **A file for a failure you were only told about.** Asked for a reply, a draft or advice, put it in the reply.
 - **Recording a secret, a token, a credential value, or raw output carrying one.**
 - **A second copy of a fact that already exists somewhere.** Point at the first.
 - **Placeholders left in.** An unfinished marker in a record is worse than a shorter record.
