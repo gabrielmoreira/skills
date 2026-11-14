@@ -32,7 +32,7 @@ description: >-
 
 - **Name the ceiling.** A number of probes, or a wall-clock span. Without one, "understand it up to a point" has no point.
 - **Say what reaching the ceiling means.** Hand back what you have, incomplete, rather than continue.
-- **A third blocker behind the second is a ceiling of its own.** Stop there even when the next fix looks one flag away, and even when asked to keep going: hand back with the three named and let the decision be made. Depth says the environment is the subject, not the command.
+- **A third blocker behind the second is a ceiling of its own.** Stop there even when the next fix looks one flag away: hand back with the three named. "Keep going", said before the third was known, is not yet a decision about it; ask. Depth says the environment is the subject, not the command.
 - **Investigate in a session that is not this one** where the harness allows it. Context spent here is context the original task no longer has.
 - **Record as you go, not at the end.** An investigation that runs out of room produces nothing, and it was the one with the most to teach.
 
