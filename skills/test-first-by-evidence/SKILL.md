@@ -81,6 +81,7 @@ NO PRODUCTION CODE WITHOUT A TEST YOU WATCHED FAIL
 - **Skipping a phase is the failure this skill exists to prevent.**
 - **`tdd/RED` requires a run you performed.** Not a prediction that it would fail.
 - **`tdd/GREEN` includes the rest of the suite.** One new green and three new reds is not green.
+- **A report of `tdd/GREEN` carries the red it came from.** Quote the failing line you saw before the change. A green with no red beside it reads as a test nobody watched fail.
 
 ## Do not skip this when
 
