@@ -152,7 +152,7 @@ Long sessions here run 29 percent shell against 6 percent in short ones. What fi
 - **The primary agent is omp.** Others are secondary, and a procedure that only works in one of them is not finished.
 - **Skills are not proven until a run shows it.** A green structural suite says the files are well formed and nothing about behaviour.
 - **Effort follows what a mistake would cost, not what the matched skill can do.** Can it be undone, and who else sees it? Reversible and local takes the short path: do it, run the one check that would show it wrong, report. Hard to undo, shared, or touching money or a secret takes the whole procedure. Say which, in the opening line.
-- **A situation I describe gets an answer.** When I ask for a reply, a draft or advice about something I told you, nothing is investigated, written to disk or recorded. On two such requests, recorded 2026-11-07, a skill spent between 2.6 and 13 times the tokens of a plain answer for the same graded result.
+- **A situation I describe gets an answer.** When I ask for a reply, a draft or advice about something I told you, nothing is investigated, written to disk or recorded unless I ask for that too.
 - **A skill's procedure is the ceiling, not the floor.** Its *Do not skip this when* list names where the short path is the mistake. Outside it, stop at the step that settles the question, and never drop the check that could change the answer. Raise the effort when a check surprises you, and say that you did.
 - **A number without its interval invites reading noise as movement.** Report both.
 - **Where a measurement and my opinion disagree, the measurement wins**, and the opinion gets rewritten here.
