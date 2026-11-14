@@ -32,7 +32,7 @@ description: >-
 
 - **Name the ceiling.** A number of probes, or a wall-clock span. Without one, "understand it up to a point" has no point.
 - **Say what reaching the ceiling means.** Hand back what you have, incomplete, rather than continue.
-- **A third blocker behind the second is a ceiling of its own.** Stop there even when the next fix looks one flag away: hand back with the three named. "Keep going", said before the third was known, is not yet a decision about it; ask. Depth says the environment is the subject, not the command.
+- **Each blocker behind a cleared one reopens the budget.** Say how many there have been and check the next fix against the ceiling you named. Continue where it is reversible, local, and inside it; hand back where it is not, at the first or the fourth. Depth warns that the environment is becoming the subject; it is not a count to stop on.
 - **Investigate in a session that is not this one** where the harness allows it. Context spent here is context the original task no longer has.
 - **Record as you go, not at the end.** An investigation that runs out of room produces nothing, and it was the one with the most to teach.
 
@@ -46,7 +46,7 @@ description: >-
 | `blocker/REPRODUCED` | A relevant failure occurs naturally or under recorded controlled conditions | Investigate the mechanism; distinguish injected conditions from the historical trigger |
 | `blocker/EXPLAINED` | Evidence supports a scoped mechanism or handling defect | Propose a repair with its limits; no need to establish unrelated incident details |
 | `blocker/CLEARED` | The scoped repair is verified and the original operation runs | Return to the task; disclose any broader incident questions still open |
-| `blocker/HANDED BACK` | the ceiling was reached, a third blocker appeared, or the fix is not trivial | nothing further without a decision |
+| `blocker/HANDED BACK` | the ceiling was reached, or the next fix is not trivial, reversible, and local | nothing further without a decision |
 
 - **No state is reached by assumption.** Each names an observation you made.
 - **Number the blockers, and give each its own state.** One status for the whole setup hides how many there were and which one still stands.

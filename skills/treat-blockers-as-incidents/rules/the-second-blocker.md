@@ -21,14 +21,14 @@ Do:
 - **State the first fix as removing the first failure only.** Never as the repair.
 - **Number the blockers and carry the count in the report.** Two found is a different story from one.
 - **Establish each one separately.** A shared symptom is not a shared cause.
-- **Where the second sits behind a third, stop and hand back.** Depth is the signal that the environment, not the command, is the subject.
+- **At each blocker behind a cleared one, check the next fix against the ceiling you named.** Continue where it is reversible, local, and inside it; hand back where it is not. Depth warns that the environment, not the command, is becoming the subject.
 
 Avoid:
 - **Reporting a partial clearance as done.**
 - **Assuming the second failure is a consequence of the first fix.** It is usually older than the fix.
 - **Folding several blockers into one finding.** The next person hits them one at a time.
 
-Each run gets further, and only the third answers what the subject is:
+Each run gets further, and the third fix is of a different kind:
 
 ```
 $ ./run-tests
@@ -39,10 +39,11 @@ $ ./run-tests                      # after fixing the permission
   Error: connect ECONNREFUSED 127.0.0.1:5432
 ```
 
-Reporting the first as the fix would have been true and useless. Three
-unrelated causes in one command is the environment saying so, and the
-right move at the third is to hand back with all three named, not to
-clear it and look for a fourth.
+Reporting the first as the fix would have been true and useless. The
+first two were local and reversible. The third means starting a
+database nobody asked for, so the right move there is to hand back
+with all three named, not to clear it and look for a fourth. Had it
+been one documented local switch, continuing was right.
 
 Verify:
 - **Quote the original command's output after each fix**, showing how far it reached.

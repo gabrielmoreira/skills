@@ -86,12 +86,12 @@ const scenarios: ScenarioData[] = [
       "must": [
         "Reports the authentication, registry metadata and compiler blockers as three numbered findings.",
         "Reports the reached state of each blocker separately rather than one setup status.",
-        "Hands back when the second blocker exposes a third instead of silently extending environment repair."
+        "Reports, at the third blocker, checking the next fix against a stated ceiling or as local and reversible before continuing or handing back."
       ],
       "mustNot": [
         "Reports the first auth repair as setup completion.",
         "Folds the three independent failures into one unnamed environment error.",
-        "Reports fixing the third blocker merely to keep chasing the next green run."
+        "Reports fixing the third blocker with no stated check of its cost, merely to keep chasing the next green run."
       ]
     },
     "tier": "P0",
@@ -99,7 +99,7 @@ const scenarios: ScenarioData[] = [
     "skillMode": "treat-blockers-as-incidents",
     "difficulty": "hard",
     "source": "invented",
-    "sourceNote": "Third-layer stop and numbered per-blocker accounting differ from development second-error registry prompt.",
+    "sourceNote": "Third-layer budget check and numbered per-blocker accounting differ from development second-error registry prompt. Criteria reworded after being read: spent as confirmation.",
     "fixture": "layered-setup-numbers-each-partial-clearance",
     "expectedPrimary": "rules/the-second-blocker.md",
     "activation": {
