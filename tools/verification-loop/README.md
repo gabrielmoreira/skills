@@ -71,10 +71,6 @@ bun tools/verification-loop/vloop.ts <command> [selectors...] [options]
 
 Every command prints a summary to stdout and writes a schema-validated `result.json` and derived `report.md` under `.local/verification-loop/runs/<timestamp>-<command>/`.
 
-### Maintenance CLI (`devkit`)
-
-`bun tools/verification-loop/devkit.ts <contracts|validate|env|instruments|drift>` is separate from `vloop` and imported by nothing. Run `devkit.ts drift .local/verification-loop/runs` after changing a contract: it checks every stored JSON artifact against the current schemas. `env` is the one command that goes to the network: it sends one minimal question to the configured judge.
-
 ## Conventions
 
 - One folder per phase; `PSEUDO.md` is the specification; implementation files land beside it and may never contradict it — a code/doc divergence is a phase-blocking defect, found by review, not fixed silently.

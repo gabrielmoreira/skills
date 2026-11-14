@@ -151,17 +151,3 @@ for (const [skill, b] of [...bySkill].sort()) {
 }
 console.log("\nThose are first-person or deictic prompts with no fixture, shown as candidates.");
 console.log("Reading them is the check. The list is not a verdict.");
-
-// Saturation, read from the committed baseline if one exists.
-try {
-  const base = JSON.parse(readFileSync("evals/baseline.json", "utf8"));
-  const on = (r) => r.arm === "with" || r.arm === "gated";
-  const pos = base.results.filter((r) => on(r) && !r.negative);
-  const p = pos.reduce((a, r) => a + r.passes, 0), n = pos.reduce((a, r) => a + r.samples, 0);
-  const covered = new Set(base.results.map((r) => r.skill)).size;
-  console.log(`\nSATURATION. A suite near 100% measures regression, not capability.`);
-  console.log(`  committed baseline  ${p}/${n} positives passing, ${covered} skills, ${base.ranAt?.slice(0, 10) ?? "undated"}`);
-  if (n && p / n > 0.95) console.log("  near ceiling: this suite can report a loss and cannot report a gain");
-} catch {
-  console.log("\nSATURATION. No committed baseline, so nothing can be said about capability.");
-}

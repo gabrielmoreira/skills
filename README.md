@@ -283,12 +283,11 @@ README documents selectors and options.
 
 | | |
 | --- | --- |
-| Most scenarios have never been run | the baseline covers what was measured, and the suite prints its age; everything outside it is a claim |
-| The measured rate separates from its control, and not much more | the gap is real, and the interval is wide enough that one edit moving a few points would be invisible; this is not a regression detector |
-| Some routed scenarios are giveaways | the suite prints how many a bag-of-words router solves with no understanding, and those pass for reasons that have nothing to do with the skill |
-| A behaviour run measures one agent on one day | it says nothing about another harness, another model, or the same model next month, so the baseline records all three |
+| Most scenarios have never been run | what was measured sits in local run records, not in this repository; everything outside them is a claim |
+| A paired run sees large effects only | at a few samples an arm, one edit moving a few points is invisible; this is not a regression detector |
+| A behaviour run measures one agent on one day | it says nothing about another harness, another model, or the same model next month, so a result is quoted with all three |
 
-The current state is always what the suite prints, never what this file claims.
+The current state is what the commands above print, never what this file claims.
 
 **Several skills are still verbose**, and could say the same thing in fewer
 tokens. Cutting them is not free. Proving a shorter version did not lose quality
