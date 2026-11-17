@@ -32,7 +32,7 @@ description: >-
 
 ## Routing the work
 
-**Match the work to a row and open that skill.** Then come back here only for what the matched skill left open. Measured across 57 recorded runs: this file was opened in all 57 and first in 56. Whether it then routes to the right one is a separate number, and lower.
+**Match the work to a row and open that skill.** Then come back here only for what the matched skill left open.
 
 | When the work is | Open |
 | --- | --- |
@@ -63,7 +63,7 @@ description: >-
 | scratch, temps, generated plans, abandoned investigations | `.local/` at the repository root | never |
 | a learning anyone cloning this repository would need | `docs/learnings/` | yes |
 | a learning only this machine has | `~/.agents/learnings/` | never |
-| anything a skill produces and does not place | ask, then record the answer here |
+| anything a skill produces and does not place | ask, then record the answer here | as answered |
 
 - **`.local/` is ignored, in `.gitignore` or in the exclude file.** Set that up before writing to it.
 - **One question decides between the two learnings directories.** Would a colleague cloning this repository hit the same thing? Yes goes inside, no goes outside.
@@ -112,7 +112,6 @@ Long sessions here run 29 percent shell against 6 percent in short ones. What fi
 | a message about to be posted, with no decision yet on the shape its kind arrives in | `drop-the-model-voice` | `make-the-docs-trustworthy` |
 
 - **Test the answer, not the subject.** An answer that reads the same in any language belongs to structure. One naming a construct of the language belongs to the language skill. One about what a test proves belongs to the testing skill, whichever of the three you opened first.
-
 - **Two or more matching is normal, and opening the second is normal too.** Process comes before implementation, and the narrower one leads where they overlap. Testing, structure and the language skill pass work between them constantly; take the second only when the first leaves the question open, and say which one you are in.
 - **Not finding a match is an answer**, and my own skills come first, ahead of any borrowed collection, because they are being validated against real work.
 
