@@ -33,8 +33,7 @@ description: >-
   - The command the project already declares for running that surface.
   - Whether the failure is reported as constant or occasional, and which conditions or observations are available.
 - **Distinguish a reported rate from a measured one.** Measure frequency only when it informs the decision; label unknown frequency rather than requiring repeated failures before investigating.
-
-- **Say the budget out loud before the first probe.** How far you intend to go, in probes or in minutes, stated where I can see it. A bounded investigation I can interrupt is worth more than an unbounded one that arrives finished.
+- **Say the budget out loud before the first probe.** How far you intend to go, in probes or in minutes, stated where the user can see it. A bounded investigation the user can interrupt is worth more than an unbounded one that arrives finished.
 - **Each next probe needs a decision it can inform.** Stop, change the seam or hand back when another run cannot answer the remaining question within scope.
 
 ## Which rules to read
@@ -47,11 +46,11 @@ description: >-
 
 | If you see... | Read |
 | --- | --- |
-| **no local run shows the reported failure**, or a loop is slow, noisy, intermittent or unavailable | `rules/runnable-signal.md` |
-| a **failing experiment includes irrelevant setup** that obscures the claim | `rules/minimising.md` |
-| **one explanation already feels obvious**, or you are about to test the first thing that came to mind | `rules/rival-hypotheses.md` |
-| choosing between **observation and a controlled change** to a dependency, input or schedule | `rules/probing.md` |
-| the failure **surfaces far from where it starts**, or a **valid dependency outcome leads to invalid caller behaviour** | `rules/fix-at-the-source.md` |
+| **no local run shows the reported failure**, a loop is slow, noisy, intermittent or unavailable, or a dependency outcome or ordering could explain a recorded failure | `rules/runnable-signal.md` |
+| a **failing experiment includes irrelevant setup** that obscures the claim, a long sequence hides which conditions matter, or several failures at once prevent reading the result | `rules/minimising.md` |
+| **one explanation already feels obvious**, you are about to test the first thing that came to mind, or new evidence challenges the current explanation | `rules/rival-hypotheses.md` |
+| choosing between **observation and a controlled change** to a dependency, input or schedule, or about to add a log, a breakpoint or a temporary instrument | `rules/probing.md` |
+| the failure **surfaces far from where it starts**, a **valid dependency outcome leads to invalid caller behaviour**, the candidate fix is a null check, a clamp, a retry or a default, or the symptom was already patched at another call site | `rules/fix-at-the-source.md` |
 | a **handling defect is demonstrated** and a test must protect it, even if the original trigger remains unknown | `rules/regression-seam.md` |
 | attempts **stop informing the decision**, regressions challenge the repair, or a required observation is unavailable | `rules/stopping-and-escalating.md` |
 
@@ -120,7 +119,7 @@ Proof        the failing contract check before and after, relevant adjacent chec
 - **You are in a hurry.** Guessing is what produces the second and third attempt.
 
 ## Routing
-- **The table above selects the rule and its order.** Read a selected rule in full, interpret it yourself, and say which one you opened in one line.
+- **The table above selects the rule.** Read a selected rule in full, interpret it yourself, and say which one you opened in one line.
 - **Rival explanations MAY be tested in parallel.** Ranking them and judging what a result means is not delegated.
 - **A direct instruction from the user outranks anything here.**
 - **Once a fix exists it stops being a symptom and becomes a change.** Hand it to a review of the diff rather than judging it here.

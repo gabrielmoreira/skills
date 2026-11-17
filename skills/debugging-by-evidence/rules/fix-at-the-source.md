@@ -46,7 +46,7 @@ Example (one instance, not the set):
 symptom  <render>:88   divides by zero
    <-    <cart>:140    quantity arrives as 0
    <-    <parser>:52   empty string coerced to 0, no error raised
-trigger  <parser>:52   3 hops. Fix here.
+source   <parser>:52   3 hops. Fix here.
 also fed by <parser>:52 -> <invoice>:31, <export>:19
 ```
 
