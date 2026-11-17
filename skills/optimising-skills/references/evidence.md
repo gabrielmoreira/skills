@@ -3,7 +3,7 @@
 Reviewed 2026-09-05. URLs below are primary documents unless stated otherwise. Moving
 web documentation is dated by retrieval, not treated as an immutable release. Local
 acquisitions and the initial research are retained in the authorised ignored research
-workspace; no private session data is required to reproduce the proposed coding pilot.
+workspace; no private session data is required to reproduce the coding pilot.
 
 **Source statement is not independent replication.** Vendor recommendations, empirical
 results on a stated benchmark, methods adapted from other domains, and local findings
@@ -219,11 +219,12 @@ The initial audit found textual contradictions and over-scoped requirements. It 
 these skills. The historical attempt record contains local failures and inconclusive comparisons;
 its small samples do not eliminate whole classes of wording interventions.
 
-The TypeScript pilot begins from the audited concurrent-promise example. Primary semantics:
+The async ownership pilot begins from the audited concurrent-promise example. Primary semantics:
 <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function>.
 MDN explicitly shows that a concurrently started promise can reject before a later await
 wires it into the chain, even with an outer catch. Runtime reproduction establishes that
-example defect; a controlled coding comparison is needed to establish any guidance benefit.
+example defect. The [async ownership pilot](async-ownership-pilot.md) ran the controlled
+coding comparison a guidance benefit needs, and it did not show one.
 
 No source above proves this optimisation method universally effective. Apparent convergence
 is a reason to test a hypothesis, not a substitute for independent outcome evidence. Contradictory

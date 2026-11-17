@@ -93,7 +93,7 @@ R3 had two broken development cases: a strict implementation-plus-reporting requ
 and a coverage criterion that contradicted its fixture.
 
 Uncertainty: conditional on independent repeats of each fixed task, 95% Wilson arm intervals
-are 0/8: 0–32.4%, 6/8: 40.9–92.9%, 8/8: 67.6–100%. These are not intervals over task families,
+are 0/8: 0 to 32.4%, 6/8: 40.9 to 92.9%, 8/8: 67.6 to 100%. These are not intervals over task families,
 a paired-difference test, or a population generalisation. Only one development case
 satisfied discrimination, and it rewards a declared design preference.
 
@@ -212,7 +212,7 @@ remain historical and must not be compared directly with scores under the repair
 ## Reproduction and retained evidence
 
 Use an isolated checkout of `fd518b7` for the original rubrics and harness. Define rule selectors
-R1–R3 from the paths above. The [harness README](../../../tools/verification-loop/README.md)
+R1 to R3 from the paths above. The [harness README](../../../tools/verification-loop/README.md)
 owns command syntax. Compare none vs baseline for utility, then baseline vs the exact three
 sentence deletions for reduction, with `--partition development` and `confirmation`,
 `--preload target --thinking off --samples 8 --concurrency 4 --timeout 600` and the pinned model.

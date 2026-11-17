@@ -244,7 +244,7 @@ and each is scoped to what that gate observed rather than to a general law.
   the registration; the budget spent here (two rounds per skill) is written in this plan's own
   evidence, not offered as guidance on what another skill can absorb. Reporting the number at
   the budget was kept and a third round was not started, because the second round's returns did
-  not justify one - not because more rounds cannot help.
+  not justify one, not because more rounds cannot help.
 - **Read exposure before explaining a null result.** Candidate trials that loaded the skill
   were 15/16, 17/24, 12/20 and 3/20 across four of these skills, and the skill at 3/20
   produced no discriminating scenario. Content explanations for a null are premature while a

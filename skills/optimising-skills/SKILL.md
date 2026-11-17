@@ -120,8 +120,8 @@ stated non-inferiority margin. Neither is a licence to call an inconclusive scor
 
 - Creating, splitting or renaming a skill belongs to `authoring-verifiable-skills`.
 - Reviewing an existing change belongs to `evidence-backed-review`.
-- Diagnosing an unknown runtime failure belongs to `debugging-by-evidence` or the
-  environment-blocker procedure, according to where the failure occurs.
+- Diagnosing an unknown runtime failure belongs to `debugging-by-evidence`, or to
+  `treat-blockers-as-incidents` when the failure is in the environment and not the change.
 - Manual invocation is not inherently a routing defect. A late first read is not
   proof that a router caused it. A flat skill need not open a separate rule file.
 - Source recommendations are conditional inputs. See the evidence register before
