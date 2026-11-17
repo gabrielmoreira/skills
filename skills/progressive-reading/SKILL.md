@@ -17,6 +17,7 @@ description: >-
 
 - **Lower the effort to read, never the correctness or the depth.** Cutting substance is not simplifying. It is losing the answer.
 - **You opened this in the middle of something.** This is how to do that work, not a replacement for it. Name what you were doing before you start, and return to it when this is done.
+- **A direct instruction from the user outranks anything here.**
 
 ## Order and structure
 
@@ -63,7 +64,7 @@ description: >-
   - Code, commands, and paths.
   - API names.
   - Quoted error strings.
-  - A term coined in the draft to compress a decision is voice, not a term, and belongs to the skill that owns voice.
+- **A term coined in the draft to compress a decision is not one of those.** It is voice, and belongs to the skill that owns voice.
 - **Preserve what a shorter version would quietly drop.**
   - Nuance.
   - Risks and tradeoffs.
@@ -89,6 +90,6 @@ description: >-
 - **The useful answer comes first.**
 - **It can be scanned.**
 - **It is technically complete.**
-- **It reads as continuous prose where the reasoning is continuous.** Not "it reads naturally", that is unfalsifiable, and next to a scannability check that is concrete it always loses. Point at the sentences that carry the argument between paragraphs.
+- **It reads as continuous prose where the reasoning is continuous.** Point at the sentences that carry the argument between paragraphs. "It reads naturally" is not the check, because it cannot fail.
 - **Nothing in it is unsupported.**
 - **Read only the first line and the last line.** Together they should carry what to do and what happened. If they do not, the useful parts are buried in the middle.
