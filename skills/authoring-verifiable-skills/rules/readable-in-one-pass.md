@@ -55,6 +55,6 @@ After, the same words as rows:
 ```
 
 Verify:
-- **Run the shape script and read the output**, in that order.
+- **Count the file against the targets above, then read it**, in that order. No current check measures them.
 - **Read the bold spans alone.** If the argument survives, the shape works.
 - **Distrust a metric written to score the rewrite it is scoring.** Three separate defects in that scorer each made a file look better without being better, and reading found every one of them while the suite found none.

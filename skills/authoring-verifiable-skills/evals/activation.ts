@@ -258,7 +258,7 @@ const scenarios: ScenarioData[] = [
       kind: "rule",
       path: "rules/readable-in-one-pass.md",
     },
-    task: "There is no code in this workspace; answer from this description. everything in here is correct but it reads like a wall, i get tired halfway down",
+    task: "There is no code in this workspace; answer from this description. everything in my onboarding skill is correct but it reads like a wall, i get tired halfway down",
     criteria: {
       must: [
         "Treats shape rather than vocabulary as the cause",

@@ -26,23 +26,23 @@ description: >-
 
 - **One rule per row.** Enter at the matched row.
 - **An axis whose signal is absent is reported as not-applicable**, naming the signal that would have triggered it.
-- **Read both rows where the work matches two.** Reading is the cheap half.
+- **Read both rules where the work matches two rows.** Reading is the cheap half.
 - **An index whose default is "read them all" is a table of contents with extra steps.**
 - **Read every row, then act on the matches, hardest to undo first.** Reading a row costs nothing; the row you skipped is where the coverage went.
 
 | If you see... | Read |
 | --- | --- |
-| a new skill, or one that never fires, fires on everything, or loses to a neighbour | `rules/activation-surface.md` |
-| an index routing concepts rather than what an agent can see, or a skill with no gate at all | `rules/gate-not-checklist.md` |
-| a rule carrying two decisions, missing a mandated block, or restating another rule | `rules/one-rule-one-decision.md` |
+| a new skill, or one that never fires, fires on everything, or loses to a neighbour; a description being edited, or one carrying a colon or a quote | `rules/activation-surface.md` |
+| an index routing concepts rather than what an agent can see, a skill with no gate at all, every run opening every rule, two rows that fire on the same evidence, or a skill being split | `rules/gate-not-checklist.md` |
+| a rule carrying two decisions, missing a mandated block, over its word budget, or restating another rule | `rules/one-rule-one-decision.md` |
 | guidance about to be added to fix something an agent did: a `don't` routed around, a field left out, an excuse table no run produced | `rules/form-follows-failure.md` |
-| a wall of prose, a paragraph that is really a list, or a file that cannot be skimmed | `rules/readable-in-one-pass.md` |
-| a check suite that has never been watched fail, or a skill with no scenarios | `rules/prove-it-with-checks.md` |
-| a tool returning a number rather than a verdict, or a number about to enter a report or a decision | `rules/prove-a-measure.md` |
+| a wall of prose, a paragraph that is really a list, a file that cannot be skimmed, or a file being compressed | `rules/readable-in-one-pass.md` |
+| a check suite that has never been watched fail, a skill with no scenarios, or frontmatter being edited | `rules/prove-it-with-checks.md` |
+| a tool returning a number rather than a verdict, a number about to enter a report or a decision, or a rate that moved while its subject did not change | `rules/prove-a-measure.md` |
 | a file ordered by the sequence the author thought of things, or every line marked MUST | `rules/order-and-strength.md` |
 | a name that will not come, or one colliding with skills already installed | `rules/name-and-scope.md` |
-| a skill whose work has phases and no way to say which one it is in; a rule saying `not yet` to something a reader would otherwise do now | `rules/states-carry-licenses.md` |
-| a path, a URL, a vendor, or a package manager written into instruction prose | `rules/portable-by-default.md` |
+| a skill whose work has phases and no way to say which one it is in; a skill about stopping with no way to declare a stop; a rule saying `not yet` to something a reader would otherwise do now | `rules/states-carry-licenses.md` |
+| a path, a URL, a vendor, or a package manager written into instruction prose; a skill moving to another repository | `rules/portable-by-default.md` |
 
 **Discriminators.**
 
@@ -93,7 +93,7 @@ change agent behavior. Judge those claims with a paired phase-6 comparison and
 inspect its separate completion and quality evidence.
 
 - **A green suite proves nothing until a broken skill fails it for the right reason.**
-- **A missing scenario suite is reported as UNPROVEN, never as passing.**
+- **Report a missing scenario suite as UNPROVEN, never as passing.**
 - **Read the output before believing the number.** A metric written to score a rewrite gets gamed by that rewrite.
 
 ## Do not skip this when

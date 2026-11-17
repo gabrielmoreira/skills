@@ -25,7 +25,6 @@ Do:
 - **Aim near 500 characters, and treat 700 as the ceiling.**
 - **Write it as a folded block**, `description: >-`, with the text indented beneath.
 - **Carry `name` and `description` and nothing else.** Across five reference collections no other key passes 60 percent.
-
 - **Name what goes wrong without the skill.** A format skill fills a gap the agent can feel. A process skill fights a competence it believes it has, and only the cost of proceeding without it interrupts that.
 
 Avoid:

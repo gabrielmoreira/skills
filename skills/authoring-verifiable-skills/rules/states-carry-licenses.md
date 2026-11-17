@@ -3,7 +3,7 @@ id: authoring-verifiable-skills.states-carry-licenses
 owner: authoring-verifiable-skills
 canonical: true
 severity: hard-gate
-references: [five skills in this collection carrying a state table, and nine that do not]
+references: [the skills in this collection that carry a state table, and the larger number that do not]
 ---
 
 # States Carry Licenses
@@ -28,7 +28,7 @@ Avoid:
 - **A state on a skill that recognises and decides in one move.** A rule skill has no "you may not decide yet", so a state announces itself and restrains nothing.
 - **An abstract participle.** `SHAPED` and `CHARACTERISED` need their own gloss to be read; `ENOUGH TO DECIDE` and `REPRODUCED` do not.
 - **Two states whose names do not separate them.** `SECURED` beside `CONFIRMED` left the reader guessing which meant a copy existed elsewhere.
-- **Imposing the table across a set.** Nine skills here have no phases, and inventing them costs attention and buys no constraint.
+- **Imposing the table across a set.** Most skills here have no phases, and inventing them costs attention and buys no constraint.
 
 Verify:
 - **Read the state names with the Means column covered.** Any you cannot place is misnamed.

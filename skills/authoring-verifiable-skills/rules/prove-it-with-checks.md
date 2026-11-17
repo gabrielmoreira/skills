@@ -26,7 +26,6 @@ Do:
 - **Report a missing scenario suite as UNPROVEN**, never as passing.
 - **Keep mutations structural rather than anchored to strings**, so they survive a rewrite of the skill.
 - **Cross-check the built-in parser against a full implementation** where one is available, and skip cleanly where it is not.
-
 - **Select a description on scenarios it was not tuned against.** Keep the version scoring best on the held-out half, not the last one written.
 
 Avoid:
@@ -37,7 +36,7 @@ Avoid:
 - **Moving a threshold to make a file pass.** Move it only where the measurement itself is wrong, and record the reason in the code.
 
 Exceptions:
-- **An outcome case instructs where an activation scenario asks**, since an answer leaves nothing to score. C-14 still binds, and a paraphrase defeats it: the script catches names and stated verdicts, a restated decision is read by a person.
+- **An outcome case instructs where an activation scenario asks**, since an answer leaves nothing to score. `SCENARIO_ANSWER_LEAK` still binds, and a paraphrase defeats it: the script catches names and stated verdicts, a restated decision is read by a person.
 - **A measurement MAY be corrected when it measures the wrong thing.** A line ceiling that counts frontmatter scores a formatting choice rather than the document, and fixing that is not loosening.
 
 Example (one instance, not the set):
