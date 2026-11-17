@@ -46,7 +46,7 @@ description: >-
 | `blocker/REPRODUCED` | A relevant failure occurs naturally or under recorded controlled conditions | Investigate the mechanism; distinguish injected conditions from the historical trigger |
 | `blocker/EXPLAINED` | Evidence supports a scoped mechanism or handling defect | Propose a repair with its limits; no need to establish unrelated incident details |
 | `blocker/CLEARED` | The scoped repair is verified and the original operation runs | Return to the task; disclose any broader incident questions still open |
-| `blocker/HANDED BACK` | the ceiling was reached, or the next fix is not trivial, reversible, and local | nothing further without a decision |
+| `blocker/HANDED BACK` | The ceiling was reached, or the next fix is any of costly, irreversible, or outside the task's own files | Nothing further without a decision |
 
 - **No state is reached by assumption.** Each names an observation you made.
 - **Number the blockers, and give each its own state.** One status for the whole setup hides how many there were and which one still stands.
@@ -58,14 +58,14 @@ description: >-
 
 **This table is a gate, not a checklist.** Match the left column against what failed.
 
-- **Read every row whose signal is present.** Report an absent one as not-applicable, naming the signal.
+- **Open the rule for every row whose signal is present.** Report an absent one as not-applicable, naming the signal.
 - **A blocker that hides a second blocker matches two rows.** Read both.
 - **Read every row, then act on the matches, hardest to undo first.** Reading a row costs nothing; the row you skipped is where the coverage went.
 
 | If you see... | Read |
 | --- | --- |
 | **a workaround forming**: a `--force` or a version pin nobody documents, a file copied by hand into a place a tool should have filled | `rules/workarounds-are-findings.md` |
-| **the same command failing again**, or a fix that made the error move rather than go | `rules/stop-conditions.md` |
+| **the same command failing again**, a fix that made the error move rather than go, or a next step that needs a credential, a permission, or a machine you cannot observe | `rules/stop-conditions.md` |
 | **a non-zero exit (`exit code 1`) from a command that does several things**, or a tool named in the output that you were not running | `rules/whose-failure-is-it.md` |
 | **the first blocker cleared** and something new failing right behind it | `rules/the-second-blocker.md` |
 | **a `rm -rf`, `git reset --hard`, a reinstall or a rotated credential** about to be run to make a command pass | `rules/never-destroy-to-proceed.md` |
