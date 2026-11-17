@@ -65,6 +65,17 @@ describe("Phase 3: Prompt Lint", () => {
     assert.ok(p04.length >= 1);
   });
 
+  it("P-04: an agent task is not asked for state delimiters, an unfilled variable still fires", () => {
+    const task = "Get the export setup ready and tell me where we end up. ".repeat(6);
+    assert.deepEqual(lintPrompt(task, { task: true }), []);
+    assert.equal(lintPrompt(task).filter((f) => f.checkId === "P-04").length, 1);
+    const unfilled = lintPrompt(`${task} Use {{branch}}.`, { task: true });
+    assert.deepEqual(
+      unfilled.map((f) => f.checkId),
+      ["P-04"],
+    );
+  });
+
   it("P-05: detects conversational boilerplate", () => {
     const prompt = `
       <state>valid state</state>

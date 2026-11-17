@@ -1,17 +1,17 @@
-# Phase 3 — Prompt lint
+# Phase 3: Prompt lint
 
 Grounded in: **jev-rules-design §A1-A4** · **01-anatomy §2 (the prescription spectrum) and §4 (calibration findings)**. Paper licenses: evaluation-driven prompt optimization with constraint/task separation `[S]`; the smells study's balance findings; the audit's universalization and closing-contradiction evidence.
 
 ## Inputs
 
 - One prompt / instruction block (system prompt, skill instruction section, task prompt), version stamped.
-- For A3/A4: the **full text** — both instruments are meaningless without context (constitution #3).
+- For A3/A4: the **full text** (both instruments are meaningless without context; constitution #3).
 
 ## Output
 
-`{constraintSeparation: score, overPrescribed: bool, underSpecified: bool, universalizations: [location...], closingContradictions: [location...], verdict}` — report-only.
+`{constraintSeparation: score, overPrescribed: bool, underSpecified: bool, universalizations: [location...], closingContradictions: [location...], verdict}`: report-only.
 
-## A1 — Constraint/task separation (`score 0-4`)
+## A1: Constraint/task separation (`score 0-4`)
 
 ```
 constraintSeparation(prompt) -> score
@@ -26,7 +26,7 @@ constraintSeparation(prompt) -> score
 
 License: constraint separation as the optimization target `[S]`; NASA precedence clarity. Catches: instructions re-derived per turn; conflicts resolved by recency.
 
-## A2 — Prescription balance (`noul` pair — both directions)
+## A2: Prescription balance (`noul` pair: both directions)
 
 ```
 prescriptionBalance(prompt) -> {overPrescribed, underSpecified}
@@ -37,9 +37,9 @@ prescriptionBalance(prompt) -> {overPrescribed, underSpecified}
     # honest report is the PAIR: the failure mode is imbalance, not a side
 ```
 
-False-positive control (constitution #1): regulated/procedural domains legitimately prescribe rigidly — criteria exclude money/security/compliance contexts; the context label is part of the input contract.
+False-positive control (constitution #1): regulated/procedural domains legitimately prescribe rigidly: criteria exclude money/security/compliance contexts; the context label is part of the input contract.
 
-## A3 — Unsupported universalization (`noul`, position-sensitive)
+## A3: Unsupported universalization (`noul`, position-sensitive)
 
 ```
 universalizations(fullText) -> [location...]
@@ -54,7 +54,7 @@ universalizations(fullText) -> [location...]
 
 License: the audit's calibration finding; the vendor-protocol trap ("always preserve reasoning" fails against documented per-vendor differences). This test is where judge-in-context is _the mechanism_, not a preference.
 
-## A4 — Closing contradiction (`noul`)
+## A4: Closing contradiction (`noul`)
 
 ```
 closingContradictions(fullText) -> [location...]
@@ -67,7 +67,7 @@ License: the final-check problem (audit: 6/15 skills erased their own exceptions
 
 ## Static predicates (deterministic, zero model cost)
 
-Shape checks on a judge call before A1-A4 spend anything.
+Shape checks on a judge call before A1-A4 spend anything. A scenario task handed to an agent is not a judge call: on it only `P-01`, `P-02` and the unfilled-variable half of `P-04` run.
 
 - `P-01`: the state exceeds the character budget. Above 30,000 it is a `defect`; above 24,000 a `flaw`.
 - `P-02` (`defect`): opening and closing counts differ for one of the structural tags `state`, `scenario`, `rubric`, `criteria`, `instructions`, `context`, `rules`.
@@ -77,10 +77,10 @@ Shape checks on a judge call before A1-A4 spend anything.
 
 ## Phase invariants
 
-1. **Both-directions honesty (A2)**: a report that says only "over-prescribed" without the under-specification check is a spec violation — the spectrum, not a side.
+1. **Both-directions honesty (A2)**: a report that says only "over-prescribed" without the under-specification check is a spec violation: the spectrum, not a side.
 2. **Position sensitivity is tested, not assumed (A3)**: the fragment-sensitivity negative is mandatory ground truth.
 3. **Universalization findings cite two locations**: the universal claim AND the qualifying body text. A finding with one location is invalid output.
-4. **Constitution #5**: A1-A2 are classification-grade — `smol` tier unless calibration says otherwise; A3-A4 are the hard semantic calls (cross-paragraph reasoning) and may require frontier; the split is measured in validation, not assumed.
+4. **Constitution #5**: A1-A2 are classification-grade (`smol` tier unless calibration says otherwise); A3-A4 are the hard semantic calls (cross-paragraph reasoning) and may require frontier; the split is measured in validation, not assumed.
 
 ## Validation
 

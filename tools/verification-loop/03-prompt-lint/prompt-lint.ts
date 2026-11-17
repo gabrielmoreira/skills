@@ -19,12 +19,16 @@ export interface PromptCheck {
   readonly id: string;
   readonly severity: Finding["severity"];
   readonly description: string;
+  /** The check describes a judge call and says nothing about an agent task. */
+  readonly judgeOnly?: true;
   detect(content: string, manifest?: unknown, filepath?: string): Finding[];
 }
 
 export interface LintPromptOptions {
   manifest?: unknown;
   filepath?: string;
+  /** The text is a scenario task handed to an agent, not a judge call. */
+  task?: boolean;
 }
 
 export interface LintPromptFileOptions {
@@ -116,6 +120,7 @@ export const PROMPT_CHECKS: readonly PromptCheck[] = [
     id: "P-03",
     severity: "flaw",
     description: "Single question per call (no multiple question bundles)",
+    judgeOnly: true,
     detect(content: string, _manifest?: unknown, file: string = "<inline>"): Finding[] {
       const findings: Finding[] = [];
       // Look for questions object with > 1 top-level key
@@ -137,41 +142,47 @@ export const PROMPT_CHECKS: readonly PromptCheck[] = [
   {
     id: "P-04",
     severity: "flaw",
-    description: "State explicitly delimited and free of unescaped template variables",
+    description: "State explicitly delimited",
+    judgeOnly: true,
     detect(content: string, _manifest?: unknown, file: string = "<inline>"): Finding[] {
-      const findings: Finding[] = [];
-      // Check for state wrapper
       const hasStateTag =
         /<state>[\s\S]*?<\/state>/i.test(content) ||
         /<scenario>[\s\S]*?<\/scenario>/i.test(content) ||
         /state:\s*["'`]/.test(content);
-
-      if (!hasStateTag && content.length > 200) {
-        findings.push({
+      if (hasStateTag || content.length <= 200) return [];
+      return [
+        {
           checkId: "P-04",
           severity: "flaw",
           location: `${file}`,
           message: "Prompt lacks explicit <state>...</state> delimiters",
-        });
-      }
-
-      // Check for unescaped template variables like ${foo} or {{foo}}
+        },
+      ];
+    },
+  },
+  {
+    id: "P-04",
+    severity: "flaw",
+    description: "Free of unfilled template variables",
+    detect(content: string, _manifest?: unknown, file: string = "<inline>"): Finding[] {
+      // Unfilled template variables like ${foo} or {{foo}}
       const vars = content.match(/\{\{([a-zA-Z_]\w*)\}\}|\$\{([a-zA-Z_]\w*)\}/g);
-      if (vars) {
-        findings.push({
+      if (!vars) return [];
+      return [
+        {
           checkId: "P-04",
           severity: "flaw",
           location: `${file}`,
           message: `Unescaped template variables found: ${vars.slice(0, 3).join(", ")}`,
-        });
-      }
-      return findings;
+        },
+      ];
     },
   },
   {
     id: "P-05",
     severity: "note",
     description: "No conversational boilerplate in system/prompt text",
+    judgeOnly: true,
     detect(content: string, _manifest?: unknown, file: string = "<inline>"): Finding[] {
       const findings: Finding[] = [];
       for (const pat of CONVERSATIONAL_PATTERNS) {
@@ -226,10 +237,11 @@ export function extractState(
 
 export function lintPrompt(
   content: string,
-  { manifest, filepath = "<inline>" }: LintPromptOptions = {},
+  { manifest, filepath = "<inline>", task = false }: LintPromptOptions = {},
 ): Finding[] {
   const findings: Finding[] = [];
   for (const check of PROMPT_CHECKS) {
+    if (task && check.judgeOnly) continue;
     findings.push(...check.detect(content, manifest, filepath));
   }
   return findings;

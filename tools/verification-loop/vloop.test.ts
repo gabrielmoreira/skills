@@ -433,7 +433,7 @@ test("verify resolves a rule target in a topic folder and names a missing one", 
     join(evals, "dev.ts"),
     `export default ${JSON.stringify([
       scenario("nested", "topic/rules/beta.md"),
-      scenario("absent", "topic/rules/missing.md", "Undelimited state. ".repeat(12)),
+      scenario("absent", "topic/rules/missing.md", "Review the change on {{branch}}."),
     ])};\n`,
   );
   const out = join(base, "out");

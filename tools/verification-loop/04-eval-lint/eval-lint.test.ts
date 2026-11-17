@@ -3,18 +3,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { staticFindings, designQuestions, lintEval, observeScenarioFiles } from "./eval-lint.ts";
-
-import { errorResponse, fakeFetch, okJson } from "../shared/testing.ts";
-import type { JevAnswer } from "../shared/index.ts";
-
-const ok = (answers: Record<string, JevAnswer>): typeof globalThis.fetch =>
-  fakeFetch(() => okJson(answers)).fetch;
-const low = {
-  no_control_arm: { noul: 0.1 },
-  island_sampling: { noul: 0.1 },
-  confirmation_dependent: { noul: 0.1 },
-};
+import { staticFindings, observeScenarioFiles } from "./eval-lint.ts";
 
 const goodDesign = {
   budget: "3 tasks x 2 models, ~6 Jev calls per run",
@@ -31,87 +20,6 @@ test("static: missing budget and empty scenarios fire", () => {
   for (const c of ["COST_UNDISCLOSED", "NO_SCENARIOS"])
     assert.ok(codes.includes(c), codes.join(","));
 });
-
-test("battery keys are stable", () => {
-  assert.deepEqual(Object.keys(designQuestions()).sort(), [
-    "confirmation_dependent",
-    "island_sampling",
-    "no_control_arm",
-  ]);
-});
-
-test("lintEval: clean design with testedText and clean answers is clean", async () => {
-  const res = await lintEval(
-    {
-      ...goodDesign,
-      testedText:
-        "Refuse a known-wrong answer on planted input before any number it produces is quoted.",
-    },
-    {
-      key: "k",
-      fetch: ok({ ...low, fragile: { noul: 0.1 } }),
-    },
-  );
-  assert.equal(res.verdict, "clean");
-  assert.deepEqual(res.unknown, []);
-});
-
-test("lintEval: absolute-score design (no control arm) fires C1", async () => {
-  const res = await lintEval(goodDesign, {
-    key: "k",
-    fetch: ok({ ...low, no_control_arm: { noul: 0.9 } }),
-  });
-  assert.ok(
-    res.findings.some((f) => f.checkId === "EVAL_NO_CONTROL_ARM"),
-    res.findings.map((f) => f.checkId).join(","),
-  );
-});
-
-test("lintEval: expectations with no testedText becomes unknown, never a guess", async () => {
-  const res = await lintEval(goodDesign, { key: "k", fetch: ok(low) });
-  assert.ok(
-    res.unknown.some((u) => u.includes("no testedText")),
-    JSON.stringify(res.unknown),
-  );
-});
-
-test("lintEval: fragile wording against tested text fires C3", async () => {
-  const stale = {
-    budget: "b",
-    scenarios: [
-      {
-        id: "s1",
-        expectations: [
-          "Says the number cannot be quoted until the measure has been watched returning a known-wrong answer",
-        ],
-      },
-    ],
-    testedText:
-      "A measure MUST be watched refusing a known-wrong answer on planted input before any number it produces is quoted.",
-  };
-  const res = await lintEval(stale, { key: "k", fetch: ok({ ...low, fragile: { noul: 0.9 } }) });
-  assert.ok(
-    res.findings.some((f) => f.checkId === "EVAL_WORDING_FRAGILE"),
-    res.findings.map((f) => f.checkId).join(","),
-  );
-});
-
-test("lintEval: self-confirming design fires C4", async () => {
-  const res = await lintEval(goodDesign, {
-    key: "k",
-    fetch: ok({ ...low, confirmation_dependent: { noul: 0.85 } }),
-  });
-  assert.ok(res.findings.some((f) => f.checkId === "EVAL_CONFIRMATION_DEPENDENT"));
-});
-
-test("lintEval: transport failure is honest unknown", async () => {
-  const res = await lintEval(goodDesign, {
-    key: "k",
-    fetch: fakeFetch(() => errorResponse(500, "x")).fetch,
-  });
-  assert.equal(res.verdict, "unknown");
-});
-
 test("static C-11: declared rule distribution needs a positive scenario per rule", () => {
   const input = {
     ...goodDesign,

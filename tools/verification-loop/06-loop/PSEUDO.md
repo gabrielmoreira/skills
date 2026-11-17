@@ -1,4 +1,4 @@
-# Phase 6 — The loop (paired baselines, replay, repair)
+# Phase 6: The loop (paired baselines, replay, repair)
 
 Grounded in: **03-harness §1-2 (the loop, SkillRevise pattern)** · **04-field-notes #3 (keyless recorded-session replay, model-visible ⟺ logged) and #7-8 (versioned traces, agent field reports)** · **02-evals §2b (the paired-behavior axes)**. Paper licenses: SkillsBench (paired evaluation foundation) · SkillRevise (execution-grounded revision; +25.6pp with cross-executor transfer).
 
@@ -65,7 +65,7 @@ buildProfile(model):
 
 The models path and readiness runner are injectable. Vloop reads only the selected provider's baseUrl for optional host attribution; it never resolves credentials or executes config commands. OMP owns those mechanisms. Missing or unsupported host metadata yields `host: null`, never a readiness bypass: only a concluded OMP generation permits samples. One paired run probes once under its baseline hermetic profile and shares that readiness record with the candidate arm. Mid-run outages are handled by infrastructure sample flagging, not more probes. `evaluate --resolve-only` performs the same tiny generation under a hermetic profile without running a scenario sample or judge; its temporary workspace and owned profile are removed afterward.
 
-## Stage A — Paired baseline
+## Stage A: Paired baseline
 
 ```
 pairedBaseline(skill, targets, models) -> delta
@@ -98,7 +98,7 @@ Invariants:
 - Infrastructure samples preserve their completion status and evidence but enter neither delta denominator. Empty eligible denominators yield `null`, not zero. Reports print `infrastructure interruptions: baseline N, candidate M (excluded)`; evaluate reports the single-arm count and reasons.
 - Silence never establishes infrastructure failure. Suspected stalls remain counted as truncated; reports print `suspected stalls (counted as truncated): N` separately and list their start, end, and last-progress timestamps. Only explicit transport failures exclude samples; failed readiness refuses the run with zero samples.
 
-Start with 3–5 tasks and at least four samples per arm for a directional screen. Confirmation tasks are disjoint from development tasks.
+Start with 3-5 tasks and at least four samples per arm for a directional screen. Confirmation tasks are disjoint from development tasks.
 
 Evaluate and compare select the `development` partition by default. Held-out confirmation scenarios run only with explicit `--partition confirmation`; `--partition development` is the explicit default. Partition filtering precedes `--scenario`, so naming a held-out scenario cannot bypass quarantine. Unknown partition values are usage errors (exit 2); an empty filtered set refuses before readiness or samples. The selected partition is recorded on run and comparison documents and printed in CLI summaries and Markdown reports; old runs may omit it.
 
@@ -112,7 +112,7 @@ Evaluate and compare select the `development` partition by default. Held-out con
 
 Per skill the report counts labels and lists the units with no discriminating scenario: every `rules/*.md` file plus each rule target, `rule:` tag and `section:` tag a run scenario names. A skill section without a `section:` tag cannot be seen. The label describes one run at its sample size; it is not a significance test.
 
-## Stage B — Replay regression
+## Stage B: Replay regression
 
 ```
 replayDiff(recordedSessions, changedSkills) -> diff
@@ -121,7 +121,7 @@ replayDiff(recordedSessions, changedSkills) -> diff
     same recording + same instrument stamp -> same deterministic observations
 ```
 
-## Stage C — Trace-conditioned repair (not implemented)
+## Stage C: Trace-conditioned repair (not implemented)
 
 ```
 repairCycle(skill, budget) -> retainedRevision
@@ -134,7 +134,7 @@ repairCycle(skill, budget) -> retainedRevision
 
 No command implements this stage. The `optimize` command that stood here generated a revision from scenario criteria alone, kept any positive quality delta on the partition it selected on, and could write it back; it skipped the diagnosis, the guardrails and the confirmation this stage requires, so it was removed. A revision is written by hand and measured with `compare`.
 
-## Stage D — Feedback
+## Stage D: Feedback
 
 Paired deltas feed phase 2 severity; phase 5 integrity findings return as prompt/skill defects; validated field reports enter the trace pool.
 

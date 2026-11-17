@@ -1,20 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  staticFindings,
-  parseFrontmatter,
-  lintSkill,
-  smellQuestions,
-  routingQuestions,
-} from "./skill-lint.ts";
-
-import { errorResponse, fakeFetch, okJson } from "../shared/testing.ts";
-import type { JevAnswer } from "../shared/index.ts";
-
-const ok = (answers: Record<string, JevAnswer>): typeof globalThis.fetch =>
-  fakeFetch(() => okJson(answers)).fetch;
-const cleanAnswers = (keys: Record<string, unknown>): Record<string, JevAnswer> =>
-  Object.fromEntries(Object.keys(keys).map((key) => [key, { noul: 0.1 }]));
+import { staticFindings } from "./skill-lint.ts";
 
 const goodSkill = `---
 name: sample-skill
@@ -25,11 +11,6 @@ Do the thing. Verify against the fixture before claiming success.
 const rule = {
   "keep-it.md": authoredRule("keep-it"),
 };
-
-test("parseFrontmatter reads fields and returns {} without a block", () => {
-  assert.equal(parseFrontmatter(goodSkill).name, "sample-skill");
-  assert.deepEqual(parseFrontmatter("no block here"), {});
-});
 
 test("static: missing description, name mismatch, and long bodies fire with locations", () => {
   const noDesc = "---\nname: sample-skill\n---\n" + "body\n".repeat(600);
@@ -88,103 +69,6 @@ test("static: clean skill is clean", () => {
     [],
   );
 });
-
-test("battery keys are stable (the questions are the instrument)", () => {
-  assert.deepEqual(Object.keys(smellQuestions()).sort(), [
-    "buried_gotcha",
-    "context_bloat",
-    "missing_decision_tree",
-    "no_validation_step",
-    "rationalization_loophole",
-    "undelegated_detail",
-  ]);
-  assert.deepEqual(Object.keys(routingQuestions()).sort(), [
-    "activation_adequacy",
-    "no_conflict_precedence",
-    "no_verification_loop",
-  ]);
-});
-
-test("lintSkill: planted defect (no validation step, no decline guidance) yields semantic findings", async () => {
-  const defective =
-    "---\nname: s\ndescription: Does X.\n---\nAlways run the full series: build, tag, publish.\n";
-  const res = await lintSkill(
-    { skillName: "s", skill: defective, ruleFiles: {} },
-    {
-      key: "k",
-      fetch: ok({ ...cleanAnswers(SMELL_ANSWERS), ...cleanAnswers(ROUTING_ANSWERS) }),
-    },
-  );
-  assert.equal(res.verdict, "clean"); // low probabilities: no findings
-  const firing = await lintSkill(
-    { skillName: "s", skill: defective, ruleFiles: {} },
-    {
-      key: "k",
-      fetch: ok({
-        no_validation_step: { noul: 0.9 },
-        undelegated_detail: { noul: 0.1 },
-        rationalization_loophole: { noul: 0.1 },
-        missing_decision_tree: { noul: 0.1 },
-        buried_gotcha: { noul: 0.1 },
-        context_bloat: { noul: 0.1 },
-        activation_adequacy: { noul: 0.9 },
-        no_verification_loop: { noul: 0.9 },
-      }),
-    },
-  );
-  assert.equal(firing.verdict, "finding");
-  for (const c of ["SMELL_NO_VALIDATION_STEP", "ACTIVATION_INADEQUATE", "NO_VERIFICATION_LOOP"]) {
-    assert.ok(
-      firing.findings.some((f) => f.checkId === c),
-      firing.findings.map((f) => f.checkId).join(","),
-    );
-  }
-});
-
-test("lintSkill: RULE_UNVERIFIABLE fires per rule file with its location", async () => {
-  const res = await lintSkill(
-    { skillName: "sample-skill", skill: goodSkill, ruleFiles: rule },
-    {
-      key: "k",
-      fetch: fakeFetch((request) => {
-        const state = JSON.parse(String(request.body.state)); // assembleState returns a JSON string
-        return okJson(
-          state.rule === "keep-it.md" ? { failable: { noul: 0.9 } } : { failable: { noul: 0.1 } },
-        );
-      }).fetch,
-    },
-  );
-  assert.ok(
-    res.findings.some(
-      (f) => f.checkId === "RULE_UNVERIFIABLE" && f.location === "rules/keep-it.md",
-    ),
-    JSON.stringify(res.findings),
-  );
-});
-
-test("lintSkill: transport failure lands in unknown, verdict is honest", async () => {
-  const res = await lintSkill(
-    { skillName: "s", skill: goodSkill, ruleFiles: {} },
-    {
-      key: "k",
-      fetch: fakeFetch(() => errorResponse(500, "boom")).fetch,
-    },
-  );
-  assert.equal(res.verdict, "unknown");
-  assert.ok(res.unknown.length > 0);
-});
-
-test("lintSkill: screen status stamped in meta", async () => {
-  const res = await lintSkill(
-    { skillName: "s", skill: goodSkill, ruleFiles: {} },
-    { key: "k", fetch: ok({ ...cleanAnswers(SMELL_ANSWERS), ...cleanAnswers(ROUTING_ANSWERS) }) },
-  );
-  assert.equal(res.meta.status, "screen");
-});
-
-const SMELL_ANSWERS = smellQuestions();
-const ROUTING_ANSWERS = routingQuestions();
-
 test("static C-00: absent installed entry is a named input defect", () => {
   const input = { skillName: "sample-skill", skill: "", entryExists: false };
   assert.ok(staticFindings(input).some((finding) => finding.checkId === "MISSING_SKILL_ENTRY"));

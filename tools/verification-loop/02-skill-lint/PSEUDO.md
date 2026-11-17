@@ -1,6 +1,8 @@
-# Phase 2 — Skill lint
+# Phase 2: Skill lint
 
 Grounded in: **01-anatomy-of-agent-skills §2-5** (the three balances, the 26 smells, the longitudinal persistence) · **jev-rules-design §B0-B4** · **03-harness §1 stage 2 (retrieval ≠ adherence)**. Paper licenses: the SKILL.md smells study (taxonomy + hybrid detection, F1 0.78 baseline to beat) · SkillsBench (≤3-module focus) · Skill Following `[S]`. Collection licenses: legacy C-06 rule-prose vendor portability and C-13 required activation name are rejecting input contracts, not prevalence-based semantic claims.
+
+**Implemented: stage A only.** Stages B to E are specified here and have no code, so the codes defined under them are design vocabulary that nothing emits today: `RULE_UNVERIFIABLE`, `RULE_SCENARIO_INCOHERENT`, `COVERAGE_GAP`, `COVERAGE_MISSING_TYPE`, `RULE_CONFLICT`, and every smell, activation and verification score. A first implementation (six smells, routing, per-rule failability, rule-scenario coherence, rule conflicts) was removed on 2026-11-14: no `vloop` command ever called it and no question in it had separated a defect-versus-repair pair. Known limit recorded before removal: the rule-conflict pair battery failed to reproduce its discrimination under model drift (jev-audit 2026-09-10). Rebuilding a stage starts with its pairs, then a registry entry, then code.
 
 ## Inputs
 
@@ -9,9 +11,9 @@ Grounded in: **01-anatomy-of-agent-skills §2-5** (the three balances, the 26 sm
 
 ## Output
 
-`{static: [smell...], semantic: [smell...], activation: score, verification: score, ruleVerifiability: [verdict...], verdict}` — a lint report. Never a merge/delete decision (constitution #4).
+`{static: [smell...], semantic: [smell...], activation: score, verification: score, ruleVerifiability: [verdict...], verdict}`: a lint report. Never a merge/delete decision (constitution #4).
 
-## Stage A — static tier (scripts, zero model cost)
+## Stage A: static tier (scripts, zero model cost)
 
 ```
 staticSmells(fm, body) -> [smell...]
@@ -57,7 +59,7 @@ These C-style clauses protect explicit collection conventions. Unless identified
 - **C-15 `MISSING_DEFAULT_STANCE`:** protect a gate's explicit common-case instruction label. An entry table line pointing to `rules/<name>.md` or `INDEX.md` requires the literal bold `Default stance` label with at most 60 qualifier characters. Label presence is static; its location or instruction quality is not certified.
 - **C-18 `GATE_ROW_TOO_DENSE`:** screen recognition load in two-column gate rows targeting backticked rule/INDEX paths (optional skill URI) or numbered § sections. More than eight nonempty semicolon/em-dash-separated left-cell alternatives fires. This faithful density proxy does not prove activation failure; missing literal tokens alone never fire.
 
-## Stage B — semantic-smell fan-out (Jev, `noul` per smell)
+## Stage B: semantic-smell fan-out (Jev, `noul` per smell)
 
 ```
 semanticSmells(skill) -> [smell...]
@@ -72,7 +74,7 @@ semanticSmells(skill) -> [smell...]
 - Invariant (constitution #2): each smell question ships with a positive and negative labeled example in ground truth; per-smell precision/recall measured; a smell whose recall < agreed threshold is reported as _unknown_, not silently absent (honest `unknown`, field-notes #5).
 - Budget: ~15 short `noul` items; oversized skill → split finding (LSB) instead of truncation.
 
-## Stage C — activation adequacy (Jev, `score 0-4`)
+## Stage C: activation adequacy (Jev, `score 0-4`)
 
 ```
 activationAdequacy(description, taskPositives, taskNegatives) -> score
@@ -82,7 +84,7 @@ activationAdequacy(description, taskPositives, taskNegatives) -> score
 
 License: Confusing Skill Description (32% wild failure) + the routing-signal finding. False-positive control: near-miss negatives must be separated; if the instrument cannot, routing is _unknown_.
 
-## Stage D — verification content (Jev, `score 0-4`)
+## Stage D: verification content (Jev, `score 0-4`)
 
 ```
 verificationContent(body) -> score
@@ -93,7 +95,7 @@ verificationContent(body) -> score
 
 License: No Validation Step (69% wild) + Never Asks Human (77%) + the playbook's verification-as-interface rule. A score of 0 is a phase-blocking report: _the skill defeats every downstream eval_.
 
-## Stage E — rule verifiability (sampled fan-out, `choice` then `noul`)
+## Stage E: rule verifiability (sampled fan-out, `choice` then `noul`)
 
 ```
 ruleVerifiability(rules) -> [verdict...]
@@ -112,9 +114,9 @@ Findings of this stage and of the rule fan-out that shares its call. Semantic on
 - `COVERAGE_MISSING_TYPE` (static `flaw`): a rule with scenarios lacks one of the three expected types: `behavioral`, `counterscenario`, `adversarial`. An untyped scenario counts as `behavioral`.
 - `RULE_CONFLICT` (semantic `note`): two rules cannot both be followed in a realistic situation. Candidate pairs are those with opposed modals (one forbids, the other allows) or three or more shared content words, the 25 highest-ranked by default. Screen-level: read both rules before acting on it.
 
-## Phase-level invariant — the calibration clause (01-anatomy §5)
+## Phase-level invariant: the calibration clause (01-anatomy §5)
 
-The smells vocabulary is a **lint report vocabulary**, not a law: no smell finding alone may block a release; findings become blocking only when the paired tier (phase 6) has demonstrated impact for that smell class. This is the audit's "prevalence ≠ harm" carried into code: `severity(smell) = prevalence × demonstratedImpact` — impact defaults to 0 until measured.
+The smells vocabulary is a **lint report vocabulary**, not a law: no smell finding alone may block a release; findings become blocking only when the paired tier (phase 6) has demonstrated impact for that smell class. This is the audit's "prevalence ≠ harm" carried into code: `severity(smell) = prevalence × demonstratedImpact`: impact defaults to 0 until measured.
 
 ## Validation
 

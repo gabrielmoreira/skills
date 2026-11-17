@@ -379,7 +379,7 @@ async function lintTarget(
     findings.push(
       ...verdict(
         "prompt-lint",
-        lintPrompt(scenario.task, { filepath: `${target.skill}/${scenario.id}` }),
+        lintPrompt(scenario.task, { filepath: `${target.skill}/${scenario.id}`, task: true }),
       ).findings,
     );
   }

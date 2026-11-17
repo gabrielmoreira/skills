@@ -1,8 +1,10 @@
-# Phase 4 — Eval lint (meta-evaluation)
+# Phase 4: Eval lint (meta-evaluation)
 
 Grounded in: **02-evals-that-deserve-trust §1 (the ten tests) and §2** · **jev-rules-design §C1-C5**. Paper licenses: SkillsBench (paired evaluation as the foundation) · HAAF (distribution over islands) · the mirror-discriminator field case · APO (generation/confirmation separation) · ECP `[S]` (cost as contract).
 
 Before any new eval is authored or trusted, its _design_ is linted. The instruments here inspect eval designs and scenario definitions, not runs.
+
+**Implemented: the static predicates only.** The Jev questions for C1, C2, C3 and C4 are specified here and have no code, so `EVAL_WORDING_FRAGILE` and the other semantic `EVAL_*` findings are design vocabulary that nothing emits today. A first implementation was removed on 2026-11-14: no `vloop` command ever called it and it was never validated. Known limit recorded before removal (2026-09-19): the C3 wording question could not separate the enshrined-wording field pair asked bare (0.15 against 0.37); only a defect-naming framing separated it (0.83 against 0.51), and that framing is leading. Neutral framing and atomic missing-word spans did not separate.
 
 ## Inputs
 
@@ -13,18 +15,18 @@ Before any new eval is authored or trusted, its _design_ is linted. The instrume
 
 `{pairedBaseline: bool, islandRisk: bool, wordingFragility: [location...], confirmationIndependent: bool, costDisclosed: bool, verdict}`.
 
-## C1 — Paired baseline (`noul`)
+## C1: Paired baseline (`noul`)
 
 ```
 pairedBaseline(design) -> bool
     # "Does the design include a no-intervention control, and report a delta
     #  rather than an absolute?"
-    # catches: "our skill scores 62%" with no control arm — the most common inflation
+    # catches: "our skill scores 62%" with no control arm: the most common inflation
 ```
 
-License: SkillsBench — the +16.6pp headline is meaningless without the 33.9% baseline arm.
+License: SkillsBench: the +16.6pp headline is meaningless without the 33.9% baseline arm.
 
-## C2 — Island test (`noul`)
+## C2: Island test (`noul`)
 
 ```
 islandRisk(scenarios) -> bool
@@ -34,9 +36,9 @@ islandRisk(scenarios) -> bool
     # an unstated convenience sample fails
 ```
 
-License: HAAF — property-level trade-offs are invisible to scalar leaderboards over disconnected instances. Validation seeds: one hand-picked fixture set (must fail), one axis-stated distribution (must pass).
+License: HAAF: property-level trade-offs are invisible to scalar leaderboards over disconnected instances. Validation seeds: one hand-picked fixture set (must fail), one axis-stated distribution (must pass).
 
-## C3 — Wording fragility (`noul`, needs the tested text as extra state)
+## C3: Wording fragility (`noul`, needs the tested text as extra state)
 
 ```
 wordingFragility(expectations, testedText) -> [location...]
@@ -52,17 +54,17 @@ This is the instrument that would have caught the live defect. Validation: the a
 
 `EVAL_WORDING_FRAGILE` (semantic `flaw`) is its finding. Expectations are split into shards that fit the state budget, each shard is asked once, and the finding is reported when the worst shard reaches probability 0.75. The detail gives how many expectations were checked.
 
-## C4 — Confirmation independence (`noul`)
+## C4: Confirmation independence (`noul`)
 
 ```
 confirmationIndependent(design) -> bool
-    # "Is the confirmation stage independent of the generation stage —
+    # "Is the confirmation stage independent of the generation stage:
     #  different instrument, blind grading, cases unused in generation?"
 ```
 
 License: APO's dev/test separation; the constitution's "independent evaluations must be able to contradict the proposal". A design where the same instrument grades and confirms fails.
 
-## C5 — Cost disclosure (`noul`)
+## C5: Cost disclosure (`noul`)
 
 ```
 costDisclosed(design) -> bool
@@ -124,9 +126,9 @@ overlays are development controls for this limited license, not held-out skill-e
 
 ## Phase invariants
 
-1. **Report-only, per-test**: each test reports independently; a design is not "bad", it fails named tests — the fix is always actionable (add a control arm, state axes, reword expectations).
+1. **Report-only, per-test**: each test reports independently; a design is not "bad", it fails named tests: the fix is always actionable (add a control arm, state axes, reword expectations).
 2. **C3 requires the tested text**: without it the instrument runs in _unknown_ mode and says so (honest unknown); it never guesses from expectations alone.
-3. **Meta-consistency**: this phase's own questions must pass phase 1 (criteria lint) and phase 4 C1-C5 — the eval lint is itself an eval and eats its own cooking.
+3. **Meta-consistency**: this phase's own questions must pass phase 1 (criteria lint) and phase 4 C1-C5: the eval lint is itself an eval and eats its own cooking.
 4. **No false authority**: findings map 1:1 to the ten tests of 02-evals §1; an eval defect outside those tests is reported as _observation_, not as a test failure.
 
 ## Validation

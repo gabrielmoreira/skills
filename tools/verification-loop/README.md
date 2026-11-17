@@ -13,27 +13,27 @@ bun tools/verification-loop/vloop.ts compare skill:<name> --scenario <id> --samp
 - **`lint` and `verify` are the daily tools.** They call no model. A finding is a `flaw` to read; a `defect` fails the command.
 - **`compare` and `evaluate` spend model calls.** Name the decision the run feeds and where it stops before starting one. Their quality figures come from a judge that has not passed pair validation, so `compare` prints them as not decisive: read the transcripts.
 - **There is no automatic optimiser.** A revision is written by hand, registered with its prediction, and measured with `compare`. An earlier `optimize` command kept any positive delta and was removed before it ever ran.
-- **The semantic batteries are built and not wired.** No `vloop` command calls them. `lintSkill`, `lintEval` and `judgeRun` have tests and run only when their phase file is executed directly. The pair-validation helpers `validatePairs` and `calibrateControls` have tests and no runner at all.
+- **Only the static checks and the criteria judge are built.** The semantic stages in the phase specs (skill smells, eval-design questions, the run profile) are specified and have no code; each spec says so at its top. The pair-validation helpers `validatePairs` and `calibrateControls` are how the criteria judge would be validated: they have tests and no `vloop` command.
 
 ## How the folder is laid out
 
-One folder per **phase**. A phase's `PSEUDO.md` names the invariants its code must enforce and the validation it must pass before its output may be trusted. The "Grounded in" column below cites design notes by their working names; those notes are not in this repository.
+One folder per **phase**. A phase's `PSEUDO.md` names the invariants its code must enforce and the validation it must pass before its output may be trusted. [CONTRACT-MAP.md](CONTRACT-MAP.md) is the record of the root scripts this folder replaced on 2026-10-02; nothing in it is current.
 
 ## Phase map (execution order)
 
-| Phase | Folder                                           | Grounded in                                    | Object          | One line                                                                                    |
-| ----- | ------------------------------------------------ | ---------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------- |
-| 1     | [01-criteria-lint](01-criteria-lint/PSEUDO.md)   | jev-rules-design §A5 · 02-evals §1 (tests 4-5) | judge criteria  | Lint the linter: gate every question string before it may run.                              |
-| 2     | [02-skill-lint](02-skill-lint/PSEUDO.md)         | 01-anatomy §2-5 · jev-rules-design §B          | SKILL.md        | Static smells (scripts) → semantic-smell fan-out → activation/verification/verifiability.   |
-| 3     | [03-prompt-lint](03-prompt-lint/PSEUDO.md)       | jev-rules-design §A1-A4                        | prompts         | Constraint separation, prescription balance, universalization, closing contradiction.       |
-| 4     | [04-eval-lint](04-eval-lint/PSEUDO.md)           | 02-evals (all) · jev-rules-design §C           | eval designs    | Paired baseline, island test, wording fragility, confirmation independence, cost.           |
-| 5     | [05-result-judging](05-result-judging/PSEUDO.md) | jev-rules-design §D · 02-evals §2c             | agent runs      | Five-property profile, evidence license, success-redefinition guard, misattribution filter. |
-| 6     | [06-loop](06-loop/PSEUDO.md)                     | 03-harness §1-2 · 04-field-notes #3            | the loop itself | Paired evaluations, model execution, and recorded completion/quality.                       |
+| Phase | Folder                                           | Object          | One line                                                                              |
+| ----- | ------------------------------------------------ | --------------- | ------------------------------------------------------------------------------------- |
+| 1     | [01-criteria-lint](01-criteria-lint/PSEUDO.md)   | judge criteria  | Lint the linter: gate every question string before it may run.                        |
+| 2     | [02-skill-lint](02-skill-lint/PSEUDO.md)         | SKILL.md        | Static predicates over the entry and its rules. Semantic stages specified, not built. |
+| 3     | [03-prompt-lint](03-prompt-lint/PSEUDO.md)       | prompts         | Constraint separation, prescription balance, universalization, closing contradiction. |
+| 4     | [04-eval-lint](04-eval-lint/PSEUDO.md)           | eval designs    | Static predicates over scenarios, manifests and verifiers. Jev questions not built.   |
+| 5     | [05-result-judging](05-result-judging/PSEUDO.md) | agent runs      | Completion gate, then per-criterion scoring. Run-level profile specified, not built.  |
+| 6     | [06-loop](06-loop/PSEUDO.md)                     | the loop itself | Paired evaluations, model execution, and recorded completion/quality.                 |
 
 ## The constitution (binds every phase)
 
 1. No instrument votes before validation on defect-vs-repair pairs it did not help author.
-2. Every instrument can fail — if no realistic input flips its answer, delete it.
+2. Every instrument can fail: if no realistic input flips its answer, delete it.
 3. Judge in context: full object as state, never fragments.
 4. Report-only: instruments propose; deterministic gates or humans decide.
 5. Cheap tier first: `smol` for classification; frontier only when calibration demands.
@@ -62,10 +62,10 @@ bun tools/verification-loop/vloop.ts <command> [selectors...] [options]
 
 ### Selectors
 
-- `skill:<name>` — Single skill bundle (e.g. `skill:evidence-backed-review`)
-- `rule:<path>` — Single rule in a skill (e.g. `rule:evidence-backed-review/rules/watch-it-fail.md`)
-- `group:<name>` — Group of skills declared in eval manifests (e.g. `group:review`)
-- `all` — All skills in repository
+- `skill:<name>`: single skill bundle (e.g. `skill:evidence-backed-review`)
+- `rule:<path>`: single rule in a skill (e.g. `rule:evidence-backed-review/rules/watch-it-fail.md`)
+- `group:<name>`: group of skills declared in eval manifests (e.g. `group:review`)
+- `all`: all skills in the repository
 
 ### Embedded Reporting & Schemas
 
@@ -73,6 +73,6 @@ Every command prints a summary to stdout and writes a schema-validated `result.j
 
 ## Conventions
 
-- One folder per phase; `PSEUDO.md` is the specification; implementation files land beside it and may never contradict it — a code/doc divergence is a phase-blocking defect, found by review, not fixed silently.
+- One folder per phase; `PSEUDO.md` is the specification; implementation files land beside it and may never contradict it. A code/doc divergence is a phase-blocking defect, found by review, not fixed silently.
 - Static/deterministic checks never spend model calls. Jev is reserved for the irreducibly semantic.
 - Every phase exports a machine-readable verdict (`{verdict, findings[], evidence[]}`), never prose-only output.

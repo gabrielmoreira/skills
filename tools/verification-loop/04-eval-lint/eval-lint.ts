@@ -1,32 +1,21 @@
 /**
  * Phase 4 - eval lint (meta-evaluation).
  *
- * Spec: 04-eval-lint/PSEUDO.md (C1-C5). Licenses: SkillsBench (paired
- * evaluation as the foundation); HAAF (distribution over islands); the
- * mirror-discriminator field case (an eval scenario enshrining pre-repair
- * rule wording); APO (generation/confirmation separation); ECP [S] (cost).
+ * Spec: 04-eval-lint/PSEUDO.md. Licenses: SkillsBench (paired evaluation as
+ * the foundation); HAAF (distribution over islands); the mirror-discriminator
+ * field case (an eval scenario enshrining pre-repair rule wording); APO
+ * (generation/confirmation separation); ECP [S] (cost).
  *
- * Flow: static C5 -> one battery call over the design for C1/C2/C4 ->
- * C3 wording fragility asked against the tested text (without it: honest
- * unknown, never a guess from expectations alone).
- *
- *   node 04-eval-lint/eval-lint.ts --file design.json [--tested-text rule.md]
+ * Static predicates over scenarios and manifests, zero model cost. The Jev
+ * questions for C1-C4 are specified and not implemented.
  */
 import { stat } from "node:fs/promises";
 import { join } from "node:path";
 import {
-  assertCanVote,
-  assembleState,
   executeVerifierOverlay,
   resolveInside,
   type VerifierControlObservation,
-  jev,
-  readText,
-  STATE_CHAR_BUDGET,
-  verdict,
   type Finding,
-  type JevAnswer,
-  type JevDeps,
 } from "../shared/index.ts";
 
 /** One eval design as this phase reads it. Unknown keys are ignored, not rejected. */
@@ -49,7 +38,6 @@ export type EvalDesign = {
     sourceNote?: unknown;
   }[];
   testedText?: string;
-  counterscenarioCovered?: unknown;
   skillName?: string;
   rulePaths?: string[];
   /** Rule files the skill actually has; when given, a rule target outside it is a defect. */
@@ -58,39 +46,6 @@ export type EvalDesign = {
   fixtureExists?: Record<string, boolean>;
   verifierControls?: Record<string, VerifierControlObservation>;
 };
-
-const DESIGN = "eval-lint/design";
-const WORDING = "eval-lint/wording";
-const FLAG = 0.75;
-
-const DESIGN_BATTERY = {
-  no_control_arm: {
-    type: "noul",
-    instructions:
-      "The design reports absolute results with no no-intervention control arm, so a delta against doing nothing cannot be computed",
-  },
-  island_sampling: {
-    type: "noul",
-    instructions:
-      "The scenarios are hand-picked instances with no stated distribution (difficulty, environment, failure-mode axes); nothing shows how they sample the space they claim to measure",
-  },
-  confirmation_dependent: {
-    type: "noul",
-    instructions:
-      "The confirmation stage reuses the generation stage's instrument, grader, or cases, so a flaw in generation cannot be caught by confirmation",
-  },
-};
-
-export function designQuestions() {
-  return DESIGN_BATTERY;
-}
-
-const WORDING_Q = {
-  type: "noul",
-  instructions:
-    "At least one expectation cannot be satisfied by the text under test as written: the expectation uses wording that does not appear in, and is not implied by, the current text, so an implementation faithful to the current text would fail that expectation. Answer yes only for wording the text does not license, not for paraphrases with the same meaning",
-};
-
 const GATE_STOP = new Set(
   "about after against already always another anything because before being between could every first found their there these thing think those three under where which while would".split(
     " ",
@@ -419,123 +374,4 @@ export function staticFindings(design: EvalDesign): Finding[] {
       });
   }
   return out;
-}
-
-export async function lintEval(design: EvalDesign, deps: JevDeps = {}) {
-  const regDesign = assertCanVote(DESIGN);
-  assertCanVote(WORDING);
-  const meta = { status: regDesign.status, model: deps.model ?? "jev-latest" };
-  const findings: Finding[] = staticFindings(design);
-  const unknown: string[] = [];
-  let calls = 0;
-
-  // shard: the design questions judge shape, not every expectation; a bounded
-  // summary keeps oversized evals (200+ scenarios) inside the state budget
-  const state = assembleState({
-    ...design,
-    scenarios: (design.scenarios ?? []).slice(0, 10),
-    testedText: undefined,
-  });
-  let answers: Record<string, JevAnswer> = {};
-  try {
-    answers = await jev(state, DESIGN_BATTERY, deps);
-    calls++;
-  } catch (cause) {
-    const error = cause as Error & { code?: string };
-    unknown.push(`${DESIGN}: ${error.code}: ${error.message}`);
-  }
-  for (const id of Object.keys(DESIGN_BATTERY)) {
-    const probability = answers[id]?.noul;
-    if (typeof probability !== "number") {
-      unknown.push(`${DESIGN}/${id}: no answer`);
-      continue;
-    }
-    if (probability >= FLAG)
-      findings.push({
-        checkId: `EVAL_${id.toUpperCase()}`,
-        severity: "flaw",
-        probability,
-        location: "design",
-        kind: "semantic",
-      });
-  }
-
-  if (design.testedText) {
-    const expectations = (design.scenarios ?? []).flatMap((s) =>
-      (s.expectations ?? []).map((e) => ({ scenario: s.id, expectation: e })),
-    );
-    if (expectations.length) {
-      // shard expectations into budget-sized chunks so oversized evals still get checked
-      type Expectation = { scenario: string | undefined; expectation: string };
-      const chunks: Expectation[][] = [];
-      let current: Expectation[] = [];
-      for (const expectation of expectations) {
-        current.push(expectation);
-        if (
-          JSON.stringify({ testedText: design.testedText, expectations: current }).length >
-          STATE_CHAR_BUDGET - 2000
-        ) {
-          chunks.push(current.slice(0, -1));
-          current = [expectation];
-        }
-      }
-      if (current.length) chunks.push(current);
-      let worst: number | null = null;
-      let checked = 0;
-      for (const chunk of chunks) {
-        let shardAnswers: Record<string, JevAnswer> = {};
-        try {
-          shardAnswers = await jev(
-            assembleState({ testedText: design.testedText, expectations: chunk }),
-            { fragile: WORDING_Q },
-            deps,
-          );
-          calls++;
-          checked += chunk.length;
-        } catch (cause) {
-          const error = cause as Error & { code?: string };
-          unknown.push(`${WORDING}: ${error.code}: ${error.message}`);
-        }
-        const probability = shardAnswers.fragile?.noul;
-        if (typeof probability === "number" && (worst === null || probability > worst))
-          worst = probability;
-      }
-      if (worst === null) unknown.push(`${WORDING}: no answer`);
-      else if (worst >= FLAG)
-        findings.push({
-          checkId: "EVAL_WORDING_FRAGILE",
-          severity: "flaw",
-          probability: worst,
-          location: "expectations",
-          detail: `${checked}/${expectations.length} expectations checked in ${chunks.length} shard(s)`,
-          kind: "semantic",
-        });
-    }
-  } else if ((design.scenarios ?? []).some((s) => s.expectations?.length)) {
-    unknown.push(
-      `${WORDING}: expectations present but no testedText; wording fragility cannot be judged from expectations alone`,
-    );
-  }
-
-  const semantic = findings.some((finding) => finding.kind === "semantic");
-  return verdict("eval-lint", findings, {
-    verdict: unknown.length && !semantic ? "unknown" : semantic ? "finding" : "clean",
-    unknown,
-    metadata: { ...meta, calls, counterscenarioCovered: design.counterscenarioCovered },
-  });
-}
-
-// ------------------------------------------------------------------- CLI
-
-import { pathToFileURL } from "node:url";
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const i = process.argv.indexOf("--file");
-  if (i < 0) {
-    console.error("usage: eval-lint.mjs --file design.json [--tested-text rule.md]");
-    process.exit(1);
-  }
-  const design = JSON.parse(await readText(process.argv[i + 1]));
-  const t = process.argv.indexOf("--tested-text");
-  if (t >= 0) design.testedText = await readText(process.argv[t + 1]);
-  console.log(JSON.stringify(await lintEval(design), null, 2));
 }
