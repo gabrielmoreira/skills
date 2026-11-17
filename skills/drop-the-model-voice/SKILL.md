@@ -154,7 +154,7 @@ fake option     a tempting approach would be / one might be tempted to
 
 - **Point at the evidence for each claim of impact.** No pointer means the claim goes.
 - **Delete the first sentence and read again.** If nothing was lost, it was a run-up.
-- **Read the last sentence alone.** If it survives deletion, delete it.
+- **Read the last sentence alone.** If the message loses nothing without it, delete it.
 - **Search for the dash characters** and remove each one no writing sample licenses.
 - **Check nothing was added.** A rewrite that gained a number, a date, a name, or a citation invented it.
 - **Check nothing was lost.** Sounding less like a brochure must not mean saying less, and each term you replaced either named nothing checkable or its constraint is a sentence now.
