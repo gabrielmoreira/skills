@@ -24,7 +24,7 @@ Use when:
 
 Do:
 
-- **Search on the distinctive tokens.** Identifiers, numbers, flags, error strings, proper nouns
+- **Search on the distinctive tokens.** Identifiers, numbers, flags, error strings, proper nouns.
   Never the topic word, which returns everything.
 - **Search again for the concept, and say where you looked.** A token search that returns nothing is
   not a clear. The same fact in other words survives it.

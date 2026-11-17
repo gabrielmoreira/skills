@@ -10,7 +10,7 @@ references: [architecture decision records, design rationale capture, tribal kno
 
 Decision: Write the record at the moment the decision resolves, not in a later documentation pass.
 
-- **Carry only the three things code cannot show.** A constraint invisible at the call site. A.
+- **Carry only the three things code cannot show.** A constraint invisible at the call site. A
   deliberate deviation from the obvious path. An alternative a future reader will re-propose.
 - **The reasons live in someone's head for about a day**, and the diff will not recover them.
 - **Owns the first writing of a record.** Every answer after that one → `rules/supersede-or-delete.md`.

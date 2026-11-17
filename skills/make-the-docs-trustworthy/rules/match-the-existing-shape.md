@@ -30,7 +30,7 @@ Do:
   numbered, their heading depth, their extension.
 - **Continue the scheme down to the boring parts.** Zero padding, separators, frontmatter keys,
   heading capitalisation.
-- **Report the conflict with both paths where the material contradicts itself** about its own scheme
+- **Report the conflict with both paths where the material contradicts itself** about its own scheme.
   Pick nothing silently.
 - **Create a directory in the same change that puts the first real file into it.**
 - **Add to the location whose entries answer the same kind of question.** That is the tiebreak where

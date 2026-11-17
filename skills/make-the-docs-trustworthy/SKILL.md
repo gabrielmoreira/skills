@@ -41,20 +41,20 @@ description: >-
 - **One rule per row.** The match sets where to start.
 - **The change class sets what is permitted.** Name it before the edit.
 - **Run the search this gate demands before any rule.** It can make the write unnecessary.
-- **Read both rows where a claim matches two.** Reading is the cheap half. Writing the wrong thing is the expensive half.
+- **Read both rules where a claim matches two rows.** Reading is the cheap half. Writing the wrong thing is the expensive half.
 - **Supersede where a rule would delete a decision record.**
 - **Read every row, then act on the matches, hardest to undo first.** Reading a row costs nothing; the row you skipped is where the coverage went.
 
 | If you see... | Read |
 | --- | --- |
-| a fact about to be written down, or one that already appears in two places and they disagree | `rules/one-place-for-a-fact.md` |
+| a fact about to be written down, one that already appears in two places and they disagree, or a question about which of two pages is the authoritative one | `rules/one-place-for-a-fact.md` |
 | prose describing what a manifest, configuration, generated block, or command's own help already states | `rules/restatement-is-drift.md` |
-| a claim that something is out of date, with no change to anchor it to | `rules/staleness-without-a-diff.md` |
+| a claim that something is out of date, with no change to anchor it to; a page citing a path, command, flag, or identifier you cannot find; a link that resolves to nothing | `rules/staleness-without-a-diff.md` |
 | a file that has absorbed content beyond the job its name implies, or that nobody can describe in one line | `rules/one-artifact-one-job.md` |
 | a document being cited as a reason, which no human is known to have read | `rules/unreviewed-prose.md` |
 | a constraint invisible in the code, a deliberate deviation, or an alternative readers keep re-proposing | `rules/record-what-code-cannot-show.md` |
 | a recorded decision whose answer has changed, or a page whose subject no longer exists | `rules/supersede-or-delete.md` |
-| no established location, numbering, or heading scheme for what you are about to add | `rules/match-the-existing-shape.md` |
+| a file or directory about to be created for written material; a numbering, naming, or heading scheme the addition has to continue; two existing files that follow different schemes | `rules/match-the-existing-shape.md` |
 
 **Discriminators.**
 
