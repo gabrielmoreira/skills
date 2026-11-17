@@ -23,20 +23,20 @@ Do:
 - **Use `AbortSignal.timeout(ms)` for a deadline**, and `AbortSignal.any([...])` to combine it with the caller's.
 - **Create a new AbortController inside each effect execution and abort that controller in the cleanup returned by that execution.**
 - **Distinguish caller cancellation from deadline expiry using the owning signal's reason and contract.** Propagate cancellation to callers awaiting a result. A terminal UI effect may omit an error display after its own cleanup abort; a deadline failure must retain the caller-visible failure signal.
-- **For a non-cancellable API, use its documented stop/dispose mechanism if available.** Otherwise state that cancellation only stops waiting, retain ownership of the underlying result and cleanup, and do not claim that the work stopped.
+- **For a non-cancellable API, look for its documented stop or dispose mechanism first.** When there is none, the limitation belongs on the exposed contract rather than in an unwritten assumption.
 - **Wire the server request's disconnect event to a downstream controller**, so work stops when the client gives up.
 
 Avoid:
 - **`fetch(url)` where the caller can walk away.** The request continues and the response is thrown out.
 - **An undocumented non-cancellable hop inside cancellable work.** State when cancellation only stops waiting and retain ownership of the underlying result and cleanup.
 - **Swallowing cancellation for callers awaiting a result, or hiding deadline failure.** Only a terminal UI effect may omit an error display after its own cleanup abort.
+- **Exposing a signal as a cancellation contract it does not honor**, unless its limitation is documented.
 - **Creating a controller deep in owned code** where no caller can reach it.
 - **One global controller shared across requests.** A single cancel kills unrelated work.
 
 Exceptions:
 - **Genuinely fire-and-forget work MAY skip it.** An audit emit, a metric publish.
 - **Synchronous CPU work cannot be cancelled mid-tick.** Chunk it, or move it to a worker.
-- **Do not expose a signal as a cancellation contract unless it is honored or its limitation is explicitly documented.**
 
 Example (one instance, not the set):
 

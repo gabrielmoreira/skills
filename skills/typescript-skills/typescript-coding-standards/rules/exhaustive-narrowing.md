@@ -32,7 +32,7 @@ Avoid:
 
 Exceptions:
 - **An explicit unknown branch is fine where the input genuinely can be unknown**, such as parsing untrusted data.
-- **A consumer of only a subset must accept that subset in its input type.**
+- **A consumer that handles only a subset MAY narrow its input type** to that subset instead of covering every variant.
 
 Example (one instance, not the set):
 

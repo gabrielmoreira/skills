@@ -47,6 +47,6 @@ export async function settleOrder(order: Order) {
 
 Verify:
 - **Verify by tracing the main operation: its domain stages remain visible, and a reader need not open multiple helpers to recover one stage's policy.**
-- **Check each extracted block owns a separately describable input/output contract, repeated policy, or lifecycle boundary.** Keep it inline when extraction makes the caller reconstruct local sequencing.
+- **Check each extracted block owns a separately describable input/output contract, repeated policy, or lifecycle boundary.**
 - **Check comments explain intent or a stage**, never syntax.
 - **Check the result matches local organisation.**

@@ -56,7 +56,7 @@ export async function verifyReportStorage(config: ReportStorageConfig) {
 }
 ```
 
-- **Where stage-conditional logic appears, stop.** Stage is not a behaviour decision. Read `skill://typescript-skills/typescript-configs/rules/feature-decisions.md` and parse a named decision instead.
+- **Where stage-conditional logic appears in application code, stop.** There, stage is not a behaviour decision. Read `skill://typescript-skills/typescript-configs/rules/feature-decisions.md` and parse a named decision instead.
 
 Verify:
 - **Check parser tests run with no external resources.**

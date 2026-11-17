@@ -47,7 +47,7 @@ export function parseEmailConfig(env: NodeJS.ProcessEnv): EmailConfig {
   };
 }
 
-// Out of scope here: these are security-bearing and must be required.
+// Out of scope here: one is environment-specific, the other security-bearing; both must be required.
 const wrong = {
   apiBaseUrl: env.API_BASE_URL ?? "http://localhost:3000",
   serviceToken: env.SERVICE_TOKEN ?? "test-token",
@@ -57,7 +57,7 @@ const wrong = {
 - **Both parsers reject empty, non-finite, fractional, and out-of-range supplied values; defaults apply only to missing input.**
 
 Verify:
-- **Check omission still satisfies the documented production contract.** Record the permitted range and why the chosen value is valid within it; test missing input and out-of-range input.
+- **Check omission still satisfies the documented production contract**, with the permitted range recorded and tests for missing and out-of-range input.
 - **Confirm each default has one owner and one test.**
 - **Check values whose omission would select an environment, weaken security, or violate that contract are required.**
 - **Check root config owns only service-wide facts.**

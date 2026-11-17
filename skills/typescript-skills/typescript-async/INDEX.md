@@ -16,7 +16,7 @@
 | cancellable work, `fetch`, unmount, hanging request | `skill://typescript-skills/typescript-async/rules/cancellation-and-abort.md` |
 | resource cleanup, `finally`, `using`, disposal | `skill://typescript-skills/typescript-async/rules/cleanup-and-teardown.md` |
 | SIGTERM, graceful shutdown, process handlers | `skill://typescript-skills/typescript-async/rules/process-lifecycle.md` |
-| backoff, jitter, `Retry-After`, attempt caps | `skill://typescript-skills/typescript-async/rules/retry-and-backoff.md` |
+| transient or throttling failures, lockstep replicas, `Retry-After`, backoff, jitter, attempt caps, a repeated write after an ambiguous outcome | `skill://typescript-skills/typescript-async/rules/retry-and-backoff.md` |
 
 **Default stance.**
 

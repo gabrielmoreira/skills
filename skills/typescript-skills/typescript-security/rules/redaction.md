@@ -21,7 +21,7 @@ Use when:
 - **An error carries raw input or config context**, especially where the same object is reused across error paths.
 - **Debug output is added near authentication, crypto, webhooks, or secret loading.**
 - **A pointer may itself reveal account, tenant, environment, or resource detail.**
-- **A span or log needs context that may include sensitive fields** unless they are classified first.
+- **A span or log needs context whose fields have not been classified** as safe or sensitive.
 
 Do:
 - **Log an allowlist of safe fields at the callsite**, rather than the whole object.

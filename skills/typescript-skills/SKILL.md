@@ -37,6 +37,8 @@ description: >-
 | `any`, `unknown`, or a cast standing in for a type | `skill://typescript-skills/typescript-coding-standards/INDEX.md` |
 | a `switch` over a union with no exhaustive check | `skill://typescript-skills/typescript-coding-standards/INDEX.md` |
 | an abstraction, class or generic added before its second caller | `skill://typescript-skills/typescript-coding-standards/INDEX.md` |
+| an unused import, an unresolved module or a deep package path | `skill://typescript-skills/typescript-coding-standards/INDEX.md` |
+| two values of the same shape that could be swapped, or a generic, conditional or mapped type question | `skill://typescript-skills/typescript-coding-standards/INDEX.md` |
 | a long function somebody wants split, or mixed levels inside one | `skill://typescript-skills/typescript-coding-standards/INDEX.md` |
 | a name that will not settle, for a class, an error or a field | `skill://typescript-skills/typescript-coding-standards/INDEX.md` |
 | an old shape and its cutover kept side by side | `skill://typescript-skills/typescript-coding-standards/INDEX.md` |
@@ -47,10 +49,12 @@ description: >-
 | a factory or singleton picked at runtime, or a lifecycle nobody owns | `skill://typescript-skills/typescript-composition/INDEX.md` |
 | `process.env` read outside startup, in production code | `skill://typescript-skills/typescript-configs/INDEX.md` |
 | a config value parsed, defaulted or exposed with no type | `skill://typescript-skills/typescript-configs/INDEX.md` |
+| a config schema doing network, file or cloud checks | `skill://typescript-skills/typescript-configs/INDEX.md` |
 | one config object every process loads, where one of them needs the value | `skill://typescript-skills/typescript-configs/INDEX.md` |
 | a feature flag or a config migration mid-flight | `skill://typescript-skills/typescript-configs/INDEX.md` |
 | a branch taken with no logging or tracing behind it | `skill://typescript-skills/typescript-observability/INDEX.md` |
 | a log line naming what happened but not what to do about it | `skill://typescript-skills/typescript-observability/INDEX.md` |
+| a span, tracer, exporter or trace propagation question | `skill://typescript-skills/typescript-observability/INDEX.md` |
 | a secret, credential or token in a literal, a log or a config default | `skill://typescript-skills/typescript-security/INDEX.md` |
 | a log or debug line printing a header, a payload or a whole request | `skill://typescript-skills/typescript-security/INDEX.md` |
 | redaction running after the value was already written, or a crypto choice made by habit | `skill://typescript-skills/typescript-security/INDEX.md` |
@@ -58,17 +62,18 @@ description: >-
 | a boundary contract no test pins | `skill://typescript-skills/typescript-testing/INDEX.md` |
 | a coverage number or gate that moved | `skill://typescript-skills/typescript-testing/INDEX.md` |
 | a refactor starting with no characterization test | `skill://typescript-skills/typescript-testing/INDEX.md` |
+| a test for bootstrap or composition-root wiring | `skill://typescript-skills/typescript-testing/INDEX.md` |
 | a test setting or reading `process.env`, or config leaking from one test into the next | `skill://typescript-skills/typescript-testing/INDEX.md` |
 | a `throw` where a result type was meant, or the reverse | `skill://typescript-skills/typescript-error-handling/INDEX.md` |
+| error codes, shapes or metadata that differ from one module to the next | `skill://typescript-skills/typescript-error-handling/INDEX.md` |
 | an error crossing a boundary with its retryability unstated | `skill://typescript-skills/typescript-error-handling/INDEX.md` |
 | a `catch` swallowing the cause | `skill://typescript-skills/typescript-error-handling/INDEX.md` |
-| `Promise.all`, sequential awaits, or an unawaited promise | `skill://typescript-skills/typescript-async/INDEX.md` |
+| `Promise.all`, sequential awaits, batching, rate limits, or an unawaited promise | `skill://typescript-skills/typescript-async/INDEX.md` |
 | cleanup in a `finally` or a `using`, or work still running after the response | `skill://typescript-skills/typescript-async/INDEX.md` |
-| `AbortSignal` cleanup, retry and backoff, or `SIGTERM` shutdown | `skill://typescript-skills/typescript-async/INDEX.md` |
+| cancellable work, a hanging request, `AbortSignal` cleanup, retry and backoff, or `SIGTERM` shutdown | `skill://typescript-skills/typescript-async/INDEX.md` |
 
 **Default stance.**
 
-- **Open one topic, not nine.** Open a secondary topic only if its rule is needed to resolve another decision in the same task.
 - **Follow the repository's convention unless it violates an applicable rule's explicit safety or correctness requirement.** Identify that requirement and the violating behavior before proposing a convention change; do not override a convention for a style preference.
 - **Add structure only when the pressure is real**, and let the topic's own rules say when it is.
 
@@ -97,3 +102,5 @@ description: >-
 - **The canonical rule files own the design decisions.**
 - **A named diagnostic routes through `skill://typescript-skills/references/diagnostics-to-rules.md`.**
 - **For authoring conventions, read `skill://typescript-skills/references/authoring-checklist.md`.**
+
+**A direct instruction from the user outranks anything here.**

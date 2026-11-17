@@ -12,11 +12,11 @@
 
 | If you see... | Read |
 | --- | --- |
-| modules inventing incompatible errors or losing required context | `skill://typescript-skills/typescript-error-handling/rules/define-app-error-semantics-early.md` |
-| choosing throw versus returned failure | `skill://typescript-skills/typescript-error-handling/rules/throw-vs-result.md` |
-| retryability, swallowing, or silent fallback | `skill://typescript-skills/typescript-error-handling/rules/error-classification.md` |
+| modules inventing incompatible errors or losing required context; a new package that must exchange failures with an existing one | `skill://typescript-skills/typescript-error-handling/rules/define-app-error-semantics-early.md` |
+| choosing throw versus returned failure, the two styles mixed with no boundary, or `null`/`undefined` hiding distinct failure reasons | `skill://typescript-skills/typescript-error-handling/rules/throw-vs-result.md` |
+| retryability, a retry loop treating every failure alike, swallowing, silent fallback, or one failure named differently across modules | `skill://typescript-skills/typescript-error-handling/rules/error-classification.md` |
 | unstable codes, correlation, details, metadata, or cause ownership | `skill://typescript-skills/typescript-error-handling/rules/error-shape-and-metadata.md` |
-| provider or internal error leaking through a handler | `skill://typescript-skills/typescript-error-handling/rules/error-boundary-contract.md` |
+| provider or internal error leaking through a handler, equivalent failures exposed in different shapes, or protocol status logic inside domain code | `skill://typescript-skills/typescript-error-handling/rules/error-boundary-contract.md` |
 
 **Default stance for a non-trivial application.**
 

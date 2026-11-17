@@ -10,10 +10,10 @@
 
 | If you see... | Read |
 | --- | --- |
-| new test, unfamiliar style, naming, or where coverage should reach | `skill://typescript-skills/typescript-testing/rules/local-test-style.md` |
-| refactor, brittle assertion, public contract question | `skill://typescript-skills/typescript-testing/rules/contracts-and-characterization.md` |
-| tests reading or mutating `process.env` | `skill://typescript-skills/typescript-testing/rules/config-in-tests.md` |
-| bootstrap or composition-root wiring | `skill://typescript-skills/typescript-testing/rules/composition-root-tests.md` |
+| new test, unfamiliar style, naming, a new runner, mocking tool, or E2E layer, or where coverage should reach | `skill://typescript-skills/typescript-testing/rules/local-test-style.md` |
+| refactor, brittle assertion on private names or call order, uncertain or undocumented existing behaviour, public contract question | `skill://typescript-skills/typescript-testing/rules/contracts-and-characterization.md` |
+| tests reading or mutating `process.env`, config read at import time, or a config parser under test | `skill://typescript-skills/typescript-testing/rules/config-in-tests.md` |
+| bootstrap or composition-root wiring, a test inspecting wiring internals, or a startup smoke test | `skill://typescript-skills/typescript-testing/rules/composition-root-tests.md` |
 
 **Default stance.** Test caller-visible behaviour and boundary contracts. Follow the local style, characterize uncertain behaviour before a risky refactor, and use a lighter proof where a test would only mirror wiring.
 

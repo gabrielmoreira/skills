@@ -12,7 +12,7 @@ Decision: **Select and construct runtime dependencies at the composition root or
 
 Use when:
 - **Business logic picks a provider, client, or adapter** from env, tenant, mode, region, or a feature flag.
-- **A module builds external clients and does domain work in the same file.**
+- **A module builds external clients, or a logger, tracer, or exporter, and does domain work in the same file.**
 - **Startup wiring, provider selection, and behaviour are mixed together.**
 - **Tests need to control a dependency** that the code discovers internally.
 - **Several entrypoints need the same dependencies**, or scope changes construction per request or tenant.

@@ -10,8 +10,8 @@
 
 | If you see... | Read |
 | --- | --- |
-| provider, SDK, or generated type in business logic | `skill://typescript-skills/typescript-boundaries/rules/provider-containment.md` |
-| raw request, env-like value, CLI arg, or untyped JSON passed inward | `skill://typescript-skills/typescript-boundaries/rules/raw-input-to-internal-model.md` |
+| provider, SDK, generated or external client type in business logic; a provider enum or status that needs provider docs; the same provider-field check at several callsites | `skill://typescript-skills/typescript-boundaries/rules/provider-containment.md` |
+| raw request, webhook payload, env-like value, CLI arg, untyped JSON, or an `as` assertion passing inward | `skill://typescript-skills/typescript-boundaries/rules/raw-input-to-internal-model.md` |
 | proposed mapper or adapter | `skill://typescript-skills/typescript-boundaries/rules/earned-mapping.md` |
 | local model named with provider vocabulary | `skill://typescript-skills/typescript-boundaries/rules/local-naming.md` |
 

@@ -48,7 +48,9 @@ type AppErrorData = {
   details?: unknown;
 };
 
-const error = new Error("Charge failed", { cause });
+const error: Error & AppErrorData = Object.assign(new Error("Charge failed", { cause }), {
+  code: "charge_failed",
+});
 ```
 
 - **Add `kind`, correlation data, retry policy, or a protocol projection** only once a caller or a boundary needs it.

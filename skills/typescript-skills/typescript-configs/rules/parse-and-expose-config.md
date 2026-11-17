@@ -55,7 +55,7 @@ export function parseEmailConfig(env: NodeJS.ProcessEnv): EmailConfig {
   return {
     secretRef,
     timeoutMs: parsePositiveInt(env.EMAIL_TIMEOUT_MS, 5000, "EMAIL_TIMEOUT_MS"),
-    retryCount: parsePositiveInt(env.EMAIL_RETRY_COUNT, 3, "EMAIL_RETRY_COUNT"),
+    retryCount: parseNonNegativeInt(env.EMAIL_RETRY_COUNT, 3, "EMAIL_RETRY_COUNT"),
   };
 }
 ```

@@ -18,7 +18,7 @@ Use when:
 - **The output type depends structurally on the input**, or a sub-type must be pulled out of a generic position.
 
 Do:
-- **Use concrete types unless different concrete callers share the operation or the operation's contract must preserve a caller-selected type.**
+- **Write the concrete type the caller actually passes first**, and generalise only when a second concrete caller needs the same operation or the contract must return the caller's own type.
 - **Stop at the first step of this ladder that solves it.**
   - A concrete type.
   - An unconstrained generic.
@@ -38,7 +38,7 @@ Avoid:
 - **A generic defaulted to `any`**, which defeats the point of having one.
 - **A conditional type where a union or two functions would do.**
 - **Four or more chained conditionals.** Split them into named intermediates.
-- **Type parameters that force callers to supply irrelevant types.** A generic may pass unchanged through wrappers when those wrappers preserve the input/output relationship.
+- **Type parameters that force callers to supply irrelevant types.**
 
 Exceptions:
 - **Library code with anonymous callers MAY need generics from day one**, to avoid a breaking change later.

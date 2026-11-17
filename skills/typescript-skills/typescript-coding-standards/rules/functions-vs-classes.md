@@ -8,7 +8,7 @@ references: [Utility Class, Speculative Generality (Fowler), Refused Bequest (Fo
 
 # Functions vs Classes
 
-Decision: **Prefer a function. Use a `makeXxx` capability object once closure-private scope helps. Use a class only where identity, lifecycle, protocol, or measured allocation pressure earns it.**
+Decision: **Prefer a function. Use a `makeXxx` capability object once closure-private scope helps. Use a class only where identity, lifecycle, protocol, or measured allocation pressure earns it.** Where that object is assembled belongs to `skill://typescript-skills/typescript-composition/rules/ready-instance-vs-factory.md`.
 
 Use when:
 - **Choosing between a function, an object literal, a factory, and a class.**
@@ -61,8 +61,6 @@ class ReceiptStream {
   async close() { /* release */ }
 }
 ```
-
-- **For where that object is assembled**, read `skill://typescript-skills/typescript-composition/rules/ready-instance-vs-factory.md`.
 
 Verify:
 - **Say what an instance represents** beyond a bag of functions.

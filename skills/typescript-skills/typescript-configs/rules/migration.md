@@ -48,9 +48,9 @@ test("characterization: empty timeout string falls back to 5000", () => {
   expect(readLegacyTimeout({ EMAIL_TIMEOUT_MS: "" })).toBe(5000);
 });
 
-// Then the seam, which changes nothing yet.
-export function readEmailRuntimeConfig(env: NodeJS.ProcessEnv): EmailConfig {
-  return parseEmailConfig(env);
+// Then the seam, which centralizes the read and changes nothing yet.
+export function readEmailRuntimeConfig(env: NodeJS.ProcessEnv): { timeoutMs: number } {
+  return { timeoutMs: readLegacyTimeout(env) };
 }
 ```
 

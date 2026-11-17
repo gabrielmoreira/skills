@@ -18,7 +18,7 @@ Use when:
 
 Do:
 - **Keep classification separate from mechanics.** One decides whether to retry, the other decides how.
-- **Cap both attempts and elapsed time**, below the outer request or runtime deadline.
+- **Cap both attempts and elapsed time, with a per-attempt timeout**, below the outer request or runtime deadline.
 - **Use exponential backoff with full jitter.** Lockstep replicas are what turns a blip into a storm.
 - **Treat `Retry-After` as input**, bounded by local policy rather than obeyed blindly.
 - **Propagate the abort signal through every attempt and every wait.**

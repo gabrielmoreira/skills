@@ -27,6 +27,8 @@ Do:
 - **Make dispose idempotent**, so calling it twice is safe.
 - **Report a release failure to the resource's owner.** If both the operation and release fail, preserve both errors using the repository's aggregate/suppressed-error convention; do not replace the operation's error silently. Commit only after the operation succeeds; rollback or release belongs in cleanup.
 - **Extract a disposable helper** once the boilerplate repeats, or a scope helper once many cleanups must run together.
+- **Without `await using`, spell the same discipline out by hand**, tracking success with a flag so rollback runs only after a failed commit.
+- **Apply the same discipline to effect cleanup and test fixtures**, in their own syntax.
 
 Avoid:
 - **Cleanup only on the success path.** The failure path is the one that leaks.
@@ -38,7 +40,6 @@ Avoid:
 Exceptions:
 - **A process-lifetime singleton releases at shutdown**, behind `skill://typescript-skills/typescript-async/rules/process-lifecycle.md`.
 - **A pure function with no acquisition needs no `finally`.**
-- **An effect cleanup and a test fixture follow the same discipline** in different syntax.
 
 Example (one instance, not the set):
 
@@ -60,8 +61,6 @@ async function importOrders(file: string) {
   await tx.commit();
 }
 ```
-
-- **Without `await using`, spell the same discipline out by hand**, tracking success with a flag so rollback runs only when commit did not.
 
 Verify:
 - **Check every acquisition has a release on every exit path**, and that async cleanup is awaited.

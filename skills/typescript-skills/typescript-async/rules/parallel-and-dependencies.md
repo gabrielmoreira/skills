@@ -31,7 +31,7 @@ Do:
 Avoid:
 - **Sequential awaits with no data, effect, permission, resource, or failure-semantics reason for their order.**
 - **`Promise.all` over unbounded input.** One burst that collapses or throttles the downstream.
-- **Awaiting before a conditional** that most branches never reach.
+- **Starting work before a conditional** that most branches never reach; moving only its await keeps the cost.
 - **Hand-rolling a concurrency limiter** where the project already has one.
 - **Re-fetching the same data per consumer.**
 

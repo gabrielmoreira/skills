@@ -8,9 +8,9 @@
 
 | If you see... | Read |
 | --- | --- |
-| provider or client selected inside behavior code | `skill://typescript-skills/typescript-composition/rules/composition-root.md` |
-| singleton, cache, pool, memoization, request scope | `skill://typescript-skills/typescript-composition/rules/dependency-scope.md` |
-| ready dependency versus factory | `skill://typescript-skills/typescript-composition/rules/ready-instance-vs-factory.md` |
+| provider, client, or adapter selected or built inside behavior code; a test that cannot control a dependency the code discovers internally; several entrypoints wiring the same dependencies | `skill://typescript-skills/typescript-composition/rules/composition-root.md` |
+| singleton, cache, pool, memoization, request scope; a dependency capturing credentials, tenant, user, or a transaction; state leaking between tests | `skill://typescript-skills/typescript-composition/rules/dependency-scope.md` |
+| ready dependency versus factory: a factory whose product never varies, a dependency that needs per-call input to build, or one opened and closed around a single operation | `skill://typescript-skills/typescript-composition/rules/ready-instance-vs-factory.md` |
 | logger, tracer, or exporter construction | `skill://typescript-skills/typescript-observability/INDEX.md` and `skill://typescript-skills/typescript-composition/rules/composition-root.md` |
 
 **Default stance.** Assemble runtime choices at the edge, and pass ready dependencies inward unless construction must vary per call.

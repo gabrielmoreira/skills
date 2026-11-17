@@ -45,7 +45,7 @@ type AppErrorData = {
   code: string;
   message: string;
   details?: unknown;
-  metadata?: { errorId: string; occurredAt: string };
+  occurrence?: { errorId: string; occurredAt: string };
 };
 ```
 

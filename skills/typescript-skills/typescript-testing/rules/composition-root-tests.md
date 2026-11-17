@@ -17,7 +17,6 @@ Use when:
 - **Provider selection is itself runtime behaviour.**
 
 Do:
-- **Boot the root with explicit test config.**
 - **Boot with explicit test config and exercise one public capability.** Assert its caller-visible result or effect, including the selected provider when selection is the contract; do not stop at property existence.
 - **Assert provider selection only where selection is an intentional contract.**
 - **Keep detailed behaviour tests in the modules that own the behaviour.**

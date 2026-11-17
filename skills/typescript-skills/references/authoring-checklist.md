@@ -38,7 +38,7 @@ references: [recognized sources]
 
 - **Search the existing rules for the same decision.** Each topic has exactly one canonical owner.
 - **Edit the rule that owns it** rather than adding a parallel one.
-- **Update the tie-breakers in the root router** where the new topic crosses two.
+- **Update the tie-breakers in the root router** where the new rule crosses two topics.
 
 ## Before promoting
 
@@ -49,7 +49,6 @@ bun skills/typescript-skills/evals/check-invariants.ts
 ```
 
 - **Read each result on its own terms.** vloop does not replace this skill's domain-specific invariant suite.
-
 - **All three commands must exit clean.** The vloop commands run collection instruments/contracts; the invariant command checks this tree's own structural rules.
 - **Add or update scenarios** in the topic's `evals/*.scenarios.ts`.
 - **Run at least one routing scenario and one pressure scenario** for the changed topic.

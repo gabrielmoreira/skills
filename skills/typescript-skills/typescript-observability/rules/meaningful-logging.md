@@ -45,10 +45,10 @@ Avoid:
 - **Logging the happy path while the failure branches stay silent.**
 - **Logging every step of a loop or hot path** with no sampling and no specific diagnostic need.
 - **Hiding the branch reason inside an unstructured message.**
+- **Committing temporary local debugging logs.**
 
 Exceptions:
 - **A very small script may use console output**, still without secrets, still saying enough on failure.
-- **Temporary local debugging logs are never committed.**
 - **A metric or a trace may replace a log** it answers better.
 
 Example:

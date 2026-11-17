@@ -10,10 +10,10 @@
 
 | If you see... | Read |
 | --- | --- |
-| vague, noisy, or unactionable logging | `skill://typescript-skills/typescript-observability/rules/meaningful-logging.md` |
-| tracer, span, exporter, propagation, distributed context | `skill://typescript-skills/typescript-observability/rules/tracing-boundary.md` |
+| vague, noisy, or unactionable logging; a branch that matters in production leaving no breadcrumb; a failure log without operation, safe identifier, or reason; logs that cannot be correlated across modules | `skill://typescript-skills/typescript-observability/rules/meaningful-logging.md` |
+| tracer, span, exporter, propagation, distributed context; a vendor telemetry SDK imported by owned code; a library that must emit telemetry | `skill://typescript-skills/typescript-observability/rules/tracing-boundary.md` |
 | secrets, tokens, headers, payloads, or personal data in logs | `skill://typescript-skills/typescript-security/rules/redaction.md` |
-| SDK construction, exporter selection, lifecycle | `skill://typescript-skills/typescript-composition/INDEX.md` |
+| SDK construction, exporter selection, lifecycle | `skill://typescript-skills/typescript-composition/rules/composition-root.md` and `skill://typescript-skills/typescript-composition/rules/dependency-scope.md` |
 
 **Default stance.**
 

@@ -23,11 +23,11 @@
 
 | If you see... | Read |
 | --- | --- |
-| wrapper, base class, manager, shared helper, premature abstraction | `skill://typescript-skills/typescript-coding-standards/rules/abstraction-and-local-reasoning.md` |
+| wrapper, base class, manager, shared helper, premature abstraction, one policy repeated in two owned places, a caller forced to know an ordering or a default | `skill://typescript-skills/typescript-coding-standards/rules/abstraction-and-local-reasoning.md` |
 | function-versus-class question | `skill://typescript-skills/typescript-coding-standards/rules/functions-vs-classes.md` |
 | confusing name or hidden semantic center | `skill://typescript-skills/typescript-coding-standards/rules/naming-and-semantic-center.md` |
-| old and new implementations coexisting | `skill://typescript-skills/typescript-coding-standards/rules/cutovers.md` |
-| unused import, unresolved module, missing export, `require` in an ESM file, deep package path | `skill://typescript-skills/typescript-coding-standards/rules/imports-and-module-graph.md` |
+| old and new implementations coexisting, a deprecation warning from the compiler, the linter or a dependency's notes | `skill://typescript-skills/typescript-coding-standards/rules/cutovers.md` |
+| unused import, unresolved module, missing export, `require` in an ESM file, deep package path, an alias that resolves in the build but not the test runner | `skill://typescript-skills/typescript-coding-standards/rules/imports-and-module-graph.md` |
 | long function, mixed abstraction levels, extraction question | `skill://typescript-skills/typescript-coding-standards/rules/vertical-discipline.md` |
 
 **What a value is, and what the type says about it.**
