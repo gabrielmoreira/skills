@@ -28,7 +28,7 @@ description: >-
 
 ## Which section applies
 
-**Read every row, then act on the matches, hardest to undo first.** Ten sections follow and a task rarely wants more than two. The sections are already loaded, so reaching one costs nothing, skimming all ten and landing nowhere is what costs.
+**Read every row, then act on the matches, hardest to undo first.** Ten sections follow and a task rarely wants more than two. The sections are already loaded, so reaching one costs nothing. Skimming all ten and landing nowhere is what costs.
 
 - **Sections 1 and 2 come before the rest.** Investigate, then prove the unknown; structure chosen with a question still open is a guess in the costume of design.
 - **Sections 3 to 10 are concerns, not steps.** Their numbers order the page, not the work.
@@ -44,7 +44,7 @@ description: >-
 | a file whose name no longer describes half of it; a module doing two jobs that change for different reasons | §7 Keep units cohesive |
 | a long file about to be split; a tree of layers drawn before the first version runs | §8 Layer a file before you divide it |
 | two names for the same thing; a framework's word used where the domain has its own | §9 Use stable domain language |
-| a change nobody can review without a walkthrough | §10 Communicate progressively |
+| a design or a change about to be explained to someone; an answer that buries the decision under its detail | §10 Communicate progressively |
 
 ## 1. Investigate before changing
 
@@ -64,7 +64,7 @@ description: >-
 - **Decide how the result will be demonstrated before implementing it.**
 - **Sketch the main path, build the smallest coherent core, then wire the boundaries.**
 - **Treat the plan as provisional.** Revise it when the implementation reveals a better contract, data shape, or user experience.
-- **When the unknown is technical, prove it before choosing where the code lives.** An isolated probe answers the question without paying for placement twice. Placement chosen before the unknown is resolved is a guess wearing the costume of design.
+- **When the unknown is technical, prove it before choosing where the code lives.** An isolated probe answers the question without paying for placement twice.
 - **When the unknown is only structural, the target is already known**, so restructure first and then build into it.
 - **A probe may be harvested, but never its status.** Keep the working path through a hostile integration if rederiving it is expensive; the code can survive, the fact that nothing has proven it cannot.
 
@@ -128,7 +128,7 @@ composition root -> route -> use case -> focused subtask -> connector
 - **A region is a split not yet made.** The modular monolith argument at file scale: the boundary is logical before it is physical. A sub-use-case, a port, the thing implementing it can each be a named layer while the shape settles.
 - **A boundary you cannot yet defend is one you will breach.** The experiments that would prove the shape are the same ones that bend it: a layer is crossed to get something running, the repair is deferred because straightening it is never the current task, and the next experiment bends somewhere else. The bends compound, and each one still looks like architecture. A single file bends too, visibly, as ordinary mess, and straightens in one edit.
 - **When the shape does arrive, name what is there before cutting.** List what the file actually does: decisions, state, transitions, effects, transport, mapping. Cut between those, not at whatever line the file grew to. Reaching for a split without that list divides one responsibility and leaves two halves that only make sense together.
-- **Preparatory refactoring, never speculative.** Cut once the flow and its pieces are clear. The Rule of Three exists because the third occurrence is where the shape becomes visible, and choosing a layout before that is a guess wearing the costume of design.
+- **Preparatory refactoring, never speculative.** Cut once the flow and its pieces are clear. The Rule of Three exists because the third occurrence is where the shape becomes visible, and choosing a layout before that is a guess.
 - **Locality of Behaviour.** A split is a bet the reader finds both halves. With an editor and years in the codebase it usually pays; for a reader assembling context by retrieval it pays less often, and losing it is silent.
 - **Classitis.** Ousterhout's name for decomposition that yields many shallow units: each one is simple and the system is harder, because the interfaces come to cost more than the implementations they hide.
 - **Information hiding, not flowchart steps.** Parnas's criterion: divide by what each part conceals from the rest, never by the order in which things happen. A subsystem someone can describe is a unit; a fragment rarely is.
@@ -159,3 +159,4 @@ composition root -> route -> use case -> focused subtask -> connector
 - **Ask whether the principle fits this project's scale, framework, and existing contracts.**
 - **A justified exception beats ceremonial compliance.**
 - **Make the reason visible** so the next reader does not undo it.
+- **A direct instruction from the user outranks anything here.**
