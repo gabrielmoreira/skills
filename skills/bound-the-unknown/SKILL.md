@@ -28,6 +28,7 @@ description: >-
 - **A question needs a command nobody has run yet.**
 - **A read came back different from what was expected.**
 - **A script is about to be written to find something out.**
+- **A change has to reach everywhere something appears, in a codebase you do not know.**
 
 ## Where you are
 
@@ -41,16 +42,16 @@ description: >-
 | `probe/BUDGET SPENT` | the budget ran out and you still cannot decide | reporting where you stopped and what was ruled out, not a silent fourth cycle |
 
 - **`probe/BUDGET SPENT` is a result, not a failure.** A search that stopped somewhere you can name beats one still running with no end in sight.
-- **Extending is allowed, announcing it is not optional.** Say the new number out loud and go back to `probe/WITHIN BUDGET`.
+- **After an announced extension, go back to `probe/WITHIN BUDGET`** with the new number.
 
 ## Say the budget first
 
-**State how far you intend to go before the first probe, where I can see it.** A bounded search I can interrupt is worth more than an unbounded one that arrives finished.
+**State how far you intend to go before the next probe, where I can see it.** A bounded search I can interrupt is worth more than an unbounded one that arrives finished.
 
 - **Say it in probes or in minutes**, whichever the work is measured in.
 - **Three cycles is a sound default.** Dispatch, evaluate, refine. A fourth rarely finds what the third missed.
 - **Announce the extension rather than sliding into it.** Going past the budget is allowed. Doing so silently is what turns a search into a session.
-- **Report what the budget stopped**, not only what it found. An unfinished search with a named boundary is a result.
+- **Report what the budget stopped**, not only what it found.
 
 ## Probe without changing anything
 
