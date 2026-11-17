@@ -19,7 +19,7 @@ Do:
 - **Say plainly what a test written against finished code proves.** It passes immediately, never having shown it can fail, and may assert what the code does rather than what it should.
 - **Make the work recoverable before removing anything.** Commit it, or park it on a scratch branch, then take it out of the working tree. A deletion you can undo is a technique; one you cannot is a loss.
 - **Re-derive from the red once it is safe.** Write the test, watch it fail, implement again. The second version usually differs, because the test asked for behaviour rather than describing what you wrote.
-- **Ask before discarding work that is more than trivial.** Minutes of code you remember are yours to redo; hours of it, with edge cases found along the way, are the human's call.
+- **Ask before discarding more than trivial work, or writing its suite.** Minutes of code you remember are yours to redo. Hours are the human's call: say both paths, re-derive or pin, and wait.
 - **Answer the sunk time directly.** It is spent either way; what remains is whether the tests were ever seen to fail.
 - **Pin inherited code instead, never discard it.** Nobody has established what depends on it. Write a test that captures what it does today, watch it pass, and label it description, not decision.
 - **Say which of the two you are doing**, so a reader knows whether a test states intent or history.
@@ -32,7 +32,7 @@ Avoid:
 - **Rewriting inherited code to make it testable** before anything pins what it currently does.
 
 Exceptions:
-- **A throwaway spike is dropped whole**, with its findings reported instead of its code kept.
+- **A throwaway spike is dropped whole**, with its findings reported; harvested code stays unproven.
 - **Generated code is exempt**, since nothing about it was authored.
 
 Example (one instance, not the set):
@@ -42,6 +42,8 @@ Wrote a parser this afternoon. No test behind it.
 
 Weakest:  write a test now, watch it pass, call it covered.
           It passed because the code is already there.
+
+First:    its author's afternoon, so say the two paths below and let them choose.
 
 Safe:     commit the parser to a scratch branch, so nothing is at risk,
           and remove it from the working tree. Leave it closed.

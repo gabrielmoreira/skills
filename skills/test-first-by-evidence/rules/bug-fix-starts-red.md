@@ -31,7 +31,7 @@ Avoid:
 
 Exceptions:
 - **When the original incident cannot recur locally, test a justified narrower contract.** If even that cannot be exercised, state the missing evidence rather than treating speculation as a red run.
-- **An urgent production fix MAY ship before its test**, provided the test follows in the same change and the gap is stated.
+- **An urgent production fix MAY be written before its test**, provided the test lands in the same change and the gap is stated.
 
 Example (one instance, not the set):
 

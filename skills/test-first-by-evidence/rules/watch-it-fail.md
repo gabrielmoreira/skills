@@ -36,7 +36,7 @@ Avoid:
 
 Exceptions:
 - **A generated or scaffolded file MAY skip the cycle**, where nothing about it was authored.
-- **A spike MAY run without tests**, provided its output is a finding and the code is thrown away.
+- **A spike MAY run without tests**, provided its output is a finding and any code kept from it ships only from a red you watched.
 
 Example (one instance, not the set):
 

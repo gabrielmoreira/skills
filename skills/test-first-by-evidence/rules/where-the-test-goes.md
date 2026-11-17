@@ -27,7 +27,7 @@ Do:
 - **Test through the public surface**, so a refactor behind it does not break the test.
 - **Move up a level only when the behaviour is invisible from below**; coordination is a reason, convenience is not.
 - **Where a shared library changes, test one representative consumer.**
-- **Use layers for distinct obligations** — a unit for handling under injected failure, an adapter for the real dependency contract, an integration for consumer behaviour. A passing lower-layer check does not establish the others.
+- **Use layers for distinct obligations**: a unit for handling under injected failure, an adapter for the real dependency contract, an integration for consumer behaviour. A passing lower-layer check does not establish the others.
 
 Avoid:
 - **Reaching for the widest seam because it is easiest**: a slow suite gets skipped, and tests nothing.
