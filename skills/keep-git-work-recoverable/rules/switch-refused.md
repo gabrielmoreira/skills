@@ -33,9 +33,9 @@ Do:
 4. **Report the other path for an already-checked-out refusal.** Offer two moves.
    - Work in that workspace.
    - Start a new branch here from that branch's tip.
-5. **Propose pruning the stale registration** where the other workspace's path no longer exists
+5. **Propose pruning the stale registration** where the other workspace's path no longer exists.
    That is bookkeeping rather than a branch change.
-6. **Report the files the refusal names that you never touched.** They are someone else's edits
+6. **Report the files the refusal names that you never touched.** They are someone else's edits.
    They change whose decision this is.
 
 Avoid:

@@ -33,8 +33,8 @@ Do:
 Avoid:
 - **Writing in a workspace whose age nobody established**, so the push silently removes what
   someone else landed.
-- **Opening a new one to escape a state you have not read.** A stash, a commit, or one question
-  usually costs less than a second checkout nobody closes.
+- **Opening a new one to escape a state you have not read.** Reading it, or one question to the
+  human, costs less than a second checkout nobody closes.
 - **Carrying an untracked config file across without saying so**, leaving the next reader unable
   to tell it is not in the repository.
 - **Leaving it open because the task succeeded**, so its unlanded difference is found by whoever
@@ -51,7 +51,7 @@ Example (one instance, not the set):
 <workspace-b>  tracks <topic>, 14 commits behind it, opened 6 days ago
                untracked here and not in the original: none
                untracked in the original and not here: .env.local
-Rebased onto <topic> before writing. Landed as <sha>. Workspace removed.
+Fast-forwarded to <topic> before writing. Landed as <sha>. Workspace removed.
 ```
 
 Verify:

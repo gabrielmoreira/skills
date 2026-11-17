@@ -36,7 +36,7 @@ description: >-
   - Committing uncommitted changes.
   - Parking them.
   - Abandoning them.
-  - Deleting a branch.
+  - Deleting a branch whose work is not observed to exist elsewhere.
   - Removing a workspace holding tracked edits.
   - Rewriting history.
   - Forcing anything at a remote.
@@ -65,7 +65,7 @@ have not established is how work that existed nowhere else stops existing.
 
 | State | Means | Licenses |
 | --- | --- | --- |
-| `git/UNLOCATED` | the checkout, the head, or the remote is still unnamed | reading, and nothing that writes |
+| `git/UNLOCATED` | the checkout, the head, the remote, or where the environment points is still unnamed | reading, and nothing that writes |
 | `git/LOCATED` | all four of the above are read from the repository | inspecting refs, proposing a move |
 | `git/SECURED` | everything uncommitted is recoverable without this command succeeding | the move that was refused |
 | `git/EXISTS ELSEWHERE` | the work is observed to exist somewhere it survives this checkout | removing the local copy |
@@ -88,12 +88,12 @@ against the state you cannot name.
 
 | If you see... | Read |
 | --- | --- |
-| you cannot say which checkout you are in, whether a branch is checked out, or whether this is a linked workspace at all | `rules/locate-yourself.md` |
+| you cannot say which checkout you are in, whether a branch is checked out, or whether this is a linked workspace at all; paths or refs look like another repository's | `rules/locate-yourself.md` |
 | the task needs a second place to work, or the environment already handed you one | `rules/isolate-or-work-in-place.md` |
-| a switch refused: `local changes would be overwritten by checkout`, or `already checked out at` another path | `rules/switch-refused.md` |
-| a name will not resolve: `unknown revision or path not in the working tree`, `pathspec did not match`, and you are about to try it again | `rules/resolve-the-ref.md` |
-| `git fetch` failed, was denied, or never ran, and a claim about the remote depends on it | `rules/stale-refs.md` |
-| work is finishing somewhere other than where it started, or a second workspace already exists | `rules/returning-work.md` |
+| a switch refused: `local changes would be overwritten by checkout`, or `already checked out at` another path; or you are about to add `--force` to one | `rules/switch-refused.md` |
+| a name will not resolve: `unknown revision or path not in the working tree`, `pathspec did not match`, a branch expected to exist is not there locally, and you are about to try it again | `rules/resolve-the-ref.md` |
+| `git fetch` failed, was denied, hung on credentials, or never ran, and a claim about the remote depends on it | `rules/stale-refs.md` |
+| work is finishing somewhere other than where it started, a second workspace already exists, or a command that works in the main checkout fails in this one | `rules/returning-work.md` |
 | a workspace or branch is to be removed, or is believed already merged | `rules/removing-work.md` |
 
 **Discriminators.**
