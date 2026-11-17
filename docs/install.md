@@ -1,16 +1,7 @@
 # Installing these
 
-The README covers the one command most people need. This is everything else.
-
-### Going further
-
-[`AGENTS.md`](AGENTS.md) here is a complete working example of the rest of an
-agent instruction file. [`docs/agents-md.md`](docs/agents-md.md) walks through it
-block by block and says which parts are worth copying and which are one person's
-taste.
-
-<details>
-<summary><b>Other ways to install</b></summary>
+The [README](../README.md#install) covers the one command most people need. This
+is everything else.
 
 **Project level**, committed with the repo, instead of global:
 
@@ -44,11 +35,10 @@ fine; the second run reports overwrites, which is the same skills replacing
 themselves.
 
 **About `--all`:** it expands to `--skill '*' --agent '*' -y`, and that `'*'`
-means all 76 agents the CLI knows rather than the ones you have. It will try
-tools you never installed and print a larger failure block. Prefer the commands
-above.
+means every agent the CLI knows rather than the ones you have. It will try tools
+you never installed and print a larger failure block. Prefer the commands above.
 
-### Manual install, without the CLI
+## Manual install, without the CLI
 
 Each skill is a self-contained folder with `SKILL.md` at its root. Copy the ones
 you want into the directory your agent reads.
@@ -66,4 +56,8 @@ mkdir -p .claude/skills && cp -r skills/skills/* .claude/skills/
 `~/.agents/skills/` is the shared location many agents read, and is where the CLI
 puts the real files before symlinking them out.
 
-</details>
+## After installing
+
+Installing is half of it: the agent also needs a routing table.
+[agents-md.md](agents-md.md) says which parts of this repository's
+[`AGENTS.md`](../AGENTS.md) to copy.

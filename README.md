@@ -13,8 +13,8 @@ work. The credits are at the bottom, and in [CREDITS.md](CREDITS.md).
 that changes the moment it stops earning its place.
 
 **It can go backwards.** Some changes here have made a skill worse. That is why
-every edit runs the check suite described below, which prints its numbers whether
-or not they flatter the change.
+a change that claims to help is compared against the version before it, and the
+result is reported whether or not it flatters the change.
 
 **No versions, no promises.** When a skill costs more than it gives back, I cut
 it instead of deprecating it.
@@ -52,9 +52,6 @@ Copy the `## Skills` section from [`AGENTS.md`](AGENTS.md) into your own
 follows you everywhere. **Keep only the rows for skills you installed**; a row
 pointing at a skill you do not have is worse than no row.
 
-A check here fails when that table stops matching what is installed, so the two
-cannot drift apart.
-
 **Claude Code reads CLAUDE.md.** Point one file at the other instead of keeping
 both in sync:
 
@@ -75,23 +72,23 @@ with no CLI.
 
 ## The skills
 
-| skill | what you get |
-| --- | --- |
-| using-gabrielmoreira-skills | work routed to the right skill, plus my own settings |
-| debugging-by-evidence | a cause you can defend, not a guess |
-| bound-the-unknown | a bounded probe that stops when the shape appears |
-| test-first-by-evidence | a test that was seen failing |
-| maintainable-code | where code goes, and which way it points |
-| typescript-skills | nine topics, forty-four rules, one opened at a time |
-| evidence-backed-review | code and noncode changes judged against intent, impact and evidence |
-| treat-blockers-as-incidents | a blocker that gets a name and a record |
-| keep-git-work-recoverable | where you are, before anything destructive runs |
-| make-the-docs-trustworthy | one home per fact |
-| progressive-reading | easier to enter, never shallower |
-| drop-the-model-voice | prose that reads like an engineer wrote it |
-| keep-the-thread-across-boundaries | decisions that survive the boundary |
-| authoring-verifiable-skills | a skill that fires when it should, and can be proved |
-| optimising-skills | a change tested against a baseline, not a hunch |
+| skill                             | what you get                                                        |
+| --------------------------------- | ------------------------------------------------------------------- |
+| using-gabrielmoreira-skills       | work routed to the right skill, plus my own settings                |
+| debugging-by-evidence             | a cause you can defend, not a guess                                 |
+| bound-the-unknown                 | a bounded probe that stops when the shape appears                   |
+| test-first-by-evidence            | a test that was seen failing                                        |
+| maintainable-code                 | where code goes, and which way it points                            |
+| typescript-skills                 | nine topics, forty-four rules, one opened at a time                 |
+| evidence-backed-review            | code and noncode changes judged against intent, impact and evidence |
+| treat-blockers-as-incidents       | a blocker that gets a name and a record                             |
+| keep-git-work-recoverable         | where you are, before anything destructive runs                     |
+| make-the-docs-trustworthy         | one home per fact                                                   |
+| progressive-reading               | easier to enter, never shallower                                    |
+| drop-the-model-voice              | prose that reads like an engineer wrote it                          |
+| keep-the-thread-across-boundaries | decisions that survive the boundary                                 |
+| authoring-verifiable-skills       | a skill that fires when it should, and can be proved                |
+| optimising-skills                 | a change tested against a baseline, not a hunch                     |
 
 ## Start here
 
@@ -264,28 +261,29 @@ bun tools/verification-loop/vloop.ts lint all
 bun tools/verification-loop/vloop.ts verify all
 ```
 
-`lint` runs the current offline static instruments over every skill; `verify`
-also validates stored eval manifests and contracts. These commands do not run
-mutation tests or judge whether a skill changes model behavior. A clean result
-proves neither.
+`lint` runs the static checks over every skill; `verify` also validates the
+stored eval manifests and contracts. Neither calls a model, and a clean result
+says nothing about whether a skill changes what an agent does.
 
-For a behavioral comparison, use phase 6:
+For that, compare two versions of a skill on the same scenarios:
 
 ```bash
-bun tools/verification-loop/vloop.ts compare skill:test-first-by-evidence --samples 1
+bun tools/verification-loop/vloop.ts compare skill:test-first-by-evidence --samples 4
 ```
 
-This runs real agents and needs the configured model host. Inspect completion,
-quality, failures and attempts separately before making a claim. The vloop
-README documents selectors and options.
+This runs real agents and needs a configured model host. The
+[vloop README](tools/verification-loop/README.md) documents selectors and
+options, and [docs/refining-skills.md](docs/refining-skills.md) says what a
+result may and may not be used to claim.
 
 ## What is not proved
 
-| | |
-| --- | --- |
-| Most scenarios have never been run | what was measured sits in local run records, not in this repository; everything outside them is a claim |
-| A paired run sees large effects only | at a few samples an arm, one edit moving a few points is invisible; this is not a regression detector |
-| A behaviour run measures one agent on one day | it says nothing about another harness, another model, or the same model next month, so a result is quoted with all three |
+|                                               |                                                                                                                             |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Most scenarios have never been run            | what was measured sits in local run records, not in this repository; everything outside them is a claim                     |
+| A paired run sees large effects only          | at a few samples an arm, one edit moving a few points is invisible; this is not a regression detector                       |
+| A behaviour run measures one agent on one day | it says nothing about another harness, another model, or the same model next month, so a result is quoted with all three    |
+| Runs are not sandboxed                        | an agent under test can read outside its workspace, so a cost figure may include work that had nothing to do with the skill |
 
 The current state is what the commands above print, never what this file claims.
 
@@ -305,29 +303,24 @@ Anthropic's Opus and Sonnet.** Improving the skills themselves, rather than
 shipping code with them, is what Astra and Fable get used for. They are better at
 it, and too expensive to drive every day.
 
+## More
+
+|                                                        |                                          |
+| ------------------------------------------------------ | ---------------------------------------- |
+| [docs/install.md](docs/install.md)                     | every other way to install               |
+| [docs/agents-md.md](docs/agents-md.md)                 | which parts of `AGENTS.md` to copy       |
+| [docs/how-this-is-built.md](docs/how-this-is-built.md) | why the skills have this shape           |
+| [docs/refining-skills.md](docs/refining-skills.md)     | how a change to a skill is measured      |
+| [docs/where-this-is-at.md](docs/where-this-is-at.md)   | what I have not settled                  |
+| [docs/how-i-use-ai.md](docs/how-i-use-ai.md)           | a slide deck on how I think about agents |
+
 ## Credits
 
-This collection combines what already worked elsewhere. Where a technique here
-looks like one of these, they had it first:
-
-- [superpowers](https://github.com/obra/superpowers), an agentic skills framework
-  and development methodology
-- [Ring](https://github.com/LerianStudio/ring), engineering practice enforced as
-  skills and agents
-- [everything-claude-code](https://github.com/WorldFlowAI/everything-claude-code),
-  agents, commands, skills, rules and hooks as one toolkit
-- [mattpocock/skills](https://github.com/mattpocock/skills), skills taken from
-  another engineer's own agent directory
-- [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills),
-  engineering skills for coding agents
-- [caveman](https://github.com/JuliusBrussee/caveman), the terse register this
-  collection's own result-first style comes from
-- [anthropics/skills](https://github.com/anthropics/skills), the reference
-  catalog from the team that defined the format
-- [openai/skills](https://github.com/openai/skills), the skills catalog for Codex
-
-[CREDITS.md](CREDITS.md) is the long version: what each contributed, the
-unpublished work behind some rules, and the public ideas the rules assume.
+This collection combines what already worked elsewhere: superpowers, Ring,
+everything-claude-code, mattpocock/skills, addyosmani/agent-skills, caveman,
+anthropics/skills and openai/skills. Where a technique here looks like one of
+theirs, they had it first. [CREDITS.md](CREDITS.md) has the links, what each
+contributed, and the public ideas the rules assume.
 
 ## License
 
