@@ -40,9 +40,11 @@ Exceptions:
 Example (one instance, not the set):
 
 ```ts
-// Full jitter, capped, and cancellable.
+import { setTimeout } from "node:timers/promises";
+
+// Full jitter. Node takes the abort signal in the third argument.
 const delay = Math.random() * Math.min(capMs, baseMs * 2 ** attempt);
-await sleep(delay, { signal });
+await setTimeout(delay, undefined, { signal });
 ```
 
 Verify:

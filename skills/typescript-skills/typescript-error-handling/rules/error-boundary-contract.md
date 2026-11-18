@@ -36,13 +36,14 @@ Exceptions:
 Example (one instance, not the set):
 
 ```ts
-// One translator, one place, a safe default for anything unmapped.
+// Only mapped failures get a specific public response.
 function toHttpProblem(error: AppError): HttpProblem {
-  return {
-    status: statusByCode[error.code] ?? 500,
-    code: error.code,
-    message: publicMessage(error),
-  };
+  switch (error.code) {
+    case "NOT_FOUND":
+      return { status: 404, code: "NOT_FOUND", message: "Not found" };
+    default:
+      return { status: 500, code: "INTERNAL", message: "Internal error" };
+  }
 }
 ```
 
