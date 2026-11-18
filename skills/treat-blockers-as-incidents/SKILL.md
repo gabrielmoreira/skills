@@ -56,11 +56,7 @@ description: >-
 
 ## Which rules to read
 
-**This table is a gate, not a checklist.** Match the left column against what failed.
-
-- **Open the rule for every row whose signal is present.** Report an absent one as not-applicable, naming the signal.
-- **A blocker that hides a second blocker matches two rows.** Read both.
-- **Read every row, then act on the matches, hardest to undo first.** Reading a row costs nothing; the row you skipped is where the coverage went.
+Scan every row against the failure. Open every matching rule, including both when clearing one blocker reveals another. Report an absent signal by name as not applicable. Address the hardest-to-undo decision first.
 
 | If you see... | Read |
 | --- | --- |

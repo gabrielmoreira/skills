@@ -38,12 +38,7 @@ NO PRODUCTION CODE WITHOUT A TEST YOU WATCHED FAIL
 
 ## Which rules to read
 
-**This table is a gate, not a checklist.** Match the left column against what is in front of you.
-
-- **One rule per row.** Enter at the matched row, then follow the cycle in order.
-- **A small change reads two rows.** A new subsystem reads most of them. That difference is the point.
-- **Where two rows match, read both.** Under-reading costs a wrong test. Over-reading costs one file.
-- **Read every row, then act on the matches, hardest to undo first.** Reading a row costs nothing; the row you skipped is where the coverage went.
+Scan every row against the change. Open only the matching rules; if both test placement and test honesty are at issue, read both. Address the hardest-to-undo decision first, then follow the red-green-refactor cycle in order.
 
 | If you see... | Read |
 | --- | --- |
