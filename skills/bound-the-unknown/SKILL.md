@@ -72,14 +72,6 @@ description: >-
 - **Name what was ruled out.** It is the half that stops the ground being covered twice, and it is free at this moment.
 - **An empty result counts only when the query is reported beside it.**
 
-## Prove before you place
-
-**Placement chosen while a technical unknown is open is a guess wearing the costume of design.**
-
-- **Where the unknown is technical, prove it first**, then choose where the code lives. An isolated probe answers the question without paying for placement twice.
-- **Where the unknown is only structural, the target is already known.** Restructure first and build into it.
-- **The common error is applying restructure-first while the unknown is still technical.** That refactors confidently in the wrong direction.
-
 ## What the probe leaves behind
 
 **The code may survive. Its unproven status may not.**
@@ -95,7 +87,7 @@ description: >-
 | --- | --- |
 | the symptom already has a name | finding a cause from a signal that reproduces |
 | the change already exists | judging a change before it lands |
-| you know what to build and are choosing where | the structure of owned code |
+| you know what to build and are choosing where, or a structure is about to be chosen while a technical unknown is open | the structure of owned code |
 | the tool itself will not run | a blocker treated as an incident |
 
 ## Routing

@@ -43,17 +43,15 @@ description: >-
 - **End on what the reader does next**, where there is one. A command, a file to open, a decision that is theirs. Not a summary of what was just said.
 - **Where nothing is next, stop.** An invented next step costs more than an absent one.
 
-## Voice
+## Packaging and honesty
 
-- **Be human, direct, and specific.** Simple verbs and natural rhythm beat inflated phrasing.
 - **Cut the packaging.** All of it goes.
   - Empty praise.
   - Boilerplate openings.
   - Points already made.
   - Generic conclusions.
   - "Let me know if" endings.
-- **Avoid corporate, salesy, or artificially polished language.** Typographic gimmicks belong in none of it.
-- **A draft that sounds generated rather than dense is a different job.** Voice, over-claiming, and the shape a message arrives in belong to the skill that owns them. This one owns pace, order, and entry.
+- **Voice is a different job.** A draft that sounds generated, corporate, or inflated rather than dense belongs to the skill that owns voice and over-claiming. This one owns pace, order, and entry.
 - **State uncertainty only where it is real.** Never invent a fact, an example, a citation, or a source.
 
 ## Preserve meaning

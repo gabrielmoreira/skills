@@ -65,7 +65,7 @@ description: >-
 - **Sketch the main path, build the smallest coherent core, then wire the boundaries.**
 - **Treat the plan as provisional.** Revise it when the implementation reveals a better contract, data shape, or user experience.
 - **When the unknown is technical, prove it before choosing where the code lives.** An isolated probe answers the question without paying for placement twice.
-- **When the unknown is only structural, the target is already known**, so restructure first and then build into it.
+- **When the unknown is only structural, the target is already known**, so restructure first and then build into it. The common error is restructuring first while the unknown is still technical, which refactors confidently in the wrong direction.
 - **A probe may be harvested, but never its status.** Keep the working path through a hostile integration if rederiving it is expensive; the code can survive, the fact that nothing has proven it cannot.
 
 ## 3. Keep the main flow obvious
