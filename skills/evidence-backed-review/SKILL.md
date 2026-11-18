@@ -31,11 +31,11 @@ description: >-
 | "review this PR" | Whole change, `standard`. |
 | "review this and also A, B, C" or "pay special attention to X" | Whole change, with the named concerns mandatory. They do not replace the rest. |
 | "review only X and Y" or "a review focused on X and Y" | Limited to those concerns and the dependencies needed to judge them. State that interpretation. More than one category may be necessary. |
-| "full", "complete", or "review everything" | `complete`: read all five category files. Scope remains limited if the request explicitly limits it. Otherwise it is the whole change. |
+| "full", "complete", or "review everything" | `complete`, over the whole change unless the request limits scope. |
 
 - **`standard` reads the relevant categories in full.** Select from the request, context, artifact types and diff, not just keywords in added lines. Read further when new evidence exposes a connected risk.
-- **`complete` reads all five, then applies them to the declared scope.** Examine every in-scope artifact, its required behavior, changed dependencies and applicable failure paths. It is not an audit of every unrelated file or a mandate to perform live security tests.
-- **A focus is not a one-category ceiling.** Authorization and retry safety can need two categories. A full review limited to deployment still reads all five through that scope.
+- **`complete` reads all five category files, then applies them to the declared scope.** A full review limited to deployment still reads all five, through that scope. Examine every in-scope artifact, its required behavior, changed dependencies and applicable failure paths. It is not an audit of every unrelated file or a mandate to perform live security tests.
+- **A focus is not a one-category ceiling.** Authorization and retry safety can need two categories.
 - **Depth never overrides an explicit scope limit.** A directly noticed serious risk outside it may be flagged separately, without silently launching another review or claiming that area was covered.
 - **An incidental concern during implementation is not a requested review.** Use the relevant reasoning without taking over the task, changing permissions, or issuing a PR verdict. A second concern does not authorize a full review.
 
@@ -71,7 +71,7 @@ description: >-
 
 ## Five categories
 
-**These five are specialist depth, opened from the orientation above.** The table selects files for `standard`; `complete` reads all five. Open each selected file in full. One artifact can engage several categories, which ask different questions.
+**These five are specialist depth, opened from the orientation above.** The table selects files for `standard`. Open each selected file in full. One artifact can engage several categories, which ask different questions.
 
 | If the request or change includes... | Read |
 | --- | --- |
