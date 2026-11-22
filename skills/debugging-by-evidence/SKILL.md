@@ -37,12 +37,8 @@ description: >-
 - **Each next probe needs a decision it can inform.** Stop, change the seam or hand back when another run cannot answer the remaining question within scope.
 
 ## Which rules to read
-**One rule per row.** Match the left column against the symptom or the state you are in.
 
-- **The match sets where to start.** Evidence determines what is justified next; the states are not a sequence every investigation must traverse.
-- **Read a rule when its decision is needed.** Stopping and authority limits apply from every state.
-- **Where two rows both look like the symptom, read both.** Under-reading costs a whole loop. Over-reading costs one file.
-- **Read every row, then act on the matches, hardest to undo first.** Reading a row costs nothing; the row you skipped is where the coverage went.
+Scan every row for the current symptom or evidence. Open all matching rules, starting with the hardest-to-undo decision. The states are not a fixed sequence: new evidence determines the next probe. Stop and authority limits apply in every state.
 
 | If you see... | Read |
 | --- | --- |
