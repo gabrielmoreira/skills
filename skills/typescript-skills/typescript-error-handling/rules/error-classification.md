@@ -8,7 +8,7 @@ references: [Errors are values (Go), Failure modes (resilience engineering), err
 
 # Error Classification
 
-Decision: **Classify a failure by what the caller can do about it, not only by where it came from.** Use a stable app-owned `code`, and add a broad `kind` or a retry mode only where they drive behaviour.
+Decision: **Classify a failure by what the caller can do about it, not only by where it came from.** Use a stable app-owned `code` inside the `BusinessError` or `SystemError` family that `skill://typescript-skills/typescript-error-handling/rules/define-app-error-semantics-early.md` defines, and add a retry mode only where it drives behaviour.
 
 Use when:
 - **A caller cannot tell which action applies.** Fix the input, retry, alert, or give up.
@@ -22,7 +22,7 @@ Do:
   - No retry. It will fail the same way.
   - Retry after the caller fixes something.
   - Retry with backoff.
-- **Use a broad family where a boundary needs coarse handling.** Validation, business, infrastructure, security.
+- **Put each failure in exactly one of the two families**, and resist a third. Validation is usually business; infrastructure is system; security often needs its own code, not its own family.
 - **Classify where there is enough semantic context to do it**, and preserve the original cause.
 - **Treat a fallback or a swallow as an explicit outcome**, with one meaningful signal.
 
@@ -44,7 +44,7 @@ type RetryMode = "none" | "after-remediation" | "backoff";
 
 type FailureClass = {
   code: string;
-  kind?: "business" | "validation" | "infra" | "security";
+  family: "business" | "system";
   retry: RetryMode;
 };
 ```
