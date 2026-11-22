@@ -22,7 +22,7 @@ Do:
   - No retry. It will fail the same way.
   - Retry after the caller fixes something.
   - Retry with backoff.
-- **Put each failure in exactly one of the two families**, and resist a third. Validation is usually business; infrastructure is system; security often needs its own code, not its own family.
+- **Where the app uses the two families, choose by who can act, not by where the failure came from.** `BusinessError` when the caller can change the outcome; `SystemError` when only the system or an operator can. Validating the caller's input is business; validating your own config at startup is system. Resist a third family: security usually needs its own code.
 - **Classify where there is enough semantic context to do it**, and preserve the original cause.
 - **Treat a fallback or a swallow as an explicit outcome**, with one meaningful signal.
 

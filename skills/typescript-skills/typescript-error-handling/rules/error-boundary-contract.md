@@ -18,9 +18,9 @@ Use when:
 
 Do:
 - **Centralize translation at the boundary**, or at the framework's error hook.
-- **Map a stable app code or family to a protocol status and a safe message.**
+- **Map a stable app code to a protocol status and a safe message.** The family alone is too coarse to pick either.
 - **Return a correlation identifier** where support or incident lookup will need one.
-- **Keep full internal diagnostics in protected logs or traces**, after redaction. Log every `SystemError` with its cause; a `BusinessError` is an expected outcome, not an error-level log line.
+- **Keep full internal diagnostics in protected logs or traces**, after redaction. Log every `SystemError` with its cause, redacted like any other diagnostic; a `BusinessError` is an expected outcome, not an error-level log line.
 - **Define what an unknown failure exposes, and fail closed.** The default is what a caller sees on the worst day.
 
 Avoid:

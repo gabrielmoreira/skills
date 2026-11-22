@@ -19,7 +19,7 @@ Use when:
 Do:
 - **Split expected from unexpected failures into two families under one base.**
   - `BusinessError`: a rule or the caller's input refused the operation, and the caller can act on it.
-  - `SystemError`: the system could not do it. It is logged with its `cause`.
+  - `SystemError`: the system could not do it, and only the system or an operator can change that. It is logged with its redacted `cause`.
 - **The family decides log or not; it does not decide exposure or retry.** What the outside sees is mapped by `code` at the boundary, and retry is classified per code in `skill://typescript-skills/typescript-error-handling/rules/error-classification.md`.
 - **Carry finer meaning in a stable app-owned `code`**, not in more subclasses.
 - **Scale the contract to its actual consumers.** A script may need only `Error` and `cause`.
@@ -70,7 +70,7 @@ class SystemError extends AppError {
 
 Verify:
 - **Check the model is no larger than its current consumers require.**
-- **Check every thrown app failure is exactly one family**, and its code is stable and app-owned.
+- **Check every thrown app failure is exactly one family** once the families exist, and its code is stable and app-owned.
 - **Check no consumer reads the family as permission to expose a message or to retry.**
 - **Check no public projection exposes internal or vendor data.**
 - **Check a new module reuses the contract** rather than inventing a parallel one.
