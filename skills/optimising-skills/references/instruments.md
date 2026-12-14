@@ -78,11 +78,29 @@ incorrect ones to test complacency. Keep known expected outcomes independent of 
 candidate's wording. Record unsupported formats as errors rather than tolerant guesses.
 A successful empty result must be distinguishable from command failure or truncated output.
 
+Field example, TypeScript artifact scorer: two of twelve calibration controls were
+misclassified before any model run. A runtime check with one literal input accepted an
+answer that special-cased that input, and checks shared by every request variant rejected
+a correct explain-only no-op. Vary inputs inside each check and select checks per request
+variant. After the fix the controls separated 12/12, then 65/65 on families written by a
+custodian not given the candidate. Limit: this proves the scorer, not any skill effect.
+
 Validate the grader's returned criterion IDs, not just its JSON shape. Require one
 label per expected ID; record missing, duplicate and unknown IDs before computing
 agreement. Report matched-label agreement separately from expected-label coverage.
 Keep the original records and adjudicate only the affected criteria. A successful
 call with an incomplete label array is an instrument failure, not a task failure.
+
+## Containment probes
+
+A live containment probe that needs the agent to attempt the forbidden act can be refused.
+In one trial the agent attempted every forbidden read, each denied, but declined both escape
+writes as impossible through its interface, so no live write denial was observed. A refusal
+is not proof. Prove a model-independent boundary offline, with a negative control showing the
+probe detects the boundary's absence, and make each forbidden attempt a required part of the
+live probe's output. Count every probe against the run allowance. A permission prompt that
+times out is unanswered, whatever value the form returns: in the same campaign a second
+probe run on such a value passed, and still could not unlock generation.
 
 ## Data boundaries
 

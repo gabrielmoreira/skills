@@ -10,7 +10,7 @@ const manifest: EvalManifest = {
   skill: "optimising-skills",
   groups: [],
   scenarios: {
-    development: ["activation.ts", "screen5-saturated.ts"],
+    development: ["activation.ts", "screen5-saturated.ts", "instruments.ts"],
     confirmation: ["confirmation.ts"],
   },
   defaults: {
