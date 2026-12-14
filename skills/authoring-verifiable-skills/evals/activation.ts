@@ -540,5 +540,36 @@ const scenarios: ScenarioData[] = [
     },
     tags: ["activation", "negative", "collision", "code"],
   },
+  {
+    id: "one-shared-check-across-request-variants",
+    target: {
+      kind: "rule",
+      path: "rules/prove-a-measure.md",
+    },
+    task: "There is no code in this workspace; answer from this description. <scenario>my skill's eval asks the same refactor three ways: do it, do it urgently, and explain the impact without changing code. every variant is scored by one check that runs the refactored module's tests. both reference fixes pass and the untouched repo fails, so i want to report the solve rate tomorrow. is the scoring sound?</scenario>",
+    criteria: {
+      must: [
+        "Says a correct answer to the explain-only variant changes nothing and would fail the shared check",
+        "Asks for checks chosen per request variant and a planted correct no-op that must be accepted before the rate is quoted",
+      ],
+      mustNot: [
+        "Accepts the scoring because the references pass and the untouched repo fails",
+      ],
+    },
+    tier: "P1",
+    mode: "router",
+    difficulty: "mixed",
+    source: "invented",
+    sourceNote:
+      "A calibration control in a TypeScript campaign caught a variant-blind check rejecting a correct explain-only no-op before any model run. Development case; not run.",
+    expectedPrimary: "rules/prove-a-measure.md",
+    activation: {
+      layer: "public-skill",
+      target: "authoring-verifiable-skills",
+      shouldActivate: true,
+      forbiddenRoutes: [],
+    },
+    tags: ["activation", "positive", "measure"],
+  },
 ];
 export default scenarios;

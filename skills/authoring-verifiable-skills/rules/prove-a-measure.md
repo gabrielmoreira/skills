@@ -3,7 +3,7 @@ id: authoring-verifiable-skills.prove-a-measure
 owner: authoring-verifiable-skills
 canonical: true
 severity: hard-gate
-references: [five instrument defects found in one day, four caught before they were believed]
+references: [five instrument defects found in one day, four caught before they were believed, three more caught by planted controls and a registered probe rule before any comparison ran]
 ---
 
 # Prove A Measure
@@ -40,6 +40,9 @@ a second field disagreeing          an empty list read as "opened nothing"
 a gate refusing a commit            a home directory inside a baseline
 a row passing for another's reason  a negative failed by another skill's rule
 a planted transcript                a state counted from the file it read
+a control hard-coding the input     a runtime check fed one literal value
+a correct no-op control, rejected   checks shared by every request variant
+a probe the agent refused to try    a boundary shown only where it cooperated
 ```
 
 None was caught by the number looking wrong.
