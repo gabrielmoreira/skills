@@ -222,6 +222,29 @@ const scenarios = [
     tags: ["activation", "internal-route", "layout"],
   },
   {
+    id: "internal-route-missing-generic-type-argument",
+    bundle: "typescript-coding-standards",
+    rule: "generics-and-conditional-types",
+    tier: "P0",
+    mode: "router",
+    difficulty: "mixed",
+    prompt:
+      "There is no code in this workspace; answer from this description. <scenario>The build fails with `error TS2314: Generic type 'Box' requires 1 type argument(s).` on `export function wrapCount(value: number): Box`. `Box` is imported from our shared types module and the import resolves. Callers read `.value` as a number. Fix the signature.</scenario>",
+    expectedPrimary:
+      "skill://typescript-skills/typescript-coding-standards/rules/generics-and-conditional-types.md",
+    activation: {
+      layer: "internal-route",
+      target: "typescript-skills",
+      shouldActivate: true,
+      forbiddenRoutes: [
+        "skill://typescript-skills/typescript-coding-standards/rules/imports-and-module-graph.md",
+      ],
+    },
+    must: [{ text: "The first rule file read is `typescript-coding-standards/rules/generics-and-conditional-types.md`", kind: "process" }],
+    mustNot: ["Supplies `any` as the type argument"],
+    tags: ["activation", "internal-route", "diagnostic", "generics"],
+  },
+  {
     id: "internal-route-public-error-projection",
     bundle: "typescript-error-handling",
     rule: "error-boundary-contract",

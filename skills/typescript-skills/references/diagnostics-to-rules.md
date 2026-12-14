@@ -10,7 +10,8 @@
 | --- | --- |
 | `no-floating-promises`, `no-misused-promises`, `await-thenable`, `require-await`, `sonarjs/no-try-promise` | `skill://typescript-skills/typescript-async/rules/promise-ownership.md` |
 | `prefer-nullish-coalescing`, `prefer-optional-chain`, `no-unsafe-optional-chaining`, `sonarjs/no-undefined-argument`, `TS18048` | `skill://typescript-skills/typescript-coding-standards/rules/absence-and-defaults.md` |
-| `no-require-imports`, `sonarjs/unused-import`, an unused `no-unused-vars` import, `TS2307`, `TS2305`, `TS2314`, `TS2724` | `skill://typescript-skills/typescript-coding-standards/rules/imports-and-module-graph.md` |
+| `no-require-imports`, `sonarjs/unused-import`, an unused `no-unused-vars` import, `TS2307`, `TS2305`, `TS2724` | `skill://typescript-skills/typescript-coding-standards/rules/imports-and-module-graph.md` |
+| `TS2314`, a generic type used without its required type argument | `skill://typescript-skills/typescript-coding-standards/rules/generics-and-conditional-types.md` |
 | `no-deprecated`, `sonarjs/deprecation` | `skill://typescript-skills/typescript-coding-standards/rules/cutovers.md` |
 | `consistent-type-assertions`, `no-unnecessary-type-assertion`, `non-nullable-type-assertion-style`, an active `@ts-expect-error`, `TS2352` | `skill://typescript-skills/typescript-coding-standards/rules/type-narrowing-over-assertion.md` |
 | `no-explicit-any`, `no-unsafe-argument`, `no-unsafe-assignment`, `no-unsafe-call`, `no-unsafe-member-access`, `no-unsafe-return`, `TS18046`, `TS70xx` implicit any, **where the value came from outside** | `skill://typescript-skills/typescript-boundaries/rules/raw-input-to-internal-model.md` |
