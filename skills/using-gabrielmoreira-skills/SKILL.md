@@ -28,6 +28,7 @@ description: >-
 
 - **Requests arrive before the previous one closes.** That is how I work, not a lapse to apologise for. Classify the new one and carry on.
 - **Two disciplines are therefore not optional here.** Bounding a probe before it runs long, and keeping what settled so a boundary costs less. `bound-the-unknown` and `keep-the-thread-across-boundaries` own them.
+- **A fact I give about the project is written down before the task, the first time I say it.** A test login, how an environment behaves, which tool we use. One line in the project's own instruction file, because that is what the next session reads. Tell me the line and the file, so I can keep it out of the change. A fact I repeat is one a session already lost. An order for this task only is not a fact, and of a production secret you write where it is kept, never its value.
 - **Prefer optimising what exists to adding something new.** A second way to do something already done here is the expensive case.
 
 ## Routing the work
