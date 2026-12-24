@@ -60,8 +60,8 @@ description: >-
 
 ## Say which state you are in
 
-**You MUST report it every time.** Each state licenses only what it names, and acting from a state you
-have not established is how work that existed nowhere else stops existing.
+**You MUST know it before each move, and report it when it changes, in plain words.** Each state licenses only what it names, and acting from a state you
+have not established is how work that existed nowhere else stops existing. The codes are for this page. The reader has never seen them, so write "your changes are saved on a branch", not `git/SECURED`.
 
 | State | Means | Licenses |
 | --- | --- | --- |

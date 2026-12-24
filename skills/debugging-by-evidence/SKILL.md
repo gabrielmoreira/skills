@@ -63,7 +63,7 @@ Scan every row for the current symptom or evidence. Open all matching rules, sta
 - **Do not assert more than was tested.** A conditional handling defect can justify a scoped repair without establishing what triggered a past incident.
 
 ## Say what the evidence permits
-**Report state when it changes**, with the established claim and remaining gap.
+**Report the state when it changes, in plain words**, with the established claim and remaining gap. The codes are for this page. The reader has never seen them, so write "the test fails for the reported reason", not `debug/RED`.
 
 | State | Means | Licenses |
 | --- | --- | --- |
@@ -106,7 +106,7 @@ Proof        the failing contract check before and after, relevant adjacent chec
 ```
 
 - **Report what you observed, not what you avoided.**
-- **Never open with "fixed".** The reader needs the chain first. A fix stated before its cause reads as a guess that happened to work, and sometimes it is one.
+- **Never open with a bare "fixed".** Open with the cause and the change in one sentence, then the chain that proves it. A fix stated without its cause reads as a guess that happened to work, and sometimes it is one.
 
 ## Do not skip this when
 - **The cause seems obvious.** That is the anchor this skill exists to break.

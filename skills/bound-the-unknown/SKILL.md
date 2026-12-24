@@ -32,7 +32,7 @@ description: >-
 
 ## Where you are
 
-**You MUST say the state before each probe.** The phases already exist in the sections below; naming the one you are in is what stops a budget sliding, because the slide is silent and the announcement is not.
+**Know the state before each probe, and report it when it changes, in plain words.** The phases already exist in the sections below; naming the one you are in is what stops a budget sliding, because the slide is silent and the announcement is not. The codes are for this page. The reader has never seen them, so write "two of three probes used", not `probe/WITHIN BUDGET`.
 
 | State | Means | Licenses |
 | --- | --- | --- |

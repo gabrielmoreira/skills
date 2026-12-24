@@ -38,7 +38,7 @@ description: >-
 
 ## Say which state you are in
 
-**You MUST report it every time.** Each state licenses only what it names.
+**You MUST know it before each step, and report it when it changes, in plain words.** Each state licenses only what it names. The codes are for this page. The reader has never seen them, so write "the install works again", not `blocker/CLEARED`.
 
 | State | Means | Licenses |
 | --- | --- | --- |

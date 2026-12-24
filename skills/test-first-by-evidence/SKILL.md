@@ -66,7 +66,7 @@ Scan every row against the change. Open only the matching rules; if both test pl
 
 ## Say which phase you are in
 
-**You MUST report it every time.** Each phase licenses only what it names.
+**You MUST know it before each step, and report it when it changes, in plain words.** Each phase licenses only what it names. The codes are for this page. The reader has never seen them, so write "the new test failed as expected", not `tdd/RED`.
 
 | Phase | Means | Licenses |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ Scan every row against the change. Open only the matching rules; if both test pl
 
 ## When a lighter path is right
 
-**There are tests and tests, and two things let you leave one out.** Name which one holds, in one line, as `tdd/WAIVED`.
+**There are tests and tests, and two things let you leave one out.** Name which one holds, in one line.
 
 - **The user asked for it.** No test, or the test later, said explicitly and about this work. Do it without arguing and without adding one anyway. Say which behaviour is left unprotected. For a bug, name the regression test that is owed and the input it needs.
 - **A test here could not catch a mistake.** Wording, a comment, formatting, a rename the tools check, a value the test could only repeat, a move an existing test already covers. To decide, ask what a later change could break here without anyone noticing. If something, write the test, at the fastest seam that sees it. If nothing, a test is upkeep that protects nothing, and leaving it out is the better decision. Run the check that does see the change, and say which.
