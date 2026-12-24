@@ -60,6 +60,7 @@ Scan every row for the current symptom or evidence. Open all matching rules, sta
 
 - **Use the cheapest adequate evidence**, not the cheapest check regardless of what it proves.
 - **Keep independent fronts bounded.** Source analysis, a handling test and environment observation need not wait for each other when their inputs are available. Do not mix overlapping experimental edits.
+- **When a repair starts accepting a new form of input, decide what an unreadable value does, and run one through it.** A loud failure that names the value is part of the repair. A silent `NaN`, zero or skipped row is the next incident.
 - **Do not assert more than was tested.** A conditional handling defect can justify a scoped repair without establishing what triggered a past incident.
 
 ## Say what the evidence permits
