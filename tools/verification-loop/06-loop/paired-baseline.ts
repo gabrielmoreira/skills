@@ -707,14 +707,14 @@ function errorSample(id: string, item: PlanItem, arm: Arm, failures: Failure[]):
 
 /** The default runner: a real hermetic OMP call. */
 const ompRunner =
-  (profile: Profile | null, spawnImpl?: RunOptions["spawnImpl"]): Runner =>
+  (profile: Profile, spawnImpl?: RunOptions["spawnImpl"]): Runner =>
   async (request) => {
     const result = await ompRun({
       prompt: request.prompt,
       model: request.model,
       systemPrompt: request.systemPrompt,
       cwd: request.cwd,
-      profile: profile?.name,
+      profile,
       thinking: request.thinking,
       maxTimeSec: request.maxTimeSec,
       spawnImpl,
@@ -785,7 +785,8 @@ async function evaluateArm(
     root,
     workspaceRoot: options.workspaceRoot ?? (await scratchDir(`vloop-ws-${armName}`)),
     artifactsDir: options.artifactsDir ?? null,
-    runner: deps.runner ?? ompRunner(profile, deps.spawnImpl),
+    // The profile is null only when a runner was injected.
+    runner: deps.runner ?? ompRunner(profile!, deps.spawnImpl),
     sleep: deps.sleep,
     judge: deps.judge ?? judgeScenarioSample,
     now,
@@ -804,7 +805,7 @@ async function evaluateArm(
   try {
     preflight ??= await preflightOmpModel(model, {
       ...deps.preflight,
-      profile: profile?.name,
+      profile: profile ?? undefined,
       spawnImpl: deps.spawnImpl,
     });
     // Sample-major order: every task's first sample, then every task's second.

@@ -158,8 +158,12 @@ by reading config.
   model it did not use.
 - **The installed copy.** Skills load from the working tree, so a run measures
   what was just edited.
-- **Not stopped yet: the filesystem.** Samples are not sandboxed. An agent can
-  read outside its workspace, including installed skills, and some have.
+- **The home folder and the environment.** Samples opened `~` and could run
+  `env`. Each run now gets a scratch home with one provider's login, and a short
+  list of variables instead of the parent's.
+- **Not stopped yet: absolute paths.** Samples are not sandboxed. An agent that
+  names a path outside its workspace can still read it, including installed
+  skills, and some have.
 
 **Prove isolation from evidence, not from config.** The decisive check was a rule
 that existed in the repository and not in the installed copy: the recording cited

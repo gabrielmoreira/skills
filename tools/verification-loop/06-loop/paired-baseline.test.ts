@@ -14,6 +14,7 @@ import {
 } from "./paired-baseline.ts";
 import {
   buildOmpProfile,
+  removeOmpProfile,
   renderResult,
   type Conclusion,
   type Run,
@@ -550,6 +551,7 @@ test("control profile characterization excludes skills while preserving executio
     name: "vloop-candidate",
     skillDirectories: [candidate.dir!],
   });
+  t.after(() => Promise.all([baselineProfile, candidateProfile].map(removeOmpProfile)));
   const runtime = globalThis as typeof globalThis & {
     Bun: { YAML: { parse(text: string): unknown } };
   };

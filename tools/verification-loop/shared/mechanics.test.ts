@@ -5,7 +5,15 @@ import { join } from "node:path";
 import test from "node:test";
 import { assembleState, checkBudget, jev, measureState, STATE_CHAR_BUDGET } from "./jev.ts";
 import { loadMetrics, recordRun } from "./metrics.ts";
-import { conclusionState, ompRun, preflightOmpModel, removeDir, resolveOmpModel } from "./omp.ts";
+import {
+  buildOmpProfile,
+  conclusionState,
+  ompRun,
+  preflightOmpModel,
+  removeDir,
+  removeOmpProfile,
+  resolveOmpModel,
+} from "./omp.ts";
 import { INSTRUMENTS } from "./registry.ts";
 import { RETRY_BUDGET, unexpected, withRetry } from "./retry.ts";
 import { selectTargets } from "./targets.ts";
@@ -445,7 +453,6 @@ test("concluded OMP readiness records the configured host and latency", async (t
   );
   const result = await preflightOmpModel("local/family/model", {
     modelsPath,
-    profile: "vloop-test-run",
     runner: async () => ({
       conclusion: { status: "concluded", stopReason: "stop", finalText: "ready" },
     }),
@@ -516,6 +523,7 @@ test("ompRun records stream-line arrival rather than the later process close", a
     prompt: "unused",
     model: "test/model",
     cwd: process.cwd(),
+    profile: fakeProfile,
     spawnImpl: spawnScript,
   });
   assert.equal(result.conclusion.status, "concluded");
@@ -531,22 +539,22 @@ test("ompRun records stream-line arrival rather than the later process close", a
   );
 });
 
-test("ompRun keeps the judge's key out of the agent's environment", async (t) => {
+test("ompRun gives the agent a scratch home and only the listed variables", async (t) => {
   const { spawn } = await import("node:child_process");
-  const saved = { key: process.env.OPENROUTER_API_KEY, model: process.env.VLOOP_JUDGE_MODEL };
-  process.env.OPENROUTER_API_KEY = "judge-only-fixture";
-  process.env.VLOOP_JUDGE_MODEL = "judge-only-model";
+  const planted = {
+    OPENROUTER_API_KEY: "fixture-judge",
+    VLOOP_JUDGE_MODEL: "fixture-judge-model",
+    VLOOP_FIXTURE_UNLISTED_KEY: "fixture-unlisted",
+    VLOOP_FIXTURE_PROVIDER_KEY: "fixture-provider",
+  };
+  const saved = Object.keys(planted).map((name) => [name, process.env[name]] as const);
+  Object.assign(process.env, planted);
   t.after(() => {
-    for (const [name, value] of [
-      ["OPENROUTER_API_KEY", saved.key],
-      ["VLOOP_JUDGE_MODEL", saved.model],
-    ] as const) {
+    for (const [name, value] of saved) {
       if (value === undefined) delete process.env[name];
       else process.env[name] = value;
     }
   });
-  // The agent can run `env`; whatever it sees reaches the generator's provider.
-  let seen: NodeJS.ProcessEnv | undefined;
   const terminal = JSON.stringify({
     isTerminal: true,
     message: { stopReason: "stop", content: [{ type: "text", text: "done" }] },
@@ -570,6 +578,44 @@ test("ompRun keeps the judge's key out of the agent's environment", async (t) =>
     process.env.PATH ?? process.env.Path,
     "the agent still needs its PATH",
   );
+  const withKey = await environmentWith("VLOOP_FIXTURE_PROVIDER_KEY");
+  assert.equal(withKey.VLOOP_FIXTURE_PROVIDER_KEY, "fixture-provider");
+  assert.equal(withKey.VLOOP_FIXTURE_UNLISTED_KEY, undefined);
+});
+
+test("a profile holds the login of its own provider and nothing else", async (t) => {
+  const user = await mkdtemp(join(tmpdir(), "vloop-user-home-"));
+  t.after(() => rm(user, { recursive: true, force: true }));
+  const agent = join(user, ".omp", "agent");
+  await mkdir(agent, { recursive: true });
+  const { DatabaseSync } = await import("node:sqlite");
+  const db = new DatabaseSync(join(agent, "agent.db"));
+  db.exec(`CREATE TABLE auth_credentials (provider TEXT, data TEXT);
+    CREATE TABLE threads (body TEXT);
+    INSERT INTO auth_credentials VALUES ('mine', 'login-mine'), ('other', 'login-other');
+    INSERT INTO threads VALUES ('history-text');`);
+  db.close();
+  await writeFile(
+    join(agent, "models.yml"),
+    "providers:\n  mine:\n    baseUrl: http://host.test/v1\n    apiKey: literal-mine\n  other:\n    apiKey: literal-other\n",
+  );
+  await writeFile(join(user, ".omp", "auth-broker.token"), "broker-token");
+
+  const profile = await buildOmpProfile({ model: "mine/model", home: user });
+  t.after(() => rm(profile.home, { recursive: true, force: true }));
+  assert.ok(!profile.dir.startsWith(user), "the agent's home is not the user's");
+  const files = (await readdir(profile.home, { recursive: true, withFileTypes: true })).filter(
+    (entry) => entry.isFile(),
+  );
+  const bytes = (
+    await Promise.all(files.map((file) => readFile(join(file.parentPath, file.name), "latin1")))
+  ).join("\n");
+  for (const kept of ["login-mine", "literal-mine"]) assert.ok(bytes.includes(kept), kept);
+  for (const dropped of ["login-other", "literal-other", "history-text", "broker-token"])
+    assert.ok(!bytes.includes(dropped), dropped);
+
+  await removeOmpProfile(profile);
+  await assert.rejects(access(profile.home), "the login copy must not outlive the run");
 });
 
 test("ompRun appends system-prompt text only when it is given", async () => {
@@ -584,6 +630,7 @@ test("ompRun appends system-prompt text only when it is given", async () => {
       prompt: "unused",
       model: "test/model",
       cwd: process.cwd(),
+      profile: fakeProfile,
       systemPrompt,
       spawnImpl: ((_command: string, args: string[]) => {
         seen = args;

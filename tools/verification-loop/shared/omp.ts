@@ -15,6 +15,7 @@ import { randomUUID } from "node:crypto";
 import { chmod, copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { promisify } from "node:util";
 import { OmpModels, type ModelPreflight } from "./contracts.ts";
 
@@ -132,9 +133,10 @@ function modelError(code: string, message: string, models?: string[]): Error {
 
 export type PreflightDeps = {
   modelsPath?: string;
-  profile?: string;
+  profile?: RunOptions["profile"];
   spawnImpl?: RunOptions["spawnImpl"];
-  runner?: (options: RunOptions) => Promise<Pick<RunResult, "conclusion">>;
+  /** Replaces the OMP call; no login is copied for it. */
+  runner?: (options: Omit<RunOptions, "profile">) => Promise<Pick<RunResult, "conclusion">>;
 };
 
 /** Read only the selected provider's baseUrl for optional host attribution. */
@@ -214,18 +216,20 @@ export async function preflightOmpModel(
   const cwd = await scratchDir("vloop-readiness");
   let ownProfile: Profile | null = null;
   try {
-    if (!deps.profile && !deps.runner)
-      ownProfile = await buildOmpProfile({ model, thinking: "off" });
-    const started = Date.now();
-    const result = await (deps.runner ?? ompRun)({
+    const request = {
       model,
-      profile: deps.profile ?? ownProfile?.name,
       prompt: "Reply with the single word: ready",
       thinking: "off",
       maxTimeSec: 120,
       cwd,
       spawnImpl: deps.spawnImpl,
-    });
+    };
+    if (!deps.profile && !deps.runner)
+      ownProfile = await buildOmpProfile({ model, thinking: "off" });
+    const started = Date.now();
+    const result = deps.runner
+      ? await deps.runner(request)
+      : await ompRun({ ...request, profile: (deps.profile ?? ownProfile)! });
     const conclusion = result.conclusion;
     if (conclusion.status !== "concluded") {
       throw modelError(
@@ -249,15 +253,99 @@ export async function preflightOmpModel(
 export type ProfileOptions = {
   /** Exact model selector; every executable role is pinned to it. */
   model: string;
-  /** Profile directory name under ~/.omp/profiles. */
+  /** Profile directory name inside the scratch home. */
   name?: string;
   thinking?: "off" | "auto" | "low" | "medium" | "high";
   /** Skill directories the run may load; empty means the control arm. */
   skillDirectories?: string[];
+  /** The home the login is read from; never the home the agent gets. */
   home?: string;
 };
 
-export type Profile = { name: string; dir: string; config: string };
+export type Profile = {
+  name: string;
+  dir: string;
+  config: string;
+  /** Scratch home of the agent, removed with the profile. */
+  home: string;
+  /** The one variable the model's provider reads its key from, when it names one. */
+  keyVariable: string | null;
+};
+
+/** Tables OMP needs to read a login. Everything else in agent.db is the user's own history. */
+const LOGIN_TABLES = new Set([
+  "auth_credentials",
+  "auth_schema_version",
+  "auth_change_revision",
+  "schema_version",
+  "meta",
+]);
+
+const quoted = (text: string, mark: "'" | '"'): string =>
+  mark + text.replaceAll(mark, mark + mark) + mark;
+
+/**
+ * Copy agent.db with one provider's login and nothing else from it.
+ *
+ * Bun keeps a file open after `close` while a prepared statement on it lives,
+ * so the user's file only sees `exec` and the copy is detached before closing.
+ */
+function copyLogin(source: string, destination: string, provider: string): void {
+  const from = new DatabaseSync(source, { readOnly: true });
+  try {
+    from.exec(`VACUUM INTO ${quoted(destination, "'")}`);
+  } finally {
+    from.close();
+  }
+  const db = new DatabaseSync(":memory:", { enableForeignKeyConstraints: false });
+  try {
+    db.exec(`ATTACH ${quoted(destination, "'")} AS copy`);
+    // Deleted rows must not stay readable in the file's free pages.
+    db.exec("PRAGMA copy.secure_delete = ON");
+    const tables = db
+      .prepare(
+        "SELECT name FROM copy.sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
+      )
+      .all()
+      .map((row) => String(row.name));
+    for (const table of tables) {
+      if (!LOGIN_TABLES.has(table)) db.exec(`DELETE FROM copy.${quoted(table, '"')}`);
+    }
+    if (tables.includes("auth_credentials"))
+      db.exec(`DELETE FROM copy.auth_credentials WHERE provider <> ${quoted(provider, "'")}`);
+    db.exec("VACUUM copy");
+    db.exec("DETACH copy");
+  } finally {
+    db.close();
+  }
+}
+
+/** The user's models.yml cut to one provider, because the others carry their own keys. */
+async function providerConfig(
+  source: string,
+  provider: string,
+): Promise<{ text: string; keyVariable: string | null } | null> {
+  let text: string;
+  try {
+    text = await readFile(source, "utf8");
+  } catch (cause) {
+    if ((cause as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw cause;
+  }
+  const { YAML } = (
+    globalThis as typeof globalThis & {
+      Bun: { YAML: { parse(text: string): unknown; stringify(value: unknown): string } };
+    }
+  ).Bun;
+  const parsed = YAML.parse(text) as { providers?: Record<string, { apiKey?: unknown }> } | null;
+  const own = parsed?.providers?.[provider];
+  if (!own) return null;
+  const key = own.apiKey;
+  return {
+    text: YAML.stringify({ providers: { [provider]: own } }),
+    keyVariable: typeof key === "string" && process.env[key] !== undefined ? key : null,
+  };
+}
 
 const ROLES = [
   "default",
@@ -272,25 +360,27 @@ const ROLES = [
 ];
 
 /**
- * Build the hermetic profile a run executes under.
+ * Build the hermetic profile a run executes under, inside a scratch home.
  *
  * Every executable role is pinned to the one model, fallback is off, and every
  * other skill source is silenced. Without this the user's own AGENTS.md is
  * loaded and its routing table already names these skills, so the run measures
  * the instructions rather than the skill.
+ *
+ * The home is scratch because samples do open `~`: it holds the login of the
+ * provider under test and nothing else the user owns.
  */
 export async function buildOmpProfile(options: ProfileOptions): Promise<Profile> {
-  const home = join(options.home ?? homedir(), ".omp");
-  const profiles = join(home, "profiles");
-  await mkdir(profiles, { recursive: true });
   const name = options.name ?? `vloop-${randomUUID()}`;
   if (!/^vloop-[a-z0-9_-]{1,57}$/.test(name)) {
     throw new Error(
       "generated profile names must start with vloop- and use lowercase letters, digits, underscores or hyphens",
     );
   }
-  const dir = join(profiles, name);
-  await mkdir(dir);
+  const source = join(options.home ?? homedir(), ".omp", "agent");
+  const provider = options.model.slice(0, options.model.indexOf("/"));
+  const home = await scratchDir("vloop-home");
+  const dir = join(home, ".omp", "profiles", name);
   const skills = options.skillDirectories ?? [];
   const config = [
     "# generated by vloop; OMP generates, Jev judges",
@@ -340,27 +430,22 @@ export async function buildOmpProfile(options: ProfileOptions): Promise<Profile>
     "",
   ].join("\n");
   try {
-    await mkdir(join(dir, "agent"));
-    for (const relative of [
-      "agent/agent.db",
-      "agent/models.yml",
-      "agent/models.db",
-      "auth-broker.token",
-      "auth-gateway.token",
-    ]) {
-      try {
-        const destination = join(dir, relative);
-        await copyFile(join(home, relative), destination);
-        await chmod(destination, 0o600);
-      } catch (cause) {
-        if ((cause as NodeJS.ErrnoException).code !== "ENOENT" || relative === "agent/agent.db")
-          throw cause;
-      }
+    const agent = join(dir, "agent");
+    await mkdir(agent, { recursive: true });
+    await mkdir(join(home, "tmp"));
+    copyLogin(join(source, "agent.db"), join(agent, "agent.db"), provider);
+    await chmod(join(agent, "agent.db"), 0o600);
+    const models = await providerConfig(join(source, "models.yml"), provider);
+    if (models) await writeFile(join(agent, "models.yml"), models.text, { mode: 0o600 });
+    try {
+      await copyFile(join(source, "models.db"), join(agent, "models.db"));
+    } catch (cause) {
+      if ((cause as NodeJS.ErrnoException).code !== "ENOENT") throw cause;
     }
-    await writeFile(join(dir, "agent", "config.yml"), config, { mode: 0o600 });
-    return { name, dir, config };
+    await writeFile(join(agent, "config.yml"), config, { mode: 0o600 });
+    return { name, dir, config, home, keyVariable: models?.keyVariable ?? null };
   } catch (cause) {
-    await rm(dir, { recursive: true, force: true });
+    await removeDir(home);
     throw cause;
   }
 }
@@ -382,7 +467,8 @@ export type RunOptions = {
   prompt: string;
   model: string;
   cwd: string;
-  profile?: string;
+  /** The scratch home and login the agent runs under. */
+  profile: Pick<Profile, "name" | "home" | "keyVariable">;
   configOverlay?: string;
   thinking?: string;
   /** Seconds the agent may take. The harness deadline is derived from it. */
@@ -400,16 +486,49 @@ export type RunResult = {
   lastProgressAt: string | null;
 };
 
+/** What a program needs to start. None of these names a key or a user setting. */
+const INHERITED = new Set([
+  "PATH",
+  "PATHEXT",
+  "SYSTEMROOT",
+  "WINDIR",
+  "SYSTEMDRIVE",
+  "COMSPEC",
+  "PROGRAMFILES",
+  "PROGRAMFILES(X86)",
+  "PROGRAMDATA",
+  "NUMBER_OF_PROCESSORS",
+  "PROCESSOR_ARCHITECTURE",
+  "OS",
+  "LANG",
+  "LC_ALL",
+  "TZ",
+]);
+
 /**
- * The agent's environment: the parent's, without what only the judge needs.
+ * The agent's environment: a short list of what it needs, never the parent's.
  *
  * An agent under test can run `env`, and its tool output goes to the
- * generator's provider. The judge's key has no business there.
+ * generator's provider, so a variable nobody listed must be absent. This is not
+ * a sandbox: an absolute path outside the scratch home is still readable.
  */
-function agentEnvironment(): NodeJS.ProcessEnv {
-  const env = { ...process.env };
-  for (const name of Object.keys(env)) {
-    if (name === "OPENROUTER_API_KEY" || name.startsWith("VLOOP_JUDGE_")) delete env[name];
+function agentEnvironment({ home, keyVariable }: RunOptions["profile"]): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = {};
+  for (const [name, value] of Object.entries(process.env)) {
+    if (INHERITED.has(name.toUpperCase()) || name === keyVariable) env[name] = value;
+  }
+  const tmp = join(home, "tmp");
+  Object.assign(env, { HOME: home, TMPDIR: tmp });
+  if (process.platform === "win32") {
+    Object.assign(env, {
+      USERPROFILE: home,
+      HOMEDRIVE: home.slice(0, 2),
+      HOMEPATH: home.slice(2),
+      APPDATA: join(home, "AppData", "Roaming"),
+      LOCALAPPDATA: join(home, "AppData", "Local"),
+      TEMP: tmp,
+      TMP: tmp,
+    });
   }
   return env;
 }
@@ -440,8 +559,9 @@ export async function ompRun(options: RunOptions): Promise<RunResult> {
     String(maxTimeSec),
     "--no-session",
     "--no-extensions",
+    "--profile",
+    options.profile.name,
   ];
-  if (options.profile) args.push("--profile", options.profile);
   if (options.configOverlay) args.push("--config", options.configOverlay);
   if (!options.rules) args.push("--no-rules");
   if (options.systemPrompt) args.push("--append-system-prompt", options.systemPrompt);
@@ -449,7 +569,7 @@ export async function ompRun(options: RunOptions): Promise<RunResult> {
   const { promise, resolve, reject } = Promise.withResolvers<RunResult>();
   const child = spawnImpl("omp", args, {
     stdio: ["ignore", "pipe", "pipe"],
-    env: agentEnvironment(),
+    env: agentEnvironment(options.profile),
   });
   let stream = "";
   let lastProgressAt: string | null = null;
@@ -530,9 +650,9 @@ export async function removeDir(dir: string, deps: RemoveDeps = {}): Promise<voi
   }
 }
 
-/** Remove a generated profile. Leaving them behind is how ~/.omp fills up. */
+/** Remove a generated profile with its scratch home, which holds a copy of a login. */
 export async function removeOmpProfile(profile: Profile): Promise<void> {
-  await removeDir(profile.dir);
+  await removeDir(profile.home);
 }
 
 /** A scratch directory for one arm's materialized skills or workspace. */
