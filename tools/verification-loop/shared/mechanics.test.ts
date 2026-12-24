@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -22,6 +22,13 @@ import { errorResponse, fakeFetch, okJson } from "./testing.ts";
 
 const terminal = (stopReason: string, content: { type: string; text: string }[] = []): string =>
   JSON.stringify({ isTerminal: true, message: { stopReason, content } });
+
+/** What ompRun needs from a profile when the spawned program is a fake. */
+const fakeProfile = {
+  name: "vloop-fake",
+  home: join(tmpdir(), "vloop-fake-home"),
+  keyVariable: null,
+};
 
 const errno = (code: string): Error => Object.assign(new Error(code), { code });
 
@@ -559,20 +566,32 @@ test("ompRun gives the agent a scratch home and only the listed variables", asyn
     isTerminal: true,
     message: { stopReason: "stop", content: [{ type: "text", text: "done" }] },
   });
-  await ompRun({
-    prompt: "unused",
-    model: "test/model",
-    cwd: process.cwd(),
-    spawnImpl: ((_command: string, _args: string[], options: { env?: NodeJS.ProcessEnv }) => {
-      seen = options.env;
-      return spawn(process.execPath, ["-e", `process.stdout.write(${JSON.stringify(terminal)})`], {
-        stdio: ["pipe", "pipe", "pipe"],
-      });
-    }) as never,
-  });
-  assert.ok(seen, "the agent must get an explicit environment, not the parent's");
-  assert.equal(seen.OPENROUTER_API_KEY, undefined);
-  assert.equal(seen.VLOOP_JUDGE_MODEL, undefined);
+  // The agent can run `env`; whatever it sees reaches the generator's provider.
+  const environmentWith = async (keyVariable: string | null): Promise<NodeJS.ProcessEnv> => {
+    let seen: NodeJS.ProcessEnv | undefined;
+    await ompRun({
+      prompt: "unused",
+      model: "test/model",
+      cwd: process.cwd(),
+      profile: { ...fakeProfile, keyVariable },
+      spawnImpl: ((_command: string, _args: string[], options: { env?: NodeJS.ProcessEnv }) => {
+        seen = options.env;
+        return spawn(
+          process.execPath,
+          ["-e", `process.stdout.write(${JSON.stringify(terminal)})`],
+          {
+            stdio: ["pipe", "pipe", "pipe"],
+          },
+        );
+      }) as never,
+    });
+    assert.ok(seen, "the agent must get an explicit environment, not the parent's");
+    return seen;
+  };
+  const seen = await environmentWith(null);
+  for (const name of Object.keys(planted)) assert.equal(seen[name], undefined, name);
+  assert.equal(seen.HOME, fakeProfile.home);
+  if (process.platform === "win32") assert.equal(seen.USERPROFILE, fakeProfile.home);
   assert.equal(
     seen.PATH ?? seen.Path,
     process.env.PATH ?? process.env.Path,
