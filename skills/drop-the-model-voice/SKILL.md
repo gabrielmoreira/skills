@@ -133,7 +133,7 @@ fake option     a tempting approach would be / one might be tempted to
 
 - **Match the team's existing format** where one exists. This table is the fallback.
 - **A status update reports the period, not the backlog.** What shipped, what is next, what is blocking.
-- **Put the links in.** A message that names a document without pointing at it makes every reader search.
+- **Send the short version of a document first**, with the links in. The point and its value, in the order a reader needs them. Tables, IDs, sources and rejected options go to an appendix or a link. A how-to starts with the default path; the exceptions come after it.
 
 ## What one tell proves
 
