@@ -144,7 +144,8 @@ composition root -> route -> use case -> focused subtask -> connector
 ## 10. Communicate progressively
 
 - **Present the useful answer or decision first**, then the supporting detail, then the risk.
-- **For full response-style guidance, use `skill://progressive-reading`.**
+- **Say the reason, never the section number.** The reader has never seen this page, so `§8` tells them nothing.
+- **For full response-style guidance, use `progressive-reading`.**
 
 ## The test every section above has to pass
 
