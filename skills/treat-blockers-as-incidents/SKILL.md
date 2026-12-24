@@ -52,7 +52,7 @@ description: >-
 - **Number the blockers, and give each its own state.** One status for the whole setup hides how many there were and which one still stands.
 - **`blocker/CLEARED` requires the original command to run**, not a substitute you found instead.
 - **A successful retry alone does not prove an intermittent defect is repaired.** If the original operation cannot be exercised, report that remaining blocker even when a narrower handling repair is demonstrated.
-- **Use independent layers where helpful.** Source analysis or an isolated handling test need not wait for capture of a transient. [Runnable Signal](../debugging-by-evidence/rules/runnable-signal.md) owns experiment selection; this skill retains the scope and authority limits.
+- **Use independent layers where helpful.** Source analysis or an isolated handling test need not wait for capture of a transient. `debugging-by-evidence` owns experiment selection; this skill retains the scope and authority limits.
 
 ## Which rules to read
 

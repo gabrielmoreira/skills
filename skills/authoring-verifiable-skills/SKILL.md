@@ -82,6 +82,8 @@ description: >-
 
 ## Prove it before you believe it
 
+From a checkout of this collection; an installed copy of the skill does not carry the tool:
+
 ```bash
 bun tools/verification-loop/vloop.ts lint skill:<name>
 bun tools/verification-loop/vloop.ts verify skill:<name>

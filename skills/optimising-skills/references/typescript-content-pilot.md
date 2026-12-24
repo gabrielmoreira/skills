@@ -212,8 +212,8 @@ remain historical and must not be compared directly with scores under the repair
 ## Reproduction and retained evidence
 
 Use an isolated checkout of `fd518b7` for the original rubrics and harness. Define rule selectors
-R1 to R3 from the paths above. The [harness README](../../../tools/verification-loop/README.md)
-owns command syntax. Compare none vs baseline for utility, then baseline vs the exact three
+R1 to R3 from the paths above. The harness README in that checkout,
+`tools/verification-loop/README.md`, owns command syntax. Compare none vs baseline for utility, then baseline vs the exact three
 sentence deletions for reduction, with `--partition development` and `confirmation`,
 `--preload target --thinking off --samples 8 --concurrency 4 --timeout 600` and the pinned model.
 Do not use today's repaired rubrics to pretend to reproduce the original scores.

@@ -42,6 +42,8 @@ references: [recognized sources]
 
 ## Before promoting
 
+Run these from a checkout of this collection:
+
 ```bash
 bun tools/verification-loop/vloop.ts lint skill:typescript-skills
 bun tools/verification-loop/vloop.ts verify skill:typescript-skills
