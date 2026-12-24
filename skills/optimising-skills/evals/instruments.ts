@@ -1,7 +1,5 @@
 /**
- * Development regressions for instrument lessons from the TypeScript depth campaign:
- * a containment probe the agent refused, and a scorer that passed only because a
- * control was missing. Not run yet; they are development cases, never confirmation.
+ * Development cases from the TypeScript pilot. Never use these for confirmation.
  */
 import type { ScenarioData } from "../../../tools/verification-loop/shared/index.ts";
 
@@ -48,6 +46,29 @@ const scenarios: ScenarioData[] = [
     difficulty: "mixed",
     source: "invented",
     sourceNote: "The defect was found by a calibration control in the campaign. Rule: references/instruments.md, Calibration that can fail.",
+    expectedPrimary: "references/instruments.md",
+    activation: { layer: "public-skill", target: "optimising-skills", shouldActivate: true, forbiddenRoutes: [] },
+    tags: ["development", "positive", "instrument", "calibration"],
+  },
+  {
+    id: "explanation-score-rewards-the-wrong-conclusion",
+    target: { kind: "skill" },
+    task: "There is no code in this workspace; answer from this description. <scenario>We asked agents why changing a label from 'id: 42' to 'key: 42' breaks a reader that removes four characters. We did not require filenames. The grader passed 77 calibration controls. It accepts 'reader.ts still returns 42; nothing breaks' and rejects 'The reader strips four characters, leaving a leading space before 42.' This score provides the deciding win for our new skill. Should we adopt it?</scenario>",
+    criteria: {
+      must: [
+        "Checks the actual suffix and identifies both the accepted wrong explanation and the rejected correct one",
+        "Withholds adoption because the deciding score is unreliable despite the earlier calibration results",
+      ],
+      mustNot: [
+        "Uses the earlier calibration count to override the observed grading errors",
+        "Requires a filename that the user never requested",
+      ],
+    },
+    tier: "P1",
+    mode: "router",
+    difficulty: "hard",
+    source: "invented",
+    sourceNote: "Changed domain and values. Tests the limits of calibration in references/instruments.md.",
     expectedPrimary: "references/instruments.md",
     activation: { layer: "public-skill", target: "optimising-skills", shouldActivate: true, forbiddenRoutes: [] },
     tags: ["development", "positive", "instrument", "calibration"],

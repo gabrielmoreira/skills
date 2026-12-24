@@ -65,6 +65,40 @@ crediting a skill for their effects. Raising effort can be a valid alternative t
 longer prompt; compare quality and total cost rather than matching effort labels
 across providers.
 
+## Find the work worth doing
+
+For a collection, follow a concrete task from the entry through the rules it
+needs to the result its tests accept. Start with a costly mistake, a repeated
+detour or a serious risk, not the longest file. In a full review, mark what was
+inspected and what remains unchecked. Group findings that share a cause. For
+each proposed change, show the task, the unnecessary step or wrong decision,
+and what must still work. Prefer a fix at the source over another global rule.
+
+| What to inspect | What would change the decision |
+| --- | --- |
+| Entry and rules | Can the agent recognise the situation and find the instruction **before** acting? Try a nearby case where that instruction would be wrong. |
+| Tests | Would a plausible wrong result pass, or a different correct solution fail? Challenge the check with both before tuning prose to its score. |
+| Tools and required steps | What did each extra call establish, change or protect? Reuse a still-valid result until its inputs change or it expires. Preserve independent checks and required approvals. |
+
+For example, an agent opens every reference to answer a question about one
+option. If the entry instructs it to read everything, replace that instruction
+with a cue for the relevant reference and check a task that needs two. If the
+host injects every file before the agent acts, the same edit cannot save that
+input. If only a directory listing was observed, first establish what was loaded.
+
+Compare the proposed change with doing nothing and with the cheapest safe
+alternative. A long reference nobody loads costs no input on that task.
+An extra check on every task might prevent hours of rework on a few. Ask how
+often the check runs, which failures it catches and what recovery takes.
+Include the cost of making and maintaining the change. If even the largest
+plausible saving cannot repay it and quality is unchanged, stop.
+
+If failure frequency is unknown, give a break-even point where costs are comparable.
+For example, a one-minute check on 60 jobs costs an hour. It pays for itself
+in staff time if it prevents one hour of manual repair, assuming the check
+occupies a person throughout and has no setup cost. Unattended compute time
+is a different cost. Compare only alternatives that preserve mandatory checks.
+
 ## Choose a mechanism
 
 Start with the smallest coherent change that addresses the established problem:

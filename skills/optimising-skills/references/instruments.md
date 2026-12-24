@@ -24,7 +24,9 @@ reproducibility property, not semantic validity.
 
 ## Instruments that exist
 
-Reach for these before writing a new one. `vloop --help` lists its commands. The
+Reach for these before writing a new one. The `vloop` commands need a checkout of
+this collection, not only the installed skill;
+`bun tools/verification-loop/vloop.ts --help` lists them. The
 session and answer scripts print their usage when run without arguments;
 `coverage-audit.mjs` takes none and runs from the collection root.
 
@@ -83,7 +85,9 @@ misclassified before any model run. A runtime check with one literal input accep
 answer that special-cased that input, and checks shared by every request variant rejected
 a correct explain-only no-op. Vary inputs inside each check and select checks per request
 variant. After the fix the controls separated 12/12, then 65/65 on families written by a
-custodian not given the candidate. Limit: this proves the scorer, not any skill effect.
+custodian not given the candidate. That result covers only those controls. The same
+scorer later accepted a false denial that named a file and rejected a correct
+explanation that named the function. The task required the consequence, not a filename.
 
 Validate the grader's returned criterion IDs, not just its JSON shape. Require one
 label per expected ID; record missing, duplicate and unknown IDs before computing

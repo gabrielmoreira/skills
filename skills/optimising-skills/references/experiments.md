@@ -53,6 +53,18 @@ Superpowers). Before removing such text, register the pressured behaviour it may
 guardrail and run that scenario in both arms. A trigger-only or normal-path check would
 have passed the harmful cut.
 
+**Before moving text, try the task without it in view.** What must the agent
+know to make the next decision? An example may be the only place that specifies
+a failure response. Keep that requirement at the decision point; defer the
+worked example only if the reader can tell when to fetch it. Read both versions
+for lost conditions and exceptions, and follow the links in the delivered
+package. Missing files are a broken candidate, not token savings.
+
+Test a description edit separately from a body edit. For each changed exclusion,
+pair a task it should turn away with a similar one it should accept. If setup
+always opens a router first, observe the subsequent domain choice. A simulated
+choice from a list cannot establish real activation. See [SkillReducer](evidence.md#skillreducer).
+
 Wording that was tuned against observed runs (excuse rows, red flags, phrasing aimed at a
 named rationalisation) changes only with before/after evidence on the behaviour it targets.
 Absence of a current failure is not that evidence: when a no-guidance control is also clean,
@@ -77,21 +89,27 @@ For the next iteration:
 
 1. Compare observations with the registered prediction, including guardrails.
 2. Inspect the actual failure, not only its label. Rule out an invalid task or grader.
-3. Decide whether the next candidate addresses new evidence or merely repeats an unsuccessful edit.
+3. Decide what new evidence justifies another candidate. If a valid failure
+   points to a specific cut, propose restoring just that part. If the remaining
+   benefit no longer matters, keep the original. Without a new explanation,
+   stop rather than trying more paraphrases.
 4. Record what the previous run established and what it did not. Preserve nulls and regressions.
-5. Freeze the next candidate and repeat on development data. Acquire confirmation only after selection.
+5. Freeze the next candidate before testing the failure and its neighbouring
+   cases on development data. Acquire confirmation only after selection.
 
 A past local null requires a new rationale for repeating an identical comparison, but it
 cannot forbid all future uses of a technique on other tasks or models.
 
 ## Decide without manufacturing a win
 
-- **Keep for demonstrated benefit:** the primary outcome meets the stated bar, relevant
-  guardrails hold, and the comparison is valid. State the tested scope.
-- **Keep as an objective repair or explicit preference:** record that reason separately;
-  lack of behavioural lift does not undo a proven semantic correction.
-- **Keep for cost reduction:** demonstrate preserved outcomes against a justified margin,
-  and measure total task cost rather than prompt length alone.
+- **Keep for demonstrated benefit:** the primary outcome meets the stated bar,
+  guardrails hold and the comparison is valid. An extra step may be worth its
+  cost. Show which errors it prevented and who bears the additional work.
+- **Keep as a repair or preference:** state the verified defect or the owner's
+  choice separately. Neither proves a general improvement.
+- **Keep for savings:** compare total work over the same tasks, including failed
+  attempts and correction. Show that required outcomes hold and other losses
+  stay within a justified margin. Fewer tokens alone establish only token savings.
 - **Revise:** a specific observed failure supplies a new hypothesis. Confirmation that
   informs revision is now development evidence.
 - **Revert:** the registered harm occurs or the change does not justify its added burden.

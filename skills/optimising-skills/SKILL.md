@@ -12,30 +12,30 @@ description: >-
 
 # Optimising Skills
 
-**Improve the work the skill helps produce, not its score on its own rules.**
-
-A contradiction can be corrected by reasoning and reproduction. A claim of better
-agent behaviour needs a comparison. Neither a green checker nor following this
-procedure establishes that a skill helped.
+**Would the user get the right result if they followed the answer?**
+Start with a real task, a saved failure or a concrete risk. Check the work
+before its score. Spend more where it prevents a consequential error; cut
+work that changes neither the result nor its safety.
 
 ## Choose the depth the question needs
 
 | What you have | Read |
 | --- | --- |
-| a contradictory rule, misleading example, or suspected cause of failure | [Diagnosis and intervention](references/diagnosis.md) |
-| a score, proposed eval, judge, or scenario whose validity is uncertain; two wordings to screen; a rule skipped under pressure | [Evaluation design](references/evaluation.md) |
-| a justified candidate ready for comparison, ablation, or repeated improvement; a cut of rationale, rebuttals, or tuned wording | [Experiments and decisions](references/experiments.md) |
+| a contradictory rule, misleading example, suspected failure, wasted work or a collection to triage | [Diagnosis and intervention](references/diagnosis.md) |
+| a dubious score, a passing answer with a defect, a proposed test, competing wordings or a rule skipped under pressure | [Evaluation design](references/evaluation.md) |
+| a candidate to compare, or text to cut, move or restore | [Experiments and decisions](references/experiments.md) |
 | a measurement tool, session trace, cost claim, or missing observation | [Instrument contracts](references/instruments.md) |
 | a recommendation attributed to a vendor, paper, or another collection | [Evidence and transfer](references/evidence.md) |
 | a claim that a wording approach has already been disproved | [Historical attempts](references/falsified.md) |
 
-Read the applicable method, not every file by default. The table selects depth;
-it does not make every typo correction run an experiment.
+Open only what can resolve the next decision. A counterexample and the
+corrected rule may be the entire result.
 
 ## Make the current state visible
 
-Say the state when entering or changing a phase, with its evidence and next action.
-These are evidence boundaries, not a requirement to narrate every tool call.
+Know the state before each step. Report it when it changes, in plain words, with its
+evidence and next action. The codes are for this page. The reader has never seen them,
+so write "the failure is confirmed, the cause is not", not `opt/MEASURED`.
 
 | State | What is established | What it permits next |
 | --- | --- | --- |
@@ -51,11 +51,10 @@ a behavioural experiment. A phase name never supplies missing evidence.
 
 ## Begin with a decision, not a metric
 
-State the skill, the concrete problem, the user outcome at risk, and the evidence.
-If the only complaint is a word count or personal preference, do not present it as
-measured harm. A preference can still justify a change when its owner chooses it.
-
-Choose the appropriate path:
+Name the error or wasted work, the outcome to preserve and the cost of changing it.
+For advice, check the recommendation **and** what the user relies on: recompute
+a decisive figure or trace the proposed steps through success and failure.
+If the test accepts a materially wrong answer, fix the test before tuning the skill.
 
 - **Objective repair:** quote the incompatible conditions or reproduce the broken
   example. Repair the source and affected references. Check the same failure no
@@ -67,28 +66,32 @@ Choose the appropriate path:
 - **Fault outside the skill:** retain the evidence and hand the repair to the
   owning layer. A missing dependency, truncated tool response or broken grader is
   not repaired by a stronger MUST.
+- **No worthwhile change yet:** if the problem is speculative or no available
+  check could change the decision, stop. State what would reopen it. Do not
+  invent a harder task to justify a rewrite.
 
 ## The experimental path
 
 **Size it to the claim before step 1.**
 
-- **One behaviour, or a cost change:** a screen, steps 1 to 4 then 6. Run the
-  three to six scenarios the edit targets plus the guardrail scenarios it must
-  not move, four samples an arm, more where one scenario carries the decision. A
-  keep decided here is recorded as screened, not confirmed, and states no effect.
-- **The whole skill, or any effect claim:** better than none, safe to publish, a
-  template for others. All six steps.
-- **Name the budget before the first paid call.** When it is spent on flat
-  results, keep the simpler text. That stop is a cost decision, not evidence that
-  nothing better exists.
+- **One behaviour or cost question:** screen the target and the nearest case
+  that must still work. Add cases for distinct risks. Use steps 1 to 4 then 6.
+  Report observations, not a confirmed effect.
+- **The whole skill or an effect claim:** use all six steps.
+- **Before paying**, give the budget including grading and retries. What result
+  would change the decision? If no feasible result would, use a cheaper check
+  or stop.
 
-1. **Check the observation.** Inspect the task, initial state, actual output and
-   evaluator. Establish that the task is solvable and the failure is real.
+1. **Check the observation.** Inspect the task, starting state and actual output.
+   Verify the failure is real and the grader accepts a valid solution but rejects
+   a plausible wrong one.
 2. **Name competing explanations.** Routing, unavailable content, instruction
    ambiguity, model capability, conflicting rules, harness, environment and judge
    are hypotheses until discriminating evidence supports one.
 3. **Register a candidate.** Freeze the baseline, task families, relevant runtime
    settings, intended benefit, regression limits and decision rule before results.
+   **A restart writes to a new place.** Keep the earlier result, invalid or failed
+   ones too, and say why it does not count. Overwriting it destroys the evidence.
 4. **Compare on development cases.** Change a coherent mechanism, retain failures,
    inspect produced artifacts, and investigate unexpected regressions. More trials
    reduce sampling noise; more distinct tasks test breadth. They are not substitutes.
@@ -105,16 +108,21 @@ or an irreversible consequence is genuinely unresolved.
 
 ## What a useful result includes
 
-- A concrete artifact or observed task outcome, not a declaration of compliance.
-- A comparison with equivalent task inputs and explicit control of other changes.
-- Results by relevant failure category, including refusals and safety constraints.
-- The sample unit, missing/invalid trials, effect and uncertainty, not only a mean.
-- Total task cost where available; unknown billing is unknown, not zero.
-- The reason for the final decision and what observation would justify revisiting it.
+For a repair or a stop, give the evidence, decision and remaining limit.
+For a comparison, show what the user got, what broke and what it cost:
 
-A safe textual correction may stand even if behavioural lift is undetected. A
-cheaper candidate may be useful if the relevant outcomes are preserved under a
-stated non-inferiority margin. Neither is a licence to call an inconclusive score a win.
+- **Correctness first.** Reject a change that breaks a requirement. Report
+  failures by kind, including unsafe actions and unjustified refusals.
+- **Weigh the difference.** What error or rework does the extra step prevent?
+  Compare that benefit with its cost across expected uses. Count retries,
+  reviews and upkeep, not just tokens. Keep unknown costs explicit.
+- **Recommend an action.** A verified gain can justify more work. For comparable
+  quality, prefer less total work. If the test cannot tell the versions apart,
+  keep the baseline unless a verified repair or an explicit preference justifies
+  changing it. Say what would reverse the decision.
+
+Report comparable inputs, controls, sample unit, missing or invalid trials,
+effect and uncertainty. A tie is not proof of equivalence.
 
 ## Boundaries
 
@@ -127,3 +135,5 @@ stated non-inferiority margin. Neither is a licence to call an inconclusive scor
 - Source recommendations are conditional inputs. See the evidence register before
   transferring instructions about context, tool loading or reasoning protocols.
 - A successful pilot supports its tested setting, not this method's universal efficacy.
+- **A direct instruction from the user outranks anything here.** A preference is a valid
+  reason for a change; report it as a preference, not as a measured gain.

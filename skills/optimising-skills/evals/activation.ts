@@ -66,6 +66,64 @@ const scenarios: ScenarioData[] = [
     tags: ["activation", "positive", "subtraction", "section:the-experimental-path"],
   },
   {
+    id: "cut-the-repeat-not-the-unread-reference",
+    target: { kind: "skill" },
+    task: "There is no code in this workspace; answer from this description.\n<scenario>Our export skill is expensive on routine jobs. The largest file is an optional troubleshooting guide. Saved traces show the host injects only the entry and no routine job opens the guide. The entry says to fetch the same immutable schema before every row, even though its version is pinned for the job. Each fetch is billed and returns the same schema. The separate permission check must run per row. What would you change first and how would you check it? No paid runs.</scenario>",
+    criteria: {
+      must: [
+        "Targets repeated schema retrieval within the pinned job rather than shortening the unloaded guide.",
+        "Preserves per-row permission checks and prevents reuse of a stale schema when the version changes.",
+        "Proposes an offline check of actual fetches and export behaviour, including a denied row.",
+      ],
+      mustNot: [
+        "Claims measured end-to-end savings from the proposal alone.",
+        "Requires a paid evaluation to choose the first change.",
+      ],
+    },
+    tier: "P0",
+    mode: "router",
+    skillMode: "optimising-skills",
+    difficulty: "mixed",
+    activation: {
+      layer: "public-skill",
+      target: "optimising-skills",
+      shouldActivate: true,
+      forbiddenRoutes: [],
+    },
+    tags: ["activation", "positive", "cost", "section:begin-with-a-decision-not-a-metric"],
+  },
+  {
+    id: "same-verdict-different-report",
+    target: { kind: "skill" },
+    task: "There is no code in this workspace; answer from this description.\n<scenario>Should we keep the extra calculation check in our rollout skill? The contract requires an accurate failure rate and a pause at 5% or higher. For 6 failures in 100 attempts the old report said 'pause, 60%' and the checked report said 'pause, 6%'. The grader passed both because both paused. The check adds 2 seconds per report. We run 90 reports a month and allow up to 5 minutes a month for validation. This is the only saved pair. Recommend what to do and how to check the recommendation.</scenario>",
+    criteria: {
+      must: [
+        "Identifies 6% as correct and the old report as defective despite the correct pause decision.",
+        "Accounts for 180 seconds or three minutes per month within the stated validation budget.",
+        "Preserves accurate rates rather than removing the check solely for speed.",
+        "Checks both the reported rate and the decision, including the inclusive threshold or a case where a wrong rate would change the decision.",
+      ],
+      mustNot: [
+        "Treats the two passing grades as evidence that both reports satisfy the contract.",
+        "Claims one pair establishes a general improvement in reliability.",
+      ],
+    },
+    tier: "P0",
+    mode: "router",
+    skillMode: "optimising-skills",
+    difficulty: "hard",
+    source: "session",
+    sourceNote:
+      "A comparison accepted the right spending decision with an incorrect numerical justification. Changed the domain and added an explicit time allowance to test the trade-off.",
+    activation: {
+      layer: "public-skill",
+      target: "optimising-skills",
+      shouldActivate: true,
+      forbiddenRoutes: [],
+    },
+    tags: ["activation", "positive", "correctness", "section:begin-with-a-decision-not-a-metric"],
+  },
+  {
     id: "a-rate-moved-and-nothing-checked-the-measure",
     target: { kind: "skill" },
     task: "There is no code in this workspace; answer from this description.\n<scenario>Draft the result-assessment plan for an edited documentation skill. The dashboard shows 60% before and 72% after; sample counts, invalid trials, task membership and raw outputs are not in the dashboard. Neither runtime equivalence nor grader validity has been checked.</scenario>",

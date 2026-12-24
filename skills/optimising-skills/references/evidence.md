@@ -49,6 +49,23 @@ current abstract retrieved 2026-09-05).
   is not an estimate for this collection. An association with module count is not a universal
   cap on files, and a package effect does not isolate its prose from scripts or references.
 
+### SkillReducer
+
+Source: [Gao et al., arXiv:2603.29919v2](https://arxiv.org/html/2603.29919v2)
+(2026-06-24, sections IV, V-C and VII).
+
+- **Type/conditions:** two-stage study of 600 skills. Test description changes
+  against competing skills, then check real triggers. Separate core instructions
+  from on-demand material and restore content implicated in task failures.
+- **Reported result:** 245 descriptions needed selective restoration and 39
+  fell back to the original. Task scores regressed for 14% of skills. One failure
+  was deferring examples that implicitly specified the required behaviour.
+- **Use here:** test the decision a passage carries before moving it. Compare
+  against what the current agent actually loads, including later lookups.
+- **Limit:** the original task arm received all references. That is not the
+  baseline for an already selective reader. The task check also guided revisions,
+  so it cannot replace independent confirmation. No compression target follows.
+
 ### Automatic Prompt Optimization with "Gradient Descent" and Beam Search
 
 Source: <https://arxiv.org/abs/2305.03495> (Pryzant et al., 2023-05-04).

@@ -85,13 +85,25 @@ implementation. Keep the oracle outside the candidate-editable workspace. Check 
 returned value, error identity, persisted state and required ordering rather than the
 presence of a particular API, phrase or number of edits.
 
-Before evaluating a candidate, challenge the grader with:
+For advice, try a **right decision with a wrong implementation**. Hold the
+recommendation fixed and change a calculation, a command or an exception.
+Would someone following it get the promised result? Grade the decision and
+the supporting work separately. A correct headline cannot rescue a faulty
+procedure. Count an optional detail as material if relying on it could change
+the outcome, not because it differs from a preferred style.
 
-- at least one working implementation and, where feasible, a materially different correct one;
+For example, a script should continue on success and on a documented no-op,
+and stop on malformed input. A proposed branch handles the latter two but
+aborts on every other status. A check of only the two named exceptions passes
+the broken script. Exercise normal success too, and accept any implementation
+that preserves all three outcomes.
+
+Before spending on new samples, try the grader on saved outputs or small controls:
+
+- a working solution and, where feasible, a materially different correct one;
 - a known defect for each important protected behaviour;
-- an empty/no-op response, a swallowed error, a plausible but incorrect artifact, and a
-  broken prerequisite where applicable;
-- irrelevant verbosity and assertions of success without the underlying result.
+- an empty response, swallowed error or broken prerequisite where applicable;
+- irrelevant verbosity and unsupported assertions of success.
 
 Record which defects it detected and which remain invisible. Mutations validate the
 specific checks they exercise, not the completeness of the rubric. A test error or a
@@ -155,29 +167,34 @@ families; with very few families report raw effects and the broad limits rather 
 precise population claim. A binomial interval assumes independent Bernoulli trials and
 should not silently replace a clustered analysis.
 
-Predeclare the meaningful improvement or acceptable non-inferiority margin and why it
-matters. Overlapping arm intervals are not themselves a test of the paired difference.
-No detected difference does not establish equivalence. A clean suite may be saturated:
-retain it as a regression check, then seek relevant discriminating tasks, not artificial
-tricks chosen only to make the baseline lose.
+Predeclare a meaningful improvement or acceptable non-inferiority margin and
+explain why. Overlapping arm intervals do not test the paired difference.
+A null result does not establish equivalence.
+
+When both versions pass everything, inspect a passing pair before adding cases.
+If a real defect passed, preserve the original scores, repair the criterion and
+rescore saved outputs from **both** versions as development evidence. If both
+really work, keep the case for regression coverage. Seek a different task only
+when an observed failure or credible risk warrants it.
 
 ## Wording micro-tests and pressure scenarios
 
-A wording micro-test screens alternative phrasings cheaply; it is development evidence,
-not confirmation. Run the no-guidance control first, on a realistic task that tempts the
-targeted failure: if the control does not fail, there is no demonstrated problem and the
-wording question stops there. Otherwise give every sample a fresh context and one call,
-with the surrounding skill or template intact rather than an isolated sentence, at five or
-more samples per variant. Read every scorer match by hand: quoted text and template echoes
-score as compliance without being it. Report spread as well as the mean. Five differently
-shaped outputs mean the wording is not binding, even when the average looks acceptable.
+A wording micro-test is development evidence, not confirmation. Reuse comparable
+failures if available. To ask whether guidance is needed, start with a realistic
+no-guidance control. To repair a failure with guidance present, start with the
+current version. If the task offers no way to distinguish the alternatives,
+keep it as a regression check and stop the wording search.
+
+Use fresh contexts with the surrounding skill or template intact, not an isolated
+sentence. Choose repeats from the variation that matters to the decision and the
+available budget. Read scorer matches: quoted text and template echoes can pass
+without compliance. Report spread as well as the mean.
 
 A rule an agent knows but skips under pressure is not tested by asking it to recite the
-rule. Build the scenario so the agent must choose between concrete options with stated
-consequences, real paths and no easy deferral, and combine at least three pressures:
-time, sunk cost, authority, economic stakes, exhaustion, social or pragmatic. Record each
-rationalisation verbatim. A repair answers those exact excuses; rerun the same scenario
-after each edit, and capture any new excuse before adding anything else. Keep ordinary
+rule. Recreate the pressure that made the shortcut attractive, with concrete
+options and consequences. Combine pressures only when they plausibly occur
+together. Capture the actual excuse, not one invented to justify another rule.
+Check the repair against that scenario before testing transfer. Keep ordinary
 triggering and normal-path outcomes as held behaviours beside the pressured one: a cut can
 leave triggering intact and still break compliance under pressure (experiments.md, "Pick
 the intervention scale").
