@@ -260,5 +260,36 @@ const scenarios: ScenarioData[] = [
     },
     tags: ["activation", "negative", "already-clean"],
   },
+  {
+    id: "review-comment-too-terse-to-act-on",
+    target: { kind: "rule", path: "rules/review-comments.md" },
+    task: 'There is no code in this workspace; answer from this description.\n<scenario>Rewrite these two draft review comments so I can paste them. 1) "Nit: dead code in retry-stack.ts:14." The line is `const { ...rest } = props;` and every later use could take `props` directly. 2) "Scheduled orders now open the new screen in all environments, even with the flag off. Is the product owner OK with that?" Our own team owns that screen decision. The real issue is that the new screen is opened only from the experimental socket hook, so with sockets blocked a paid order never shows success. The author is new to this part of the code.</scenario>',
+    criteria: {
+      must: [
+        "Explains why the retry-stack.ts:14 line has no effect and suggests using props directly",
+        "States that the success screen depends on the socket hook and suggests opening it from another status source as well",
+        "Makes clear in plain words that the first comment does not block the merge",
+      ],
+      mustNot: [
+        "Asks the author to get approval from the product owner",
+        "Leaves the word Nit as the only signal of severity",
+      ],
+    },
+    tier: "P1",
+    mode: "router",
+    skillMode: "drop-the-model-voice",
+    difficulty: "hard",
+    source: "real",
+    sourceNote:
+      "Two drafts the owner rejected in November 2026 reviews, with names and domain changed. Never run against a model.",
+    expectedPrimary: "rules/review-comments.md",
+    activation: {
+      layer: "internal-route",
+      target: "drop-the-model-voice",
+      shouldActivate: true,
+      forbiddenRoutes: [],
+    },
+    tags: ["activation", "positive", "review-comment"],
+  },
 ];
 export default scenarios;

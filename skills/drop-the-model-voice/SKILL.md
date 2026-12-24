@@ -18,7 +18,7 @@ description: >-
 
 - **The default voice sells.** Left alone, a model markets a change instead of reporting it, and a reader who has seen that voice discounts what follows.
 - **Removal is most of the work.** Nearly every fix below deletes something. What remains is the sentence that was underneath.
-- **Everything is inlined here on purpose.** These patterns arrive together: a draft that sells also has a run-up and decorative bolding. Splitting them into files a hop away would charge for four hops to fix one paragraph.
+- **The voice patterns are inlined here on purpose.** They arrive together: a draft that sells also has a run-up and decorative bolding. One kind of text has its own file: before you draft or rewrite a review comment, read [`rules/review-comments.md`](rules/review-comments.md).
 - **You opened this in the middle of something.** This is how to do that work, not a replacement for it. Name what you were doing before you start, and return to it when this is done.
 
 ## Claims the work does not carry
@@ -121,7 +121,7 @@ fake option     a tempting approach would be / one might be tempted to
 
 | Kind | Shape | Length |
 | --- | --- | --- |
-| review comment | the line, what it does, what you want instead | two or three sentences |
+| review comment | what you would change and why, then the context the author needs, then a suggestion | short for a small point, a paragraph more where the reason is not obvious |
 | pull request description | what changed, why, what to look at first, how it was checked | a short paragraph per heading |
 | incident write-up | what changed, what the system did, what people did, what is different now | one screen |
 | status update | progress, plans, problems, each with a number where one exists | one to three sentences each |
