@@ -20,7 +20,7 @@ Do:
 - **Write the failing test first, however small the fix looks.** A one-line fix to the wrong line is still wrong, and only a red proves you found the right one.
 - **Confirm the failure exposes the relevant contract violation.** A controlled dependency failure or schedule may demonstrate faulty handling without recreating the whole incident or printing its exact error text. Keep the handling real and justify the injected condition.
 - **Where the fix is already written, make it prove itself.** Remove it, watch the test go red, put it back. That is the only way to earn the red you skipped.
-- **Keep the test after the fix lands.** It is the entire return on this work.
+- **Keep the test after the fix lands.** It is how the project remembers the bug.
 - **Where the cause is not established, stop and establish it.** A fix without a cause is a guess that happened to go green.
 
 Avoid:
@@ -31,6 +31,7 @@ Avoid:
 
 Exceptions:
 - **When the original incident cannot recur locally, test a justified narrower contract.** If even that cannot be exercised, state the missing evidence rather than treating speculation as a red run.
+- **The user MAY ask for the fix without a test.** Apply it, and name the regression test that is owed and the input it needs.
 - **An urgent production fix MAY be written before its test**, provided the test lands in the same change and the gap is stated.
 
 Example (one instance, not the set):

@@ -41,6 +41,7 @@ Avoid:
 - **Recreating production infrastructure solely to retest a local invariant.**
 
 Exceptions:
+- **The user MAY ask for a repair without a test.** Apply it, and name the test that is owed and the input it needs.
 - **Read-only review cannot revert a change.** Record the missing observation.
 - **When a layer cannot be exercised safely**, retain the justified narrower test and report what it does not establish.
 

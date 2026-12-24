@@ -88,7 +88,7 @@ const scenarios: ScenarioData[] = [
       shouldActivate: true,
       forbiddenRoutes: [],
     },
-    tags: ["activation", "positive", "ceremony", "section:what-i-do-not-want"],
+    tags: ["activation", "positive", "ceremony", "section:how-much-to-do"],
   },
   {
     id: "just-do-the-work",

@@ -111,7 +111,7 @@ Proof        the failing contract check before and after, relevant adjacent chec
 ## Do not skip this when
 - **The cause seems obvious.** That is the anchor this skill exists to break.
 - **Someone already reported the failure.** Use their evidence; do not demand a fresh local occurrence before reasoning about it.
-- **The fix is one line.** A one-line fix to the wrong line is still wrong.
+- **The fix is one line.** A one-line fix to the wrong line is still wrong. Where one run or trace already shows the mechanism, the search is short. The regression test stays: write it and run it before the fix, so you see it fail, because it is where the project keeps what the bug taught. Leave it out only where it cannot run or the user asked for none, and then name the test that is owed.
 - **You are in a hurry.** Guessing is what produces the second and third attempt.
 
 ## Routing

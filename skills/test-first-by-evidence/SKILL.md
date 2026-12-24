@@ -20,9 +20,11 @@ description: >-
 ## The law
 
 ```
-NO PRODUCTION CODE WITHOUT A TEST YOU WATCHED FAIL
+NO CHANGE IN BEHAVIOUR WITHOUT A TEST YOU WATCHED FAIL
 ```
 
+- **Tests are what let a codebase take change in volume.** Agents now change code faster than anyone reads it, so the suite is what notices that one change broke another. Fast unit tests also make the next feature cheaper to add.
+- **A bug fix leaves a regression test whenever one can run.** That test is where the project keeps what the bug taught. Without it, a later rewrite brings the bug back and nobody knows it was solved before.
 - **Code written before its test is unproven**, and gets re-derived from a red rather than wrapped in a test that passes immediately.
 - **Make it recoverable before removing anything.** Discarding work the human has not agreed to discard is not yours to do: with hours of their code, say what a test written now would prove and ask before writing one.
 - **A test that passes the first time you run it is not a test yet.** It describes what the code already does.
@@ -72,19 +74,29 @@ Scan every row against the change. Open only the matching rules; if both test pl
 | `tdd/RED` | the test ran and failed for the stated reason | implementation |
 | `tdd/GREEN` | the test passes and so does everything else | refactoring |
 | `tdd/REFACTORED` | duplication and names cleaned, still green | the next test |
+| `tdd/WAIVED` | a reason from *When a lighter path is right* holds, and you named it | the change, and the check that would show it wrong |
 
-- **Skipping a phase is the failure this skill exists to prevent.**
+- **Skipping a phase without saying so is the failure this skill exists to prevent.** `tdd/WAIVED`, with its reason, is the only way around `tdd/RED`.
 - **`tdd/RED` requires a run you performed.** Not a prediction that it would fail.
 - **`tdd/GREEN` includes the rest of the suite.** One new green and three new reds is not green.
 - **A report of `tdd/GREEN` carries the red it came from.** Quote the failing line you saw before the change. A green with no red beside it reads as a test nobody watched fail.
 
 ## Do not skip this when
 
-- **The change is one line.** A one-line change to the wrong line is still wrong.
+- **The change is one line.** A one-line change to the wrong line is still wrong. Size is not the question; whether behaviour changes is.
 - **The code is too simple to break.** Simple code breaks. The test costs thirty seconds.
 - **You already tested it by hand.** Manual testing leaves no record and does not re-run.
 - **You will add tests after.** Tests written after pass immediately, which proves nothing about whether they can catch anything.
 - **You are only exploring.** Then say so, and decide what the probe was worth. Discard it when the value was the knowledge, since the question has been answered and rewriting under a test is cheap. Harvest it when the value was a working path through a hostile integration that is expensive to rederive. Either way the code may survive and its unproven status may not: what ships, ships from a red you watched.
+
+## When a lighter path is right
+
+**There are tests and tests, and two things let you leave one out.** Name which one holds, in one line, as `tdd/WAIVED`.
+
+- **The user asked for it.** No test, or the test later, said explicitly and about this work. Do it without arguing and without adding one anyway. Say which behaviour is left unprotected. For a bug, name the regression test that is owed and the input it needs.
+- **A test here could not catch a mistake.** Wording, a comment, formatting, a rename the tools check, a value the test could only repeat, a move an existing test already covers. To decide, ask what a later change could break here without anyone noticing. If something, write the test, at the fastest seam that sees it. If nothing, a test is upkeep that protects nothing, and leaving it out is the better decision. Run the check that does see the change, and say which.
+- **A condition, a limit, money, a date, a permission, or the shape of data is behaviour at any size.**
+- **Your own hurry, or the change looking obvious, is neither reason.** In doubt, write the test.
 
 ## Routing
 

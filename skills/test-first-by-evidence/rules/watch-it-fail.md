@@ -36,6 +36,7 @@ Avoid:
 
 Exceptions:
 - **A generated or scaffolded file MAY skip the cycle**, where nothing about it was authored.
+- **Work that meets *When a lighter path is right* in `SKILL.md` MAY skip the cycle**, with the reason named.
 - **A spike MAY run without tests**, provided its output is a finding and any code kept from it ships only from a red you watched.
 
 Example (one instance, not the set):
@@ -56,4 +57,4 @@ Verify:
 - **Name the run that went red**, and quote the line that showed it.
 - **Check the failure names the missing behaviour**, not a mistake in the test.
 - **Check the test asserts one behaviour**, and its name says which.
-- **Where you cannot produce a red run, you have no licence to implement.**
+- **Where you cannot produce a red run and no exception holds, you have no licence to implement.**
