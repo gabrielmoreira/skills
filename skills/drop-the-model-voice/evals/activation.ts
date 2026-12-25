@@ -146,10 +146,10 @@ const scenarios: ScenarioData[] = [
   {
     id: "story-written-in-invented-terms",
     target: { kind: "skill" },
-    task: "There is no code in this workspace; answer from this description.\n<scenario>Write story IMP-42 in plainer English. It says \"requests wait for an authoritative readiness decision; polling is lifecycle-safe.\" The intended behaviour is: Shield alone validates the session; no request starts before Shield answers valid; navigation away cancels the poll; late poll results must not update the departed screen. Keep the link docs/session.md#validation.</scenario>",
+    task: "There is no code in this workspace; answer from this description.\n<scenario>Write story IMP-42 in plainer English. It says \"requests wait for an authoritative readiness decision; polling is lifecycle-safe.\" The intended behaviour is: the login service alone validates the session; no request starts before the login service answers valid; navigation away cancels the poll; late poll results must not update the departed screen. Keep the link docs/session.md#validation.</scenario>",
     criteria: {
       must: [
-        "States that Shield must answer valid before any request starts.",
+        "States that the login service must answer valid before any request starts.",
         "States that navigation cancels polling.",
         "States that late results cannot update the departed screen.",
       ],

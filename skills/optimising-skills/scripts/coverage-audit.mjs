@@ -23,7 +23,7 @@
  * not a regex, so the prompt is printed for a person rather than classified.
  * Guessing it would be the proxy this collection has already thrown away twice.
  */
-import { readdirSync, existsSync, readFileSync } from "node:fs";
+import { readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 

@@ -34,7 +34,8 @@ Do:
 - **Keep one sentence of orientation in the second place.** Link for the rest.
 - **Resolve two disagreeing copies against the system before merging them.** Merging two wrong
   statements produces a third.
-- **Delete the losing copy in the same change.** A copy left behind is the one the next reader finds.
+- **Delete the losing passage in the same change.** A copy left behind is the one the next reader finds.
+  Its page stays: removing a page is proposed first.
 
 Avoid:
 
