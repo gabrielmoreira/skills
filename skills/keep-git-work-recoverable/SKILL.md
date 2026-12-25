@@ -2,9 +2,9 @@
 name: keep-git-work-recoverable
 description: >-
   Use when a repository operation refuses or the state is unclear: a switch
-  blocked by local changes, a branch already checked out in another workspace, a
-  name that will not resolve, a detached head, refs that may be out of date, or
-  old workspaces to clean up. Use when the user says "can not switch branches",
+  blocked by local changes or an unfinished merge, a branch already checked out
+  in another workspace, a name that will not resolve, a detached head, refs that
+  may be out of date, or old workspaces to clean up. Use when the user says "can not switch branches",
   "am I detached", "fetch is not picking up the new branch", or pastes a git
   refusal. Nothing uncommitted is discarded and nothing is removed without
   positive evidence it landed. Not for conflict markers, a commit refused by a
@@ -34,12 +34,13 @@ description: >-
 - **You MUST NOT discard work to make an operation succeed.**
 - **Each of these is the human's decision.**
   - Committing uncommitted changes.
-  - Parking them.
   - Abandoning them.
+  - Finishing or aborting a merge, rebase or cherry-pick you did not start.
   - Deleting a branch whose work is not observed to exist elsewhere.
   - Removing a workspace holding tracked edits.
   - Rewriting history.
   - Forcing anything at a remote.
+- **You MAY park the user's own edits when the request names where to go and no merge or rebase is unfinished.** Say where they are and how to get them back. `rules/switch-refused.md` says when to ask first.
 - **You MAY read state freely.** You MAY create a workspace or a branch when the task needs one, once you can say which branch this work lands on. That answer comes from an instruction in force or from what is checked out here, never from the name the work happens to have.
 - **Everything that destroys is proposed with what would be lost named.** It stops there.
 - **Where the human approves a history rewrite, record the tree hash of the original tip first.**
@@ -90,7 +91,7 @@ against the state you cannot name.
 | --- | --- |
 | you cannot say which checkout you are in, whether a branch is checked out, or whether this is a linked workspace at all; paths or refs look like another repository's | `rules/locate-yourself.md` |
 | the task needs a second place to work, or the environment already handed you one | `rules/isolate-or-work-in-place.md` |
-| a switch refused: `local changes would be overwritten by checkout`, or `already checked out at` another path; or you are about to add `--force` to one | `rules/switch-refused.md` |
+| a switch refused, or asked for while a merge, rebase or cherry-pick is unfinished: `local changes would be overwritten by checkout`, `you need to resolve your current index first`, or `already checked out at` another path; or you are about to add `--force` to one | `rules/switch-refused.md` |
 | a name will not resolve: `unknown revision or path not in the working tree`, `pathspec did not match`, a branch expected to exist is not there locally, and you are about to try it again | `rules/resolve-the-ref.md` |
 | `git fetch` failed, was denied, hung on credentials, or never ran, and a claim about the remote depends on it | `rules/stale-refs.md` |
 | work is finishing somewhere other than where it started, a second workspace already exists, or a command that works in the main checkout fails in this one | `rules/returning-work.md` |
@@ -135,6 +136,7 @@ Blocked on   the decision that is the human's, stated as a question
 Claims       each remote-dependent statement tagged Observed or Unverified
 ```
 
+- **Leave out Options and Blocked on when nothing is left to decide.** Say what you did and how to undo it.
 - **Name the reason a command refused, in the tool's own terms.**
 - **"It did not work" is not a state.** It is the one report that cannot be acted on.
 

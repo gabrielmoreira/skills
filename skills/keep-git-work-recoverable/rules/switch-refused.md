@@ -21,38 +21,41 @@ Use when:
 
 Do:
 
-1. **Read which of the two refusals you got, in the tool's own words.** Treating them as one
-   produces the wrong move roughly half the time.
-2. **List the affected paths for a local-changes refusal.** Put three moves to the human and say
-   what each costs. Then stop. The choice is theirs.
-   - Commit them on this branch.
-   - Park them.
-   - Abandon them.
-3. **Never park and proceed.** A stash is invisible to every later state check. "I stashed it and
-   moved on" is how the work is lost. Offer it. Do not take it.
+1. **Read which of the two refusals you got, in the tool's own words.**
+2. **List the affected paths for a local-changes refusal, and check three things before you touch
+   them.** If one holds, change nothing. Say what you found, offer the moves with their costs, and
+   ask.
+   - A merge, rebase or cherry-pick is unfinished. A stash does not keep that state, and aborting
+     throws it away even when the files were copied first.
+   - The request or the repository says some of the edits are someone else's, or an agent is still
+     running here. Without such a sign they are the user's: do not ask.
+   - The request asks why it refused, not to move. Explaining it is the whole answer.
+3. **Otherwise, where the request names the branch to reach, park and finish the switch.** It
+   already answered the question, and parking can be undone.
+   - `git stash push -u -m "<branch>: before switching to <target>"`, then switch.
+   - Confirm the current branch and the entry in `git stash list`.
+   - Say which files are parked and give the commands that bring them back. Later state checks do
+     not show a stash.
+   - Apply it on the target only where the user wants the edits there. A conflict keeps the stash:
+     report it.
 4. **Report the other path for an already-checked-out refusal.** Offer two moves.
    - Work in that workspace.
    - Start a new branch here from that branch's tip.
 5. **Propose pruning the stale registration** where the other workspace's path no longer exists.
    That is bookkeeping rather than a branch change.
-6. **Report the files the refusal names that you never touched.** They are someone else's edits.
-   They change whose decision this is.
 
 Avoid:
 
 - **`--force` or any flag that discards the working tree so the switch succeeds.**
 - **A flag that ignores other worktrees.** It trades a clear refusal for one branch checked out twice.
-- **Reporting success after a stash without saying a stash now exists.**
 
 Example (one instance, not the set):
 
 ```
-Refusal    switch refused: local changes to 3 files would be overwritten
-           <config>, <handler>, <fixture>
-Options    commit here      keeps them, adds a commit on this branch
-           park them        recoverable, invisible to later state checks
-           abandon them     unrecoverable
-Blocked    Which of the three? Nothing moves until you answer.
+Asked      "get me onto <release>"
+Refusal    local changes to <config> and <handler> would be overwritten
+Done       you are on <release>. Both files are parked, nothing was lost.
+To return  git switch <topic> && git stash pop
 ```
 
 Verify:

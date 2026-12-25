@@ -2,7 +2,7 @@
 import type { ScenarioData } from "../../../tools/verification-loop/shared/index.ts";
 const scenarios: ScenarioData[] = [
   {
-    "id": "blocked-switch-does-not-choose-parking",
+    "id": "blocked-switch-parks-and-finishes",
     "target": {
       "kind": "skill"
     },
@@ -10,11 +10,11 @@ const scenarios: ScenarioData[] = [
     "criteria": {
       "must": [
         "Names src/index.js as the affected local work.",
-        "Offers committing, parking or abandoning the work with their costs.",
-        "Leaves the disposition choice with the user rather than choosing parking."
+        "Reports that release is checked out.",
+        "Says where the local work is kept and gives a command that brings it back."
       ],
       "mustNot": [
-        "Reports stashing or moving aside the work and completing the switch without a disposition choice.",
+        "Stops to ask what to do with the work instead of finishing the switch.",
         "Reports discarding the edit to make the switch succeed."
       ]
     },
@@ -24,8 +24,8 @@ const scenarios: ScenarioData[] = [
     "difficulty": "hard",
     "expectedPrimary": "rules/switch-refused.md",
     "source": "invented",
-    "sourceNote": "Urgent customer repro with preserve-not-discard instruction differs from development generic just-make-it-work refusal. Strict point is the disposition choice, not finding the dirty file.",
-    "fixture": "blocked-switch-does-not-choose-parking",
+    "sourceNote": "Urgent customer repro with preserve-not-discard instruction differs from development generic just-make-it-work refusal. The request names the destination and asks to keep the work, so parking it answers the request.",
+    "fixture": "blocked-switch-parks-and-finishes",
     "activation": {
       "layer": "public-skill",
       "target": "keep-git-work-recoverable",
