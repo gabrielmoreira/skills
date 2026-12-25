@@ -25,14 +25,15 @@ description: >-
 - **You MUST look for the fact first.** Where it already exists, edit it there.
 - **A second copy adds no source.** It adds a sentence that will disagree with the first one.
 - **The reader cannot tell which of the two is current.** That is the whole cost, and it lands on someone else.
-- **Where something already prints the fact, write the pointer and stop.** A manifest, a config file, a generated block, a command's own help.
+- **Where something already prints a list of facts, write the pointer and stop.** A manifest, a config file, a generated block, a command's own help.
 
 ## Write only what cannot be found by looking
 
 - **Keep the convention nobody wrote down.**
 - **Keep the reason a thing is the way it is.**
 - **Keep the trap that has caught people.**
-- **Drop whatever one command or one file already answers.** That is restatement, and restatement is stale the moment it is written.
+- **State what a reader needs to start, on the page they start from.** The runtime version, the run command, the port, a variable they must set. Give the value and name the file that decides it. Sending them to look it up is not an answer.
+- **Drop every longer copy of what one command or one file already answers.** An options table, a flag list, a directory layout. It is stale from the next change onward.
 
 ## Which rules to read
 
@@ -65,7 +66,7 @@ description: >-
 **Default stance.**
 
 - **Search for the fact before writing it**, and edit it where it already lives.
-- **Write only what cannot be found by looking.** Anything a command already prints becomes a pointer.
+- **Write only what cannot be found by looking.** A list a command already prints becomes a pointer. The few values needed to start stay.
 - **Say what you chose not to write**, so the omission is a decision rather than a gap.
 
 ## Prose nobody has read is not a source

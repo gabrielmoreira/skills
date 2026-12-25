@@ -8,7 +8,8 @@ references: [generated reference, self-documenting artifacts, pointer indirectio
 
 # Restatement Is Drift
 
-Decision: Prose never restates what an artifact already renders.
+Decision: Prose never copies a reference that an artifact already renders. The few values a reader
+needs to start are not a reference.
 
 - **The artifact changes without the prose, and the copy becomes a confident lie.**
 - **Write the pointer, and keep only what cannot be found by looking.**
@@ -44,6 +45,9 @@ Avoid:
 
 Exceptions:
 
+- **A README or setup page states the values needed to start.** The runtime version, the run command,
+  the port, a variable that must be set. Correct a stale one in place and name its source.
+  A bare pointer makes the reader repeat your search.
 - Output quoted as evidence of a trap is not restatement. Label it with what produced it, and when it
   was captured.
 
@@ -58,7 +62,8 @@ Dropped the 14 rows. Adding a key to <config-schema> now needs no edit here.
 
 Verify:
 
-- **Compare each retained value against the artifact it came from.** An exact match is a copy, and goes.
+- **Compare each retained value against the artifact it came from.** An exact match is a copy, and goes,
+  unless it is needed to start.
 - **Run the named command, or open the named path.** It yields what the pointer promises.
 - **Add one option to the artifact in your head.** A produced page that would then need an edit shows
   the pointer was not written.
