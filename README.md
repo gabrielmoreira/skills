@@ -206,8 +206,8 @@ The material you write, and the decisions a context window forgets.
 or a decision is worth recording so it stops being argued.
 
 **You get** a search before the write, so the second copy that would disagree
-later never gets made. What a command already prints becomes a pointer instead of
-a paragraph.
+later never gets made. A list a command already prints becomes a pointer, and
+the few values a reader needs to start stay on the page.
 
 ### [`progressive-reading`](skills/progressive-reading/SKILL.md)
 
@@ -256,7 +256,11 @@ not tested a third time.
 
 ## Checking it yourself
 
+You need a clone of this repository and [Bun](https://bun.sh). The version is
+1.4.2, set in `mise.toml`.
+
 ```bash
+npm ci
 bun tools/verification-loop/vloop.ts lint all
 bun tools/verification-loop/vloop.ts verify all
 ```
@@ -312,7 +316,6 @@ it, and too expensive to drive every day.
 | [docs/how-this-is-built.md](docs/how-this-is-built.md) | why the skills have this shape           |
 | [docs/refining-skills.md](docs/refining-skills.md)     | how a change to a skill is measured      |
 | [docs/where-this-is-at.md](docs/where-this-is-at.md)   | what I have not settled                  |
-| [docs/how-i-use-ai.md](docs/how-i-use-ai.md)           | a slide deck on how I think about agents |
 
 ## Credits
 

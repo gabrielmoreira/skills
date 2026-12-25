@@ -63,7 +63,7 @@ bun tools/verification-loop/vloop.ts <command> [selectors...] [options]
 ### Selectors
 
 - `skill:<name>`: single skill bundle (e.g. `skill:evidence-backed-review`)
-- `rule:<path>`: single rule in a skill (e.g. `rule:evidence-backed-review/rules/watch-it-fail.md`)
+- `rule:<path>`: single rule in a skill (e.g. `rule:test-first-by-evidence/rules/watch-it-fail.md`)
 - `group:<name>`: group of skills declared in eval manifests (e.g. `group:review`)
 - `all`: all skills in the repository
 
