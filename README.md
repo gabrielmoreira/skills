@@ -309,13 +309,13 @@ it, and too expensive to drive every day.
 
 ## More
 
-|                                                        |                                          |
-| ------------------------------------------------------ | ---------------------------------------- |
-| [docs/install.md](docs/install.md)                     | every other way to install               |
-| [docs/agents-md.md](docs/agents-md.md)                 | which parts of `AGENTS.md` to copy       |
-| [docs/how-this-is-built.md](docs/how-this-is-built.md) | why the skills have this shape           |
-| [docs/refining-skills.md](docs/refining-skills.md)     | how a change to a skill is measured      |
-| [docs/where-this-is-at.md](docs/where-this-is-at.md)   | what I have not settled                  |
+|                                                        |                                     |
+| ------------------------------------------------------ | ----------------------------------- |
+| [docs/install.md](docs/install.md)                     | every other way to install          |
+| [docs/agents-md.md](docs/agents-md.md)                 | which parts of `AGENTS.md` to copy  |
+| [docs/how-this-is-built.md](docs/how-this-is-built.md) | why the skills have this shape      |
+| [docs/refining-skills.md](docs/refining-skills.md)     | how a change to a skill is measured |
+| [docs/where-this-is-at.md](docs/where-this-is-at.md)   | what I have not settled             |
 
 ## Credits
 
