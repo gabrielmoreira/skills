@@ -67,7 +67,7 @@ import {
 const USAGE = `Usage: vloop <command> [selectors...] [options]
 
 Commands:
-  lint         Static checks over skills, rules, prompts, and eval criteria
+  lint         Static checks over skills, rules, prompts, and eval criteria, plus verifier controls
   verify       lint plus every contract the repository stores
   standardize  Rewrite eval manifests from the files on disk [--write]
   evaluate     Run scenarios against targets [--model m] [--samples n] [--timeout s]
@@ -467,14 +467,42 @@ function judgeWith(options: CliOptions): { judge: Judge } {
 const findingLine = (report: TargetReport): string =>
   `  ${report.verdict === "clean" ? "ok" : "!!"} ${report.target}: ${report.findings.length} finding(s)`;
 
+/** Run the wrong/right controls of every scenario these targets of one skill select, once each. */
+async function observeControls(
+  root: string,
+  skill: string,
+  bundle: SkillBundle | null,
+  targets: Target[],
+): Promise<Record<string, VerifierControlObservation> | undefined> {
+  if (!bundle) return undefined;
+  const selectedIds = new Set(
+    targets
+      .filter((target) => target.skill === skill)
+      .flatMap((target) =>
+        target.kind === "skill" ? bundle.scenarios : scenariosFor(bundle, target),
+      )
+      .map((scenario) => scenario.id),
+  );
+  const observed = await observeScenarioFiles(
+    root,
+    skill,
+    bundle.scenarios.filter((scenario) => selectedIds.has(scenario.id)),
+    { verifierControls: true },
+  );
+  return observed.verifierControls;
+}
+
 async function commandLint(options: CliOptions): Promise<CommandResult> {
   const targets = await selectTargets({ selectors: options.selectors, root: options.root });
   const cache = new Map<string, SkillBundle | null>();
+  const controls = new Map<string, Record<string, VerifierControlObservation> | undefined>();
   const reports: TargetReport[] = [];
   for (const target of targets) {
-    reports.push(
-      await lintTarget(options.root, target, await bundleFor(options.root, target.skill, cache)),
-    );
+    const { skill } = target;
+    const bundle = await bundleFor(options.root, skill, cache);
+    if (!controls.has(skill))
+      controls.set(skill, await observeControls(options.root, skill, bundle, targets));
+    reports.push(await lintTarget(options.root, target, bundle, controls.get(skill)));
   }
   const total = reports.reduce((count, report) => count + report.findings.length, 0);
   const dir = await writeReport(
@@ -539,25 +567,7 @@ async function commandVerify(options: CliOptions): Promise<CommandResult> {
       });
     }
     const skillTargets = targets.filter((entry) => entry.skill === skill);
-    const selectedIds = new Set(
-      skillTargets.flatMap((target) =>
-        bundle
-          ? (target.kind === "skill" ? bundle.scenarios : scenariosFor(bundle, target)).map(
-              (scenario) => scenario.id,
-            )
-          : [],
-      ),
-    );
-    const observedControls = bundle
-      ? (
-          await observeScenarioFiles(
-            options.root,
-            skill,
-            bundle.scenarios.filter((scenario) => selectedIds.has(scenario.id)),
-            { verifierControls: true },
-          )
-        ).verifierControls
-      : undefined;
+    const observedControls = await observeControls(options.root, skill, bundle, skillTargets);
     for (const target of skillTargets) {
       const lint = await lintTarget(options.root, target, bundle, observedControls);
       if (lint.findings.length > 0) reports.push(lint);

@@ -265,9 +265,11 @@ bun tools/verification-loop/vloop.ts lint all
 bun tools/verification-loop/vloop.ts verify all
 ```
 
-`lint` runs the static checks over every skill; `verify` also validates the
-stored eval manifests and contracts. Neither calls a model, and a clean result
-says nothing about whether a skill changes what an agent does.
+`lint` runs the static checks over every skill and tries each scenario's answer
+checker on a right and a wrong solution, so it runs scripts from this repository.
+`verify` also validates the stored eval manifests and contracts. Neither calls a
+model, and a clean result says nothing about whether a skill changes what an
+agent does.
 
 For that, compare two versions of a skill on the same scenarios:
 

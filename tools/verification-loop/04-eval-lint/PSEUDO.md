@@ -91,7 +91,9 @@ Both predicates are pure over design text and caller-supplied existence observat
 
 ### Deterministic verifier controls
 
-`vloop verify` explicitly enables this async observation step; `lint` remains file-only. Every
+`vloop lint` and `vloop verify` both enable this async observation step, so both execute the
+verifiers a repository declares. `lint` was file-only before; it then reported every declared
+verifier as uncalibrated, however good, so the finding could never be cleared. Every
 scenario declaring a `verifier` must declare an eval-relative `controls` directory containing
 `wrong/` and `right/` workspace overlays. Resolve fixture, controls and verifier paths inside the
 eval directory before executing anything. For each side, copy the fixture into an independent
@@ -106,8 +108,8 @@ The phase owns the decisions; shared execution only returns exit/output/failure:
 - `VERIFIER_REJECTS_RIGHT` (defect): right control returns a nonzero numeric exit.
 - `VERIFIER_CONTROL_ERROR` (defect): an execution cannot produce an exit (timeout, unsupported
   interpreter/file extension, spawn/copy failure). An infrastructure error is not a rejection.
-- `VERIFIER_NOT_CALIBRATED` (flaw): a declared verifier has no control execution observations;
-  file-only lint does not certify it.
+- `VERIFIER_NOT_CALIBRATED` (flaw): a declared verifier has no control execution observations,
+  because the caller of the static predicates did not run them.
 
 The static decision is pure over these observations and cites the scenario/control plus command
 output. Both sides must be observed; no opt-in observation means a declared verifier is
@@ -119,10 +121,12 @@ Both successful and rejected control exits/output are recorded at
 `summary.verifierControls[target][scenario]` in the validated report. This is execution evidence,
 not an extra quality vote. Run each selected scenario once even when selectors overlap.
 
-The first `test-first-by-evidence` verifier checks retry recovery, the three-attempt bound and
-immediate success using a transport boundary fake. It does not assert timer implementation calls,
-backoff timing/curve, HTTP status policy, body parsing or process criteria. Its right/wrong
-overlays are development controls for this limited license, not held-out skill-effect evidence.
+The first `test-first-by-evidence` verifier checks retry recovery, the three-attempt bound,
+immediate success, a wait before each retry, that an HTTP error reaches the caller, and that every
+attempt carries the token, method and amount. It uses a transport boundary fake. It does not assert
+timer implementation calls, the backoff curve, which HTTP errors are retried, or process criteria.
+The wrong overlay is a near miss: a correct retry with no wait. Both overlays are development
+controls for this limited license, not held-out skill-effect evidence.
 
 ## Phase invariants
 

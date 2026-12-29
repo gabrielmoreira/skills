@@ -874,7 +874,7 @@ test("C-11: skill lint includes rule-target scenarios in its declared suite cove
   );
 });
 
-test("vloop verify executes wrong/right overlays and refuses a non-discriminating verifier", async (t) => {
+test("vloop verify and lint execute wrong/right overlays and refuse a non-discriminating verifier", async (t) => {
   const { base, root } = await fixture();
   t.after(() => rm(base, { recursive: true, force: true }));
   const evals = join(root, "demo", "evals");
@@ -933,5 +933,25 @@ test("vloop verify executes wrong/right overlays and refuses a non-discriminatin
           ? [1, 1]
           : [1, 0];
     assert.deepEqual([stored?.wrong?.exitCode, stored?.right?.exitCode], expectedExits);
+
+    const lintOut = join(base, `lint-controls-${expectedFinding ?? "correct"}`);
+    await runCli([
+      "lint",
+      "demo",
+      "--root",
+      root,
+      "--out",
+      lintOut,
+      "--metrics",
+      join(base, "metrics"),
+    ]);
+    const linted = JSON.parse(await readFile(join(lintOut, "lint.result.json"), "utf8"));
+    assert.deepEqual(
+      linted.summary.targets
+        .flatMap((row: { findings: { checkId: string }[] }) => row.findings.map((f) => f.checkId))
+        .filter((code: string) => code.startsWith("VERIFIER_")),
+      expectedFinding ? [expectedFinding] : [],
+      "lint reports the same control result as verify",
+    );
   }
 });
