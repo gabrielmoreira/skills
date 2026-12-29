@@ -154,6 +154,19 @@ function fenceContent(body: string): { prose: string; unclosed: boolean } {
   }
   return { prose: prose.join("\n"), unclosed: Boolean(fence) };
 }
+
+/**
+ * The change-review rules each hold a whole review category, so the reviewer
+ * opens one file per concern. Their obligation lists alone pass 450 words and
+ * could not be cut without losing obligations (d5cdb65). The limit sits just
+ * above the longest one, so none of them can grow unnoticed.
+ */
+function ruleBudget(skillName: string): { prose: number; read: number } {
+  if (skillName === "evidence-backed-review") return { prose: 1050, read: 1100 };
+  if (skillName.startsWith("authoring-")) return { prose: 520, read: 690 };
+  return { prose: 450, read: 600 };
+}
+
 const HEDGES = [
   /\bconsider (?:using|adding|making|whether|the)\b/i,
   /\byou (?:may|might) want to\b/i,
@@ -384,8 +397,7 @@ export function staticFindings({
     const lines = prose.replace(/\r?\n$/, "").split(/\r?\n/).length;
     const words = prose.split(/\s+/).filter(Boolean).length;
     const total = body.split(/\s+/).filter(Boolean).length;
-    const proseBudget = skillName.startsWith("authoring-") ? 520 : 450;
-    const readBudget = skillName.startsWith("authoring-") ? 690 : 600;
+    const { prose: proseBudget, read: readBudget } = ruleBudget(skillName);
     if (lines > 70) add("RULE_TOO_LONG", path, `${lines} prose lines (limit 70)`, "flaw");
     if (words >= proseBudget)
       add("RULE_PROSE_TOO_LONG", path, `${words} prose words (limit ${proseBudget})`, "flaw");

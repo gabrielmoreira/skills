@@ -76,7 +76,7 @@ description: >-
 
 **The budgets, all reported by the checker.**
 
-- **A rule.** Under 450 words of prose, under 600 read, at most 70 prose lines. This skill's own rules are checked at 520 and 690, an exemption the checker hardcodes: a debt, not a precedent.
+- **A rule.** Under 450 words of prose, under 600 read, at most 70 prose lines. The checker hardcodes two exemptions, this skill's own rules at 520 and 690 and `evidence-backed-review` at 1050 and 1100: debts, not precedents.
 - **An entry.** Under 160 prose lines, and at least as many gate rows as it has rules.
 - **A description.** Near 500 characters, 700 at the ceiling.
 

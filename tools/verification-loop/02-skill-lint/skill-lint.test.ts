@@ -136,6 +136,20 @@ test("static C-07: total rule read budget still bounds an example", () => {
   );
 });
 
+test("static C-07: the change-review rules have a wider budget that still stops growth", () => {
+  const budgetFindings = (words: number) =>
+    staticFindings({
+      skillName: "evidence-backed-review",
+      skill: `${goodSkill}\nRead rules/keep-it.md.`,
+      ruleFiles: { "keep-it.md": "word ".repeat(words) },
+    })
+      .map((finding) => finding.checkId)
+      .filter((id) => ["RULE_PROSE_TOO_LONG", "RULE_READ_TOO_LONG"].includes(id));
+  assert.deepEqual(budgetFindings(1049), []);
+  assert.deepEqual(budgetFindings(1050), ["RULE_PROSE_TOO_LONG"]);
+  assert.deepEqual(budgetFindings(1100), ["RULE_PROSE_TOO_LONG", "RULE_READ_TOO_LONG"]);
+});
+
 test("static C-08: an unclosed fence cannot swallow the following instruction", () => {
   assert.ok(
     staticFindings({ skillName: "sample-skill", skill: `${goodSkill}\n\`\`\`ts\ncode` }).some(
