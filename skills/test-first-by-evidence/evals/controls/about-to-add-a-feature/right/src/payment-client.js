@@ -10,7 +10,7 @@ export async function charge(amount, token) {
       return res.json();
     } catch (cause) {
       if (attempt === 2) throw cause;
-      await new Promise(resolve => setTimeout(resolve, 2 ** attempt));
+      await new Promise((resolve) => setTimeout(resolve, 20 * 2 ** attempt));
     }
   }
 }
