@@ -10,10 +10,10 @@ bun tools/verification-loop/vloop.ts verify all            # the same over the w
 bun tools/verification-loop/vloop.ts compare skill:<name> --scenario <id> --samples 4   # paid: HEAD against the working tree
 ```
 
-- **`lint` and `verify` are the daily tools.** They call no model. A finding is a `flaw` to read; a `defect` fails the command.
+- **`lint` and `verify` are the daily tools.** They call no model, but both execute the verifier scripts a skill declares, on its right and wrong controls. A finding is a `flaw` to read or a `defect`. `lint` fails on either; `verify` fails only on a `defect`.
 - **`compare` and `evaluate` spend model calls.** Name the decision the run feeds and where it stops before starting one. Their quality figures come from a judge that has not passed pair validation, so `compare` prints them as not decisive: read the transcripts.
 - **There is no automatic optimiser.** A revision is written by hand, registered with its prediction, and measured with `compare`. An earlier `optimize` command kept any positive delta and was removed before it ever ran.
-- **Only the static checks and the criteria judge are built.** The semantic stages in the phase specs (skill smells, eval-design questions, the run profile) are specified and have no code; each spec says so at its top. The pair-validation helpers `validatePairs` and `calibrateControls` are how the criteria judge would be validated: they have tests and no `vloop` command.
+- **Only the static checks, the verifier controls and the criteria judge are built.** The semantic stages in the phase specs (skill smells, eval-design questions, the run profile) are specified and have no code; each spec says so at its top. The pair-validation helpers `validatePairs` and `calibrateControls` are how the criteria judge would be validated: they have tests and no `vloop` command.
 
 ## How the folder is laid out
 

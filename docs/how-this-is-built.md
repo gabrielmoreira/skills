@@ -113,18 +113,19 @@ skill, one scenario. The contrast is stark; it is not a law.
 One command line, `tools/verification-loop/vloop.ts`, documented in
 [its README](../tools/verification-loop/README.md).
 
-| Command                             | What it shows                                                                 |
-| ----------------------------------- | ----------------------------------------------------------------------------- |
-| `bun run lint`                      | `vloop lint all`: static checks over skills, rules, prompts and eval criteria |
-| `bun run check`                     | `vloop verify all`: the same, plus every stored eval manifest and contract    |
-| `bun test tools/verification-loop/` | the tools themselves, offline                                                 |
-| `vloop compare <selector>`          | two versions of a skill on the same scenarios, with a real agent              |
+| Command                             | What it shows                                                                                                                                       |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run lint`                      | `vloop lint all`: static checks over skills, rules, prompts and eval criteria, and each scenario's answer checker run on a right and a wrong answer |
+| `bun run check`                     | `vloop verify all`: the same, plus every stored eval manifest and contract                                                                          |
+| `bun test tools/verification-loop/` | the tools themselves, offline                                                                                                                       |
+| `vloop compare <selector>`          | two versions of a skill on the same scenarios, with a real agent                                                                                    |
 
 The first three call no model. Two skills add invariants of their own:
 `node skills/evidence-backed-review/evals/invariants.mjs`, and
 `node evals/run-evals.ts` from inside `skills/typescript-skills/`.
 
-**A clean static run says the files are well formed.** It says nothing about
+**A clean run says the files are well formed and each answer checker tells its two
+examples apart.** It says nothing about
 whether a skill changes what an agent does. Only a comparison can, and its limits
 are in [refining-skills.md](refining-skills.md) and in the README's
 [What is not proved](../README.md#what-is-not-proved).
